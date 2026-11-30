@@ -19,7 +19,10 @@ const matchesProductCategory = (product: Product, slug: string): boolean => {
       product.category === 'regalos' ||
       product.id === 'almohadas' ||
       product.id === 'portarretratos' ||
-      product.id === 'rompecabezas'
+      product.id === 'rompecabezas' ||
+      product.id === 'cojin-redondo' ||
+      product.id === 'posavasos-lino' ||
+      product.id === 'placa-metalica'
     );
   }
   return product.category === slug;
@@ -59,8 +62,8 @@ export const Products: React.FC = () => {
       if (sortBy === 'price-asc') return a.price - b.price;
       if (sortBy === 'price-desc') return b.price - a.price;
       if (sortBy === 'rating') return b.rating - a.rating;
-      // 'featured' (Más Vendidos y Populares): respeta el orden curado del catálogo oficial
-      return 0;
+      // 'featured' (Más Vendidos y Populares): ordenados por popularidad curada
+      return (b.popularity ?? 0) - (a.popularity ?? 0);
     });
   }, [selectedCategory, searchQuery, sortBy]);
 
