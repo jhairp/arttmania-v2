@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Clock,
+  Calendar,
   ShoppingBag,
   MessageCircle,
   CheckCircle2,
@@ -23,10 +24,12 @@ import {
   Eye
 } from 'lucide-react';
 import { Product } from '../../data/products';
+import { COMPANY_INFO } from '../../data/company';
 import { ProductDetailModal } from '../../components/products/ProductDetailModal';
 import {
   SEASONS,
   SEASONAL_ITEMS,
+  isSeasonCountdownActive,
   SeasonCategory,
   SeasonalItem,
   seasonalItemToProduct,
@@ -183,8 +186,11 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     return () => clearInterval(timer);
   }, [currentSeason]);
 
+  const isCountdownActive = isSeasonCountdownActive(activeSeasonId);
+  const isDiscountActive = isCountdownActive;
+
   const handleAddToCart = (item: SeasonalItem) => {
-    const product = seasonalItemToProduct(item);
+    const product = seasonalItemToProduct(item, isDiscountActive);
     addItem({
       productId: product.id,
       product: product,
@@ -192,7 +198,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
       selectedColor: product.colors[0]?.name || 'Edición Temporada',
       selectedSize: product.sizes[0] || 'Estándar',
       selectedTechnique: item.techniques[0],
-      unitPrice: item.promoPrice
+      unitPrice: product.price
     });
     setIsCartOpen(true);
 
@@ -265,8 +271,8 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
           </div>
         </div>
 
-        {/* Countdown Banner (Solo para temporadas con fecha específica; oculto en las últimas 5 colecciones) */}
-        {currentSeason.hasCountdown !== false && (
+        {/* Countdown Banner: Se activa exactamente 1 mes antes de la fecha del evento */}
+        {currentSeason.hasCountdown !== false && isCountdownActive && (
           <div className="seasonal-countdown-banner" role="region" aria-label="Cuenta regresiva de la campaña">
             <div className="countdown-info">
               <div className="countdown-badge">
@@ -385,16 +391,73 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
           </div>
         )}
 
-        {/* Cards Grid (mismo tamaño y formato de scroll vertical que Catálogo Oficial) */}
-        <div
-          id={`season-panel-${currentSeason.id}`}
-          role="tabpanel"
-          className="seasonal-cards-grid"
-          key={activeSeasonId}
-        >
+        {currentSeason.isUpcoming || itemsInActiveSeason.length === 0 ? (
+          <div className="seasonal-upcoming-container" role="region" aria-label="Campaña en preparación">
+            <div className="seasonal-upcoming-card">
+              <div className="upcoming-icon-wrap" style={{ background: currentSeason.accentSoft, color: currentSeason.accent }}>
+                {React.createElement(SEASON_ICONS[currentSeason.iconName], { size: 36, strokeWidth: 1.8 })}
+              </div>
+              <span className="upcoming-badge-pill" style={{ color: currentSeason.accent, borderColor: currentSeason.accentSoft }}>
+                Próximamente
+              </span>
+              <h3 className="upcoming-title">
+                Colección en Preparación
+              </h3>
+              <p className="upcoming-desc">
+                Estamos preparando la nueva colección exclusiva de <strong>{currentSeason.name}</strong> con poleras temáticas, combos especiales, regalos personalizados y descuentos exclusivos.
+              </p>
+
+              <div className="upcoming-info-grid">
+                <div className="upcoming-info-card">
+                  <div className="upcoming-info-label">
+                    <Calendar size={15} style={{ color: currentSeason.accent }} />
+                    <span>Fecha del evento</span>
+                  </div>
+                  <strong className="upcoming-info-val">{currentSeason.eventDateLabel}</strong>
+                </div>
+
+                <div className="upcoming-info-card">
+                  <div className="upcoming-info-label">
+                    <Clock size={15} style={{ color: currentSeason.accent }} />
+                    <span>Cuenta regresiva y promociones</span>
+                  </div>
+                  <span className="upcoming-info-sub">Se habilitarán 1 mes antes de la fecha oficial</span>
+                </div>
+              </div>
+
+              <div className="upcoming-actions-row">
+                <a
+                  href={`https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent('Hola ARTTMANIA, quisiera consultar sobre pedidos anticipados para la campaña de ' + currentSeason.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp"
+                >
+                  <MessageCircle size={18} />
+                  <span>Consultar Pedidos Anticipados</span>
+                </a>
+                <a
+                  href="#/catalogo?col=normal"
+                  className="btn btn-secondary"
+                >
+                  <span>Ver Catálogo Oficial</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Cards Grid (mismo tamaño y formato de scroll vertical que Catálogo Oficial) */}
+            <div
+              id={`season-panel-${currentSeason.id}`}
+              role="tabpanel"
+              className="seasonal-cards-grid"
+              key={activeSeasonId}
+            >
           {visibleItems.map((item, index) => {
-            const savings = item.originalPrice - item.promoPrice;
-            const discountPercent = Math.round((savings / item.originalPrice) * 100);
+            const savings = isDiscountActive ? item.originalPrice - item.promoPrice : 0;
+            const discountPercent = savings > 0 ? Math.round((savings / item.originalPrice) * 100) : 0;
+            const currentPrice = isDiscountActive ? item.promoPrice : item.originalPrice;
             const isAdded = addedItems[item.id];
 
             return (
@@ -455,14 +518,14 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                       dragDistRef.current = 0;
                       return;
                     }
-                    setDetailProduct(seasonalItemToProduct(item));
+                    setDetailProduct(seasonalItemToProduct(item, isDiscountActive));
                   }}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setDetailProduct(seasonalItemToProduct(item));
+                      setDetailProduct(seasonalItemToProduct(item, isDiscountActive));
                     }
                   }}
                   aria-label={`Ver detalles de ${item.name}`}
@@ -590,7 +653,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                       className="btn-quick-view"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setDetailProduct(seasonalItemToProduct(item));
+                        setDetailProduct(seasonalItemToProduct(item, isDiscountActive));
                       }}
                     >
                       <Eye size={15} />
@@ -609,7 +672,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                   {/* 3. Precio */}
                   <div className="seasonal-price-row">
                     <div className="seasonal-price-main">
-                      <span className="seasonal-promo-price">Bs. {item.promoPrice}</span>
+                      <span className="seasonal-promo-price">Bs. {currentPrice}</span>
                       {savings > 0 && (
                         <span className="seasonal-original-price">Bs. {item.originalPrice}</span>
                       )}
@@ -640,7 +703,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                     <button
                       type="button"
                       className="btn-seasonal-details-sm"
-                      onClick={() => setDetailProduct(seasonalItemToProduct(item))}
+                      onClick={() => setDetailProduct(seasonalItemToProduct(item, isDiscountActive))}
                       aria-label={`Ver detalles de ${item.name}`}
                       title="Ver detalles del producto"
                     >
@@ -654,18 +717,20 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
           })}
         </div>
 
-        {/* Botón de paginación progresiva igual al Catálogo Oficial */}
-        {remainingCount > 0 && (
-          <div className="catalog-load-more-row" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem', marginBottom: '2.5rem' }}>
-            <button
-              type="button"
-              className="btn btn-secondary btn-load-more"
-              onClick={handleLoadMore}
-            >
-              <span>Ver más productos ({remainingCount} restantes)</span>
-              <ChevronDown size={16} />
-            </button>
-          </div>
+            {/* Botón de paginación progresiva igual al Catálogo Oficial */}
+            {remainingCount > 0 && (
+              <div className="catalog-load-more-row" style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem', marginBottom: '2.5rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-load-more"
+                  onClick={handleLoadMore}
+                >
+                  <span>Ver más productos ({remainingCount} restantes)</span>
+                  <ChevronDown size={16} />
+                </button>
+              </div>
+            )}
+          </>
         )}
 
         {/* Modal de Detalle Completo para Productos de Temporada */}
