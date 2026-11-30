@@ -203,6 +203,58 @@
   gap: .65rem;
 }
 
+/* Mobile Seasonal Buttons in Drawer */
+.mobile-seasonal-section {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mobile-seasonal-title {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.mobile-seasonal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.mobile-seasonal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.mobile-seasonal-btn svg {
+  color: var(--season-btn-color, var(--accent-green));
+  flex-shrink: 0;
+}
+
+.mobile-seasonal-btn:hover,
+.mobile-seasonal-btn:active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--season-btn-color, var(--accent-green));
+  color: #FFFFFF;
+}
+
 @media (max-width: 1080px) {
   .nav-links-desktop {
     display: none;

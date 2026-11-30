@@ -1,12 +1,42 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
+import {
+  ShoppingBag,
+  Menu,
+  X,
+  ArrowUpRight,
+  MessageCircle,
+  TreePine,
+  Ghost,
+  Heart,
+  Award,
+  Flower2,
+  Flag,
+  Coffee,
+  Shirt,
+  Crown,
+  Gift
+} from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { HummingbirdIcon } from '../common/HummingbirdIcon';
 import { COMPANY_INFO } from '../../data/company';
 import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
+import { SEASONS, SeasonCategory } from '../../data/seasonal';
 import { GiftBow, ChristmasHeaderLights } from '../seasonal';
 import { LiveButton } from './LiveButton';
 import './Header.css';
+
+const SEASON_ICONS: Record<SeasonCategory['iconName'], React.ComponentType<{ size?: number; className?: string; strokeWidth?: number }>> = {
+  TreePine,
+  Ghost,
+  Heart,
+  Award,
+  Flower2,
+  Flag,
+  Coffee,
+  Shirt,
+  Crown,
+  Gift
+};
 
 interface HeaderProps {
   activeSection: string;
@@ -138,6 +168,31 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
             </li>
           ))}
         </ul>
+
+        {/* Campañas y Temporadas (ordenadas por fecha más próxima) */}
+        <div className="mobile-seasonal-section">
+          <span className="mobile-seasonal-title">Temporadas & Campañas</span>
+          <div className="mobile-seasonal-grid">
+            {SEASONS.map((s) => {
+              const Icon = SEASON_ICONS[s.iconName] || TreePine;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  className="mobile-seasonal-btn"
+                  style={{ ['--season-btn-color' as string]: s.accent }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    window.location.hash = `#/catalogo?col=${s.id}`;
+                  }}
+                >
+                  <Icon size={16} />
+                  <span>{s.shortName}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="mobile-drawer-footer">
           <button
