@@ -44,6 +44,8 @@ export interface SeasonCategory {
   hasCountdown?: boolean;
   deadlineLabel: string;
   targetDate: string; // ISO date for countdown
+  eventDateLabel: string;
+  isUpcoming?: boolean;
   accentColor: string; // Keep for compatibility
   accent: string;
   accentSoft: string;
@@ -53,15 +55,64 @@ export interface SeasonCategory {
   description: string;
 }
 
-export const SEASONS: SeasonCategory[] = [
+export const SEASON_EVENT_DATES: Record<
+  SeasonId,
+  {
+    month: number;
+    day: number;
+    eventDateLabel: string;
+    deadlineLabel: string;
+  }
+> = {
+  'navidad': {
+    month: 12,
+    day: 25,
+    eventDateLabel: '25 de Diciembre',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada antes del 25 de Diciembre:'
+  },
+  'dia-del-amor': {
+    month: 2,
+    day: 14,
+    eventDateLabel: '14 de Febrero',
+    deadlineLabel: 'Cierre de pedidos especiales para el Día del Amor (14 de Febrero):'
+  },
+  'dia-del-padre': {
+    month: 3,
+    day: 19,
+    eventDateLabel: '19 de Marzo',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada para el Día del Padre (19 de Marzo):'
+  },
+  'dia-de-la-madre': {
+    month: 5,
+    day: 27,
+    eventDateLabel: '27 de Mayo',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada para el Día de la Madre (27 de Mayo):'
+  },
+  'identidad-boliviana': {
+    month: 8,
+    day: 6,
+    eventDateLabel: '6 de Agosto',
+    deadlineLabel: 'Cierre de pedidos para las Fiestas Patrias de Bolivia (6 de Agosto):'
+  },
+  'halloween': {
+    month: 10,
+    day: 31,
+    eventDateLabel: '31 de Octubre',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada antes del 31 de Octubre:'
+  }
+};
+
+export const BASE_SEASONS: SeasonCategory[] = [
   {
     id: 'navidad',
     name: 'Navidad & Fin de Año',
     shortName: 'Navidad',
     iconName: 'TreePine',
     hasCountdown: true,
-    deadlineLabel: 'Cierre de pedidos con entrega garantizada antes del 24 de Diciembre:',
-    targetDate: '2026-12-20T23:59:59',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada antes del 25 de Diciembre:',
+    targetDate: '2026-12-25T23:59:59',
+    eventDateLabel: '25 de Diciembre',
+    isUpcoming: false,
     accentColor: '#D32F2F',
     accent: '#D32F2F',
     accentSoft: 'rgba(211, 47, 47, 0.15)',
@@ -77,7 +128,9 @@ export const SEASONS: SeasonCategory[] = [
     iconName: 'Ghost',
     hasCountdown: true,
     deadlineLabel: 'Cierre de pedidos con entrega garantizada antes del 31 de Octubre:',
-    targetDate: '2027-10-27T23:59:59',
+    targetDate: '2027-10-31T23:59:59',
+    eventDateLabel: '31 de Octubre',
+    isUpcoming: false,
     accentColor: '#E8590C',
     accent: '#E8590C',
     accentSoft: 'rgba(232, 89, 12, 0.16)',
@@ -92,8 +145,10 @@ export const SEASONS: SeasonCategory[] = [
     shortName: 'Día del amor',
     iconName: 'Heart',
     hasCountdown: true,
-    deadlineLabel: 'Cierre de pedidos especiales para el Día del Amor:',
-    targetDate: '2027-02-12T23:59:59',
+    deadlineLabel: 'Cierre de pedidos especiales para el Día del Amor (14 de Febrero):',
+    targetDate: '2027-02-14T23:59:59',
+    eventDateLabel: '14 de Febrero',
+    isUpcoming: true,
     accentColor: '#E91E63',
     accent: '#E91E63',
     accentSoft: 'rgba(233, 30, 99, 0.16)',
@@ -108,8 +163,10 @@ export const SEASONS: SeasonCategory[] = [
     shortName: 'Día del padre',
     iconName: 'Award',
     hasCountdown: true,
-    deadlineLabel: 'Cierre de pedidos con entrega garantizada para el Día del Padre:',
-    targetDate: '2027-03-17T23:59:59',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada para el Día del Padre (19 de Marzo):',
+    targetDate: '2027-03-19T23:59:59',
+    eventDateLabel: '19 de Marzo',
+    isUpcoming: true,
     accentColor: '#0B63E5',
     accent: '#0B63E5',
     accentSoft: 'rgba(11, 99, 229, 0.16)',
@@ -124,8 +181,10 @@ export const SEASONS: SeasonCategory[] = [
     shortName: 'Día de la madre',
     iconName: 'Flower2',
     hasCountdown: true,
-    deadlineLabel: 'Cierre de pedidos con entrega garantizada para el Día de la Madre:',
-    targetDate: '2027-05-25T23:59:59',
+    deadlineLabel: 'Cierre de pedidos con entrega garantizada para el Día de la Madre (27 de Mayo):',
+    targetDate: '2027-05-27T23:59:59',
+    eventDateLabel: '27 de Mayo',
+    isUpcoming: true,
     accentColor: '#D81B60',
     accent: '#D81B60',
     accentSoft: 'rgba(216, 27, 96, 0.16)',
@@ -139,9 +198,11 @@ export const SEASONS: SeasonCategory[] = [
     name: 'Colección Identidad Boliviana',
     shortName: 'Identidad Boliviana',
     iconName: 'Flag',
-    hasCountdown: false,
-    deadlineLabel: '',
-    targetDate: '2027-12-31T23:59:59',
+    hasCountdown: true,
+    deadlineLabel: 'Cierre de pedidos para las Fiestas Patrias de Bolivia (6 de Agosto):',
+    targetDate: '2027-08-06T23:59:59',
+    eventDateLabel: '6 de Agosto',
+    isUpcoming: true,
     accentColor: '#D32F2F',
     accent: '#D32F2F',
     accentSoft: 'rgba(211, 47, 47, 0.16)',
@@ -151,6 +212,45 @@ export const SEASONS: SeasonCategory[] = [
     description: 'Diseños exclusivos inspirados en la cultura, fauna andina, símbolos patrios y tradiciones de Bolivia en poleras, gorras, termos y souvenirs.'
   }
 ];
+
+export function getSeasonTargetDate(seasonId: SeasonId, now = new Date()): Date {
+  const info = SEASON_EVENT_DATES[seasonId];
+  if (!info) return new Date();
+  const year = now.getFullYear();
+  let target = new Date(year, info.month - 1, info.day, 23, 59, 59, 999);
+  if (now.getTime() > target.getTime()) {
+    target = new Date(year + 1, info.month - 1, info.day, 23, 59, 59, 999);
+  }
+  return target;
+}
+
+export function isSeasonCountdownActive(seasonId: SeasonId, now = new Date()): boolean {
+  const target = getSeasonTargetDate(seasonId, now);
+  const startWindow = new Date(target);
+  startWindow.setMonth(startWindow.getMonth() - 1);
+  return now >= startWindow && now <= target;
+}
+
+export function getSortedSeasons(now = new Date()): SeasonCategory[] {
+  return [...BASE_SEASONS]
+    .map((s) => {
+      const target = getSeasonTargetDate(s.id, now);
+      const info = SEASON_EVENT_DATES[s.id];
+      return {
+        ...s,
+        targetDate: target.toISOString(),
+        eventDateLabel: info?.eventDateLabel || '',
+        deadlineLabel: info?.deadlineLabel || s.deadlineLabel
+      };
+    })
+    .sort((a, b) => {
+      const diffA = new Date(a.targetDate).getTime() - now.getTime();
+      const diffB = new Date(b.targetDate).getTime() - now.getTime();
+      return diffA - diffB;
+    });
+}
+
+export const SEASONS: SeasonCategory[] = getSortedSeasons();
 
 export const SEASONAL_ITEMS: SeasonalItem[] = [
   // =================== NAVIDAD & FIN DE AÑO 2026 ===================
@@ -895,581 +995,11 @@ export const SEASONAL_ITEMS: SeasonalItem[] = [
     featured: false
   },
 
-  // =================== DÍA DEL AMOR ===================
-  {
-    id: 'amor-combo-parejas-perfect-match',
-    seasonId: 'dia-del-amor',
-    name: 'Combo Pareja Poleras y Tazas',
-    badge: 'Top Día del Amor',
-    tagline: 'Poleras complementarias + Tazas mágicas que revelan foto con calor',
-    description: 'El kit más vendido para enamorados: 2 poleras combinadas con diseños sincronizados + 2 tazas mágicas termosensibles con su foto favorita.',
-    includes: [
-      '2 Poleras de algodón peinado con diseño complementario (tallas a elección)',
-      '2 Tazas mágicas termosensibles de 11oz',
-      '2 Llaveros de madera cortados a láser con iniciales y fecha',
-      'Empaque de regalo con lazo satinado'
-    ],
-    originalPrice: 220,
-    promoPrice: 175,
-    image: '/images/products/taza-magica.webp',
-    techniques: ['DTF Textil', 'Sublimación Mágica', 'Grabado Láser'],
-    featured: true
-  },
-  {
-    id: 'amor-duo-poleras-pareja',
-    seasonId: 'dia-del-amor',
-    name: 'Poleras Dúo King & Queen',
-    badge: 'Especial Parejas',
-    tagline: '2 Poleras de algodón peinado con estampado DTF de alta definición',
-    description: 'Set de 2 poleras personalizadas para novios y esposos con ilustraciones conectadas, fechas especiales o frases de pareja.',
-    includes: [
-      '2 Poleras 100% algodón peinado (colores blanco, negro o rojo)',
-      'Estampado DTF textil resistente a lavados',
-      'Personalización con nombres o fecha de aniversario',
-      'Presentación lista para obsequiar'
-    ],
-    originalPrice: 150,
-    promoPrice: 120,
-    image: '/images/products/polera-personalizada.webp',
-    techniques: ['DTF Textil Full Color', 'Algodón Peinado'],
-    featured: true
-  },
-  {
-    id: 'amor-cojin-cuadro-spotify',
-    seasonId: 'dia-del-amor',
-    name: 'Set Cojín y Cuadro Spotify',
-    badge: 'Recuerdo Eterno',
-    tagline: 'Su foto favorita y el código escaneable de su canción especial',
-    description: 'Cojín de felpa suave sublimado en alta resolución + Cuadro decorativo con código de canción de Spotify y fecha de aniversario.',
-    includes: [
-      'Cojín 40x40 cm con relleno siliconado y cierre oculto',
-      'Cuadro fotográfico de 20x30 cm con placa sublimada HD',
-      'Diseño personalizado con código Spotify funcional'
-    ],
-    originalPrice: 135,
-    promoPrice: 105,
-    image: '/images/products/almohadas.webp',
-    techniques: ['Sublimación Full Color'],
-    featured: true
-  },
-  {
-    id: 'amor-duo-hoodies-bordados',
-    seasonId: 'dia-del-amor',
-    name: 'Canguros Dúo Bordados',
-    badge: 'Edición Premium',
-    tagline: '2 Canguros abrigados con bordado de fecha en números romanos',
-    description: 'Pareja de canguros hoodie en algodón frisado de alto gramaje con su fecha especial bordada en el pecho e iniciales en la manga.',
-    includes: [
-      '2 Canguros Hoodie pesados con capucha forrada y bolsillo canguro',
-      'Bordado computarizado de alta densidad en pecho y manga',
-      'Tallas S a XXL a elección',
-      'Caja de regalo especial'
-    ],
-    originalPrice: 310,
-    promoPrice: 260,
-    image: '/images/products/sudadera-hoodie.webp',
-    techniques: ['Bordado Computarizado', 'DTF Textil'],
-    featured: true
-  },
-  {
-    id: 'amor-par-tazas-magicas',
-    seasonId: 'dia-del-amor',
-    name: 'Dúo Tazas Mágicas',
-    badge: 'Efecto Sorpresa',
-    tagline: 'Negras en frío y revelan sus fotos al servir café o té caliente',
-    description: 'Par de tazas mágicas importadas de 11 onzas personalizadas con collage fotográfico y dedicatoria romántica.',
-    includes: [
-      '2 Tazas mágicas termosensibles de cerámica AAA',
-      'Impresión panorámica full color de alta nitidez',
-      '2 Cajas individuales de regalo'
-    ],
-    originalPrice: 90,
-    promoPrice: 70,
-    image: '/images/products/taza-magica.webp',
-    techniques: ['Sublimación Termosensible'],
-    featured: false
-  },
-  {
-    id: 'amor-rompecabezas-fotografico',
-    seasonId: 'dia-del-amor',
-    name: 'Rompecabezas con Foto',
-    badge: 'Detalle Creativo',
-    tagline: 'Armen juntos su mejor recuerdo fotográfico',
-    description: 'Rompecabezas brillante de alta rigidez sublimado con su fotografía favorita y frase oculta para descubrir al armarlo.',
-    includes: [
-      'Rompecabezas sublimado a todo color con acabado brillante',
-      'Caja personalizada con la imagen guía en la tapa',
-      'Diseño y retoque fotográfico incluido'
-    ],
-    originalPrice: 60,
-    promoPrice: 45,
-    image: '/images/products/rompecabezas.webp',
-    techniques: ['Sublimación HD'],
-    featured: false
-  },
-  {
-    id: 'amor-portarretrato-laser',
-    seasonId: 'dia-del-amor',
-    name: 'Portarretrato Aniversario',
-    badge: 'Diseño Elegante',
-    tagline: 'Fotografía transferida en alta definición con soporte de mesa',
-    description: 'Pieza decorativa ideal para el velador o escritorio con fotografía de pareja y grabado de nombres.',
-    includes: [
-      'Portarretrato personalizado de acabado brillante',
-      'Soporte de exhibición incluido',
-      'Empaque protector para regalo'
-    ],
-    originalPrice: 85,
-    promoPrice: 65,
-    image: '/images/products/portarretratos.webp',
-    techniques: ['Sublimación HD', 'Grabado Láser'],
-    featured: false
-  },
-  {
-    id: 'amor-pack-termo-taza',
-    seasonId: 'dia-del-amor',
-    name: 'Box Termo, Taza y Llavero',
-    badge: 'Kit Completo',
-    tagline: 'Un regalo práctico y romántico para acompañarlo todo el día',
-    description: 'Combinación de termo de acero grabado a láser con su nombre, taza bicolor sublimada y llavero personalizado.',
-    includes: [
-      'Termo de acero inoxidable 500ml grabado con láser',
-      'Taza cerámica con interior y asa roja o rosada',
-      'Llavero doble en MDF / Acrílico',
-      'Caja de presentación decorada'
-    ],
-    originalPrice: 145,
-    promoPrice: 115,
-    image: '/images/products/regalos-promocionales.webp',
-    techniques: ['Grabado Láser', 'Sublimación'],
-    featured: false
-  },
-
-  // =================== DÍA DEL PADRE ===================
-  {
-    id: 'padre-kit-ejecutivo-termo-libreta',
-    seasonId: 'dia-del-padre',
-    name: 'Kit Papá Ejecutivo',
-    badge: 'Top Día del Padre',
-    tagline: 'El regalo más elegante para el escritorio o vehículo de papá',
-    description: 'Caja rígida con termo inteligente LED de acero inoxidable grabado a láser con el nombre de papá + libreta ejecutiva y bolígrafo metálico.',
-    includes: [
-      'Termo digital 500ml con sensor táctil de temperatura y grabado láser',
-      'Libreta ejecutiva de eco-cuero personalizada',
-      'Bolígrafo metálico grabado con su nombre o iniciales',
-      'Caja rígida de lujo lista para entregar'
-    ],
-    originalPrice: 165,
-    promoPrice: 130,
-    image: '/images/products/termos.webp',
-    techniques: ['Grabado Láser CNC', 'Impresión UV'],
-    featured: true
-  },
-  {
-    id: 'padre-combo-parrillero-asador',
-    seasonId: 'dia-del-padre',
-    name: 'Combo Papá Parrillero',
-    badge: 'Favorito de Papá',
-    tagline: 'Para los papás que dominan la parrilla el fin de semana',
-    description: 'Mandil parrillero en gabardina pesada con aplicaciones de cuero y bordado personalizado + vaso térmico grabado en láser.',
-    includes: [
-      'Mandil de gabardina gruesa con bolsillos y correas regulables',
-      'Bordado computarizado con su nombre ("La Parrilla de Papá")',
-      'Termo o vaso cervecero de acero grabado a láser'
-    ],
-    originalPrice: 160,
-    promoPrice: 125,
-    image: '/images/products/mandiles.webp',
-    techniques: ['Bordado Computarizado', 'Grabado Láser'],
-    featured: true
-  },
-  {
-    id: 'padre-polera-mejor-papa',
-    seasonId: 'dia-del-padre',
-    name: 'Polera El Mejor Papá',
-    badge: 'Clásico para Papá',
-    tagline: 'Algodón peinado 20/1 con diseño personalizado e hijos',
-    description: 'Polera confeccionada en suave algodón peinado con estampado DTF de alta durabilidad: personalízala con los nombres de sus hijos o su hobby favorito.',
-    includes: [
-      'Polera 100% algodón peinado en negro, azul marino o blanco',
-      'Estampado DTF textil de tacto suave y alta resistencia',
-      'Tallas S, M, L, XL, XXL y XXXL'
-    ],
-    originalPrice: 85,
-    promoPrice: 65,
-    image: '/images/products/polera-personalizada.webp',
-    techniques: ['DTF Textil Full Color'],
-    featured: true
-  },
-  {
-    id: 'padre-canguro-hoodie-bordado',
-    seasonId: 'dia-del-padre',
-    name: 'Canguro Papá Bordado',
-    badge: 'Invierno & Confort',
-    tagline: 'Sudadera pesada con capucha ideal para el frío de junio/marzo',
-    description: 'Canguro hoodie de frisa gruesa y suave con diseño sobrio bordado o estampado en DTF para papá.',
-    includes: [
-      'Canguro Hoodie de alto gramaje con bolsillo frontal',
-      'Personalización en pecho con bordado o DTF',
-      'Tallas S a XXL con costuras reforzadas'
-    ],
-    originalPrice: 175,
-    promoPrice: 145,
-    image: '/images/products/sudadera-hoodie.webp',
-    techniques: ['Bordado Computarizado', 'DTF Textil'],
-    featured: true
-  },
-  {
-    id: 'padre-gorra-trucker-3d',
-    seasonId: 'dia-del-padre',
-    name: 'Gorra Papá Bordado 3D',
-    badge: 'Estilo & Sol',
-    tagline: 'Gorra estructurada con parche o bordado en alto relieve',
-    description: 'Gorra personalizada con las iniciales de papá, su equipo, marca de autos o frase favorita en bordado 3D o parche grabado.',
-    includes: [
-      'Gorra Trucker o Snapback de 6 paneles de primera calidad',
-      'Bordado 3D frontal o parche de eco-cuero grabado a láser',
-      'Cierre trasero ajustable'
-    ],
-    originalPrice: 65,
-    promoPrice: 50,
-    image: '/images/products/gorra-trucker.webp',
-    techniques: ['Bordado 3D', 'Parche Láser'],
-    featured: false
-  },
-  {
-    id: 'padre-tomatodo-deportivo-laser',
-    seasonId: 'dia-del-padre',
-    name: 'Tomatodo Térmico Papá',
-    badge: 'Sport & Gym',
-    tagline: 'Hidratación térmica para el gimnasio, oficina o viajes',
-    description: 'Botella deportiva metálica de alta resistencia con tapa antiderrame y grabado láser permanente.',
-    includes: [
-      'Tomatodo metáico 750ml con pico deportivo',
-      'Grabado láser indeleble con nombre y escudo/logo',
-      'Caja individual de presentación'
-    ],
-    originalPrice: 75,
-    promoPrice: 55,
-    image: '/images/products/tomatodos.webp',
-    techniques: ['Grabado Láser'],
-    featured: false
-  },
-  {
-    id: 'padre-agenda-ejecutiva-grabada',
-    seasonId: 'dia-del-padre',
-    name: 'Agenda Ejecutiva Papá',
-    badge: 'Organización VIP',
-    tagline: 'Tapa en eco-cuero cosido con grabado bajo relieve',
-    description: 'Agenda diaria para el trabajo y proyectos de papá, personalizada con su nombre, profesión y dedicatoria en la portada.',
-    includes: [
-      'Agenda ejecutiva encuadernada con cinta separadora',
-      'Grabado láser personalizado en tapa frontal',
-      'Bolígrafo metálico de obsequio'
-    ],
-    originalPrice: 95,
-    promoPrice: 75,
-    image: '/images/products/agendas.webp',
-    techniques: ['Grabado Láser CNC'],
-    featured: false
-  },
-
-  // =================== DÍA DE LA MADRE ===================
-  {
-    id: 'madre-kit-homenaje-termo-libreta',
-    seasonId: 'dia-de-la-madre',
-    name: 'Kit Homenaje Mamá',
-    badge: 'Top Día de la Madre',
-    tagline: 'Un obsequio fino con dedicatoria grabada para mamá',
-    description: 'Termo inteligente de acero inoxidable grabado a láser con el nombre de mamá y flores + libreta ejecutiva y bolígrafo a juego.',
-    includes: [
-      'Termo digital de acero 500ml con visor LED de temperatura',
-      'Libreta personalizada con frase emotiva para mamá',
-      'Bolígrafo metálico grabado',
-      'Caja rígida decorada con lazo'
-    ],
-    originalPrice: 165,
-    promoPrice: 130,
-    image: '/images/products/termos.webp',
-    techniques: ['Grabado Láser', 'Impresión UV'],
-    featured: true
-  },
-  {
-    id: 'madre-set-cojin-taza-floral',
-    seasonId: 'dia-de-la-madre',
-    name: 'Set Cojín y Taza Mamá',
-    badge: 'Más Regalado',
-    tagline: 'Sus mejores fotos familiares en un dúo lleno de cariño',
-    description: 'Cojín suave de 40x40 cm sublimado con collage familiar y dedicatoria + taza cerámica de 11oz con interior de color a juego.',
-    includes: [
-      'Cojín 40x40 cm con relleno siliconado hipoalergénico',
-      'Taza bicolor 11oz sublimada en alta definición',
-      'Diseño floral personalizado con nombres de hijos y nietos'
-    ],
-    originalPrice: 110,
-    promoPrice: 85,
-    image: '/images/products/almohadas.webp',
-    techniques: ['Sublimación Full Color'],
-    featured: true
-  },
-  {
-    id: 'madre-combo-reina-cocina',
-    seasonId: 'dia-de-la-madre',
-    name: 'Combo Mandil y Taza Mamá',
-    badge: 'Favorito Familiar',
-    tagline: 'Mandil de gabardina con bordado floral y nombre de mamá',
-    description: 'Delantal de cocina en tela antimanchas de alta durabilidad con bordado computarizado fino + taza personalizada.',
-    includes: [
-      'Mandil con hebilla ajustable, bolsillo amplio y bordado',
-      'Taza cerámica de 11oz con frase o fotografía',
-      'Empaque de regalo incluido'
-    ],
-    originalPrice: 115,
-    promoPrice: 90,
-    image: '/images/products/mandiles.webp',
-    techniques: ['Bordado Computarizado', 'Sublimación'],
-    featured: true
-  },
-  {
-    id: 'madre-cuadro-familiar-personalizado',
-    seasonId: 'dia-de-la-madre',
-    name: 'Cuadro Familiar Mamá',
-    badge: 'Recuerdo para Siempre',
-    tagline: 'Retrato familiar en acabado brillante de galería',
-    description: 'Cuadro decorativo de alta resolución con las fotografías más emotivas de mamá junto a toda la familia.',
-    includes: [
-      'Cuadro personalizado 20x30 cm listo para colgar o apoyar',
-      'Impresión HD con protección contra rayos UV',
-      'Retoque fotográfico y diseño con dedicatoria incluidos'
-    ],
-    originalPrice: 95,
-    promoPrice: 75,
-    image: '/images/products/cuadros-personalizados.webp',
-    techniques: ['Sublimación HD'],
-    featured: true
-  },
-  {
-    id: 'madre-polera-mama-increible',
-    seasonId: 'dia-de-la-madre',
-    name: 'Polera Mamá Increíble',
-    badge: 'Edición Mamá',
-    tagline: 'Prenda suave con estampado floral y detalles dorados',
-    description: 'Polera femenina o unisex en algodón peinado 20/1 con diseño exclusivo para el Día de la Madre y los nombres de sus hijos.',
-    includes: [
-      'Polera 100% algodón peinado (blanco, rosa, negro o rojo)',
-      'Estampado DTF textil con detalles en color oro',
-      'Tallas S, M, L, XL y XXL'
-    ],
-    originalPrice: 85,
-    promoPrice: 65,
-    image: '/images/products/polera-personalizada.webp',
-    techniques: ['DTF Textil Full Color'],
-    featured: false
-  },
-  {
-    id: 'madre-tote-bag-ecologica',
-    seasonId: 'dia-de-la-madre',
-    name: 'Bolsa Tote Bag Mamá',
-    badge: 'Práctica & Eco',
-    tagline: 'Bolso de tela resistente con ilustración botánica y frase',
-    description: 'Tote bag confeccionada en tocuyo grueso de primera calidad con asas reforzadas y estampado DTF de alta definición.',
-    includes: [
-      'Bolsa Tote Bag 38x42 cm con fuelle y costuras dobles',
-      'Estampado personalizado a todo color',
-      'Llavero de madera grabado de regalo'
-    ],
-    originalPrice: 55,
-    promoPrice: 40,
-    image: '/images/products/bolsas-ecologicas.webp',
-    techniques: ['DTF Textil', 'Sublimación'],
-    featured: false
-  },
-  {
-    id: 'madre-plato-ceramica-decorativa',
-    seasonId: 'dia-de-la-madre',
-    name: 'Plato Decorativo Mamá',
-    badge: 'Edición Clásica',
-    tagline: 'Pieza de porcelana sublimada con borde dorado y foto familiar',
-    description: 'Clásico plato decorativo de cerámica brillante ideal para vitrinas y salas, personalizado con fotografía y homenaje a mamá.',
-    includes: [
-      'Plato de cerámica esmaltada con impresión central HD',
-      'Pedestal / soporte de exhibición incluido',
-      'Caja protectora para obsequio'
-    ],
-    originalPrice: 80,
-    promoPrice: 60,
-    image: '/images/products/platos-decorativos.webp',
-    techniques: ['Sublimación Cerámica'],
-    featured: false
-  },
-  {
-    id: 'madre-taza-magica-collage',
-    seasonId: 'dia-de-la-madre',
-    name: 'Taza Mágica Mamá',
-    badge: 'Detalle Sorpresa',
-    tagline: 'Revela las fotos de sus hijos al verter agua caliente',
-    description: 'Taza mágica de 11 onzas con recubrimiento sensible al calor que descubre un hermoso diseño familiar en segundos.',
-    includes: [
-      'Taza mágica 11oz importada calidad AAA',
-      'Diseño de collage con hasta 4 fotografías y frase',
-      'Cajita individual de regalo'
-    ],
-    originalPrice: 50,
-    promoPrice: 38,
-    image: '/images/products/taza-magica.webp',
-    techniques: ['Sublimación Termosensible'],
-    featured: false
-  },
-
-  // =================== IDENTIDAD BOLIVIANA (COLECCIÓN PERMANENTE) ===================
-  {
-    id: 'bolivia-pack-civico-orgullo',
-    seasonId: 'identidad-boliviana',
-    name: 'Pack Orgullo Boliviano',
-    badge: 'Top Bolivia',
-    tagline: 'Indumentaria de gala con escudo, tricolor o emblema departamental',
-    description: 'Gorra estructurada con bordado en alto relieve 3D de Bolivia + polera polo piqué con bordado en pecho y pin metálico.',
-    includes: [
-      'Gorra de gabardina pesada con bordado 3D de alta densidad',
-      'Polera o Polo 100% algodón con bordado tricolor',
-      'Pin o escarapela metálica de obsequio'
-    ],
-    originalPrice: 125,
-    promoPrice: 95,
-    image: '/images/products/gorras.webp',
-    techniques: ['Bordado 3D Computarizado'],
-    featured: true
-  },
-  {
-    id: 'bolivia-polera-llama-andina',
-    seasonId: 'identidad-boliviana',
-    name: 'Polera Llama Andina',
-    badge: 'Diseño Exclusivo',
-    tagline: 'Ilustración original de llama boliviana con chullo, chalina y gafas',
-    description: 'Uno de los diseños más queridos por bolivianos y turistas: polera en algodón peinado 20/1 con arte andino moderno en DTF full color.',
-    includes: [
-      'Precio: 65 Bs. la unidad | 120 Bs. el par',
-      'Opción con Logo Mediano: 38 Bs.',
-      'Tallas estándar: S, M, L (tallas superiores consultar para cotizar)'
-    ],
-    originalPrice: 85,
-    promoPrice: 65,
-    image: '/images/products/polera-personalizada.webp',
-    techniques: ['DTF Textil Full Color', 'Logo Mediano (38 Bs.)'],
-    featured: true
-  },
-  {
-    id: 'bolivia-polera-cultura-departamentos',
-    seasonId: 'identidad-boliviana',
-    name: 'Polera Cultura de Bolivia',
-    badge: 'Identidad Nacional',
-    tagline: 'Arte gráfico inspirado en La Paz, Santa Cruz, Cochabamba y toda Bolivia',
-    description: 'Polera conmemorativa con ilustraciones del Illimani, Salar de Uyuni, Cristo de la Concordia, Chiquitanía o carnaval boliviano.',
-    includes: [
-      'Precio: 65 Bs. la unidad | 120 Bs. el par',
-      'Opción con Logo Mediano: 38 Bs.',
-      'Tallas estándar: S, M, L (tallas superiores consultar para cotizar)'
-    ],
-    originalPrice: 85,
-    promoPrice: 65,
-    image: '/images/products/polera-personalizada.webp',
-    techniques: ['DTF Textil Full Color', 'Logo Mediano (38 Bs.)'],
-    featured: true
-  },
-  {
-    id: 'bolivia-termo-acero-escudo',
-    seasonId: 'identidad-boliviana',
-    name: 'Termo de Acero Bolivia',
-    badge: 'Souvenir Premium',
-    tagline: 'Grabado láser permanente con símbolos patrios y tu nombre',
-    description: 'Termo de acero inoxidable de 500ml grabado con el mapa de Bolivia, tejidos andinos o escudo nacional junto a tu nombre.',
-    includes: [
-      'Termo térmico 500ml doble capa de acero inoxidable',
-      'Grabado láser CNC de alta precisión',
-      'Caja individual lista para viaje o regalo'
-    ],
-    originalPrice: 95,
-    promoPrice: 75,
-    image: '/images/products/termos.webp',
-    techniques: ['Grabado Láser CNC'],
-    featured: true
-  },
-  {
-    id: 'bolivia-taza-tradiciones',
-    seasonId: 'identidad-boliviana',
-    name: 'Taza Folklore de Bolivia',
-    badge: 'Recuerdo de Bolivia',
-    tagline: 'Taza bicolor 11oz con arte folklórico, diablada, morenada y paisajes',
-    description: 'Taza de cerámica sublimada a todo color con motivos culturales bolivianos, ideal para el desayuno o para obsequiar a visitantes.',
-    includes: [
-      'Taza cerámica 11oz grado AAA (blanca o interior rojo/verde/amarillo)',
-      'Sublimación panorámica de alto brillo',
-      'Caja individual incluida'
-    ],
-    originalPrice: 40,
-    promoPrice: 30,
-    image: '/images/products/taza-colores.webp',
-    techniques: ['Sublimación Digital HD'],
-    featured: false
-  },
-  {
-    id: 'bolivia-pack-panoletas-escarapelas',
-    seasonId: 'identidad-boliviana',
-    name: 'Pack Pañoletas y Escarapelas',
-    badge: 'Mayorista Institucional',
-    tagline: 'Para colegios, fraternidades, comparsas e instituciones públicas',
-    description: 'Set institucional de 20 pañoletas en satén brillante sublimadas a todo color con la tricolor o bandera departamental.',
-    includes: [
-      '20 Pañoletas de satén fino con dobladillo reforzado',
-      '20 Escarapelas o chapitas con broche de seguridad',
-      'Descuento mayorista ya aplicado'
-    ],
-    originalPrice: 220,
-    promoPrice: 170,
-    image: '/images/products/chapitas.webp',
-    techniques: ['Sublimación Textil'],
-    featured: false
-  },
-  {
-    id: 'bolivia-pines-escarapelas-metal',
-    seasonId: 'identidad-boliviana',
-    name: 'Set 12 Pines de Bolivia',
-    badge: 'Protocolo & Gala',
-    tagline: 'Pines de solapa con acabado brillante en resina epóxica UV',
-    description: 'Docena de pines metálicos personalizados con la bandera boliviana, escudo o emblema de tu institución para trajes y uniformes.',
-    includes: [
-      '12 Pines metálicos con broche mariposa de seguridad',
-      'Impresión UV con recubrimiento de gota de resina cristalina',
-      'Presentación individual'
-    ],
-    originalPrice: 120,
-    promoPrice: 90,
-    image: '/images/products/pines.webp',
-    techniques: ['Impresión UV & Resina'],
-    featured: false
-  },
-  {
-    id: 'bolivia-tote-bag-arte-andino',
-    seasonId: 'identidad-boliviana',
-    name: 'Bolsa Tote Bag Bolivia',
-    badge: 'Eco & Cultural',
-    tagline: 'Tocuyo 100% algodón boliviano con ilustración cultural a todo color',
-    description: 'Bolso ecológico reutilizable de tocuyo grueso estampado con motivos de aguayo, fauna andina y frases bolivianas.',
-    includes: [
-      'Bolsa Tote Bag 38x42 cm de tocuyo nacional reforzado',
-      'Estampado DTF textil de alta durabilidad',
-      'Precios especiales por docena para ferias y turismo'
-    ],
-    originalPrice: 50,
-    promoPrice: 35,
-    image: '/images/products/bolsas-ecologicas.webp',
-    techniques: ['DTF Textil', 'Serigrafía'],
-    featured: false
-  }
-];
+  ];
 
 // Helper to convert a seasonal item to a Product-like structure for the cart & modal
-export const seasonalItemToProduct = (item: SeasonalItem): Product => {
+export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: boolean = true): Product => {
+  const activePrice = isDiscountActive ? item.promoPrice : item.originalPrice;
   const isCanguro = item.name.toLowerCase().includes('canguro') || item.name.toLowerCase().includes('sudadera');
   const isPoleraOnly =
     !isCanguro &&
@@ -1494,7 +1024,7 @@ export const seasonalItemToProduct = (item: SeasonalItem): Product => {
     categoryName: seasonMeta ? seasonMeta.name : `Colección ${item.seasonId.replace(/-/g, ' ').toUpperCase()}`,
     shortDescription: item.tagline || item.description,
     fullDescription: `${item.description}\n\nDetalles y lo que incluye:\n${item.includes.map(inc => `• ${inc}`).join('\n')}${isPoleraOnly ? '\n• Precios estándar en poleras: 65 Bs. unidad | 120 Bs. el par | Logos medianos a 38 Bs.\n• Tallas disponibles: S, M, L (Tallas superiores consultar para cotizar).' : isCanguro ? '\n• Tallas disponibles: S, M, L (Tallas superiores consultar para cotizar).' : ''}`,
-    price: item.promoPrice,
+    price: activePrice,
     unit: isShirt ? 'unidad' : 'pack / unidad',
     rating: 5.0,
     reviewsCount: 38,
