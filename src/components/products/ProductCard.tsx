@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingBag, Eye, Check } from 'lucide-react';
 import { Product } from '../../data/products';
 import { useCart } from '../../context/CartContext';
@@ -16,6 +16,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
   const { addItem, setIsCartOpen } = useCart();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
+
+  // Auto-rotación y gestos para productos con múltiples imágenes (idéntico al catálogo navideño)
+  const hasMultipleImages = Boolean(product.gallery && product.gallery.length > 1);
+  const images = hasMultipleImages ? product.gallery! : [product.image];
+  const numImages = images.length;
+
+  const [slideStep, setSlideStep] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const dragStartXRef = useRef(0);
+  const dragDistRef = useRef(0);
+
+  // Cambio automático continuo cada 3 segundos
+  useEffect(() => {
+    if (!hasMultipleImages || isHovered || isDragging) return;
+
+    const timer = setInterval(() => {
+      setSlideStep((prev) => prev + 1);
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [hasMultipleImages, isHovered, isDragging]);
 
   const handleBuyClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -42,13 +65,63 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
   };
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       {isChristmas && <GiftBow size="md" position="top-right" style={{ top: '8px', right: '8px', zIndex: 3 }} />}
 
-      {/* 1. Foto del Producto (al tocar abre modal de detalle) */}
+      {/* 1. Foto del Producto (al tocar abre modal de detalle / soporta arrastre y auto-rotación) */}
       <div
         className={`product-image-box ${!imageLoaded ? 'skeleton-loading' : ''}`}
-        onClick={() => onOpenDetails(product)}
+        onPointerDown={(e) => {
+          if (!hasMultipleImages) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {}
+          setIsDragging(true);
+          dragStartXRef.current = e.clientX;
+          dragDistRef.current = 0;
+          setDragOffset(0);
+        }}
+        onPointerMove={(e) => {
+          if (!isDragging || !hasMultipleImages) return;
+          const delta = e.clientX - dragStartXRef.current;
+          dragDistRef.current = Math.abs(delta);
+          setDragOffset(delta);
+        }}
+        onPointerUp={(e) => {
+          if (!isDragging || !hasMultipleImages) return;
+          try {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          } catch {}
+          if (Math.abs(dragOffset) > 25) {
+            if (dragOffset < 0) {
+              setSlideStep((prev) => prev + 1);
+            } else {
+              setSlideStep((prev) => (prev - 1 + numImages) % numImages);
+            }
+          }
+          setIsDragging(false);
+          setDragOffset(0);
+        }}
+        onPointerCancel={(e) => {
+          if (!isDragging || !hasMultipleImages) return;
+          try {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+          } catch {}
+          setIsDragging(false);
+          setDragOffset(0);
+        }}
+        onClick={() => {
+          if (dragDistRef.current > 8) {
+            dragDistRef.current = 0;
+            return;
+          }
+          onOpenDetails(product);
+        }}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
@@ -59,13 +132,92 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         }}
         aria-label={`Ver detalles de ${product.name}`}
       >
-        <img
-          src={product.image}
-          alt={product.name}
-          className={`product-image ${imageLoaded ? 'loaded' : ''}`}
-          loading="lazy"
-          onLoad={() => setImageLoaded(true)}
-        />
+        {hasMultipleImages ? (() => {
+          const step = slideStep;
+          const currentImg = images[step % numImages];
+          const prevImg = images[(step - 1 + numImages) % numImages];
+          const nextImg = dragOffset < 0
+            ? images[(step + 1) % numImages]
+            : images[(step - 1 + numImages) % numImages];
+
+          if (isDragging && dragOffset !== 0) {
+            return (
+              <>
+                <img
+                  src={currentImg}
+                  alt={product.name}
+                  className="product-image loaded"
+                  draggable={false}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    transform: `translateX(${dragOffset}px)`,
+                    transition: 'none'
+                  }}
+                />
+                <img
+                  src={nextImg}
+                  alt={`${product.name} - Vista siguiente`}
+                  className="product-image loaded"
+                  draggable={false}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    transform: dragOffset < 0
+                      ? `translateX(calc(100% + ${dragOffset}px))`
+                      : `translateX(calc(-100% + ${dragOffset}px))`,
+                    transition: 'none'
+                  }}
+                />
+              </>
+            );
+          }
+
+          return (
+            <>
+              {step > 0 && (
+                <img
+                  key={`out-${step}`}
+                  src={prevImg}
+                  alt=""
+                  aria-hidden="true"
+                  className="product-image loaded dual-slide-out-left"
+                  draggable={false}
+                />
+              )}
+              <img
+                key={`in-${step}`}
+                src={currentImg}
+                alt={product.name}
+                className={`product-image loaded ${step > 0 ? 'dual-slide-in-left' : ''}`}
+                loading="lazy"
+                draggable={false}
+                onLoad={() => setImageLoaded(true)}
+              />
+            </>
+          );
+        })() : (
+          <img
+            src={product.image}
+            alt={product.name}
+            className={`product-image ${imageLoaded ? 'loaded' : ''}`}
+            loading="lazy"
+            onLoad={() => setImageLoaded(true)}
+            draggable={false}
+          />
+        )}
+
+        {/* Indicador de puntos (dots) para productos con múltiples imágenes */}
+        {hasMultipleImages && (
+          <div className="product-gallery-dots" aria-hidden="true">
+            {images.map((_, idx) => (
+              <span
+                key={idx}
+                className={`product-gallery-dot ${(slideStep % numImages) === idx ? 'active' : ''}`}
+              />
+            ))}
+          </div>
+        )}
 
         {product.badge && (
           <div className="product-badge-pill">
