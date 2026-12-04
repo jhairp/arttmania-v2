@@ -26,3 +26,9 @@ dist-ssr/
 *.sln
 *.sw?
 .DS_Store
+
+# Administrador privado de productos (vive FUERA del repositorio; estas reglas son un seguro por si se copia aqui)
+/admin/
+/art-mania-admin/
+/art-mania-admin*.zip
+catalog-*.json

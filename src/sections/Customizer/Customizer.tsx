@@ -12,7 +12,7 @@ import {
   Minus
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
-import { calculateDiscountedPrice } from '../../data/promotions';
+import { calculateDiscountedPrice, clampQuantity, getLimits, stepQuantity } from '../../data/promotions';
 import { buildDirectProductQuoteUrl } from '../../services/whatsapp';
 import { PRODUCTS } from '../../data/products';
 import { HummingbirdIcon } from '../../components/common/HummingbirdIcon';
@@ -31,7 +31,7 @@ interface MockupProduct {
   colors: { name: string; hex: string }[];
 }
 
-const CUSTOMIZABLE_PRODUCTS: MockupProduct[] = [
+const BASE_MOCKUP_PRODUCTS: MockupProduct[] = [
   {
     id: 'polera-personalizada',
     name: 'Polera de Algodón Peinado',
@@ -116,6 +116,14 @@ const CUSTOMIZABLE_PRODUCTS: MockupProduct[] = [
   }
 ];
 
+// Precio y técnicas salen del catálogo (administrador); aquí solo quedan los datos del mockup visual.
+// Si un producto se oculta o elimina en el administrador, deja de ofrecerse en el personalizador.
+const LIVE_MOCKUP_PRODUCTS: MockupProduct[] = BASE_MOCKUP_PRODUCTS.flatMap((m) => {
+  const live = PRODUCTS.find((p) => p.id === m.id);
+  return live ? [{ ...m, basePrice: live.price, techniques: live.techniques.length ? live.techniques : m.techniques }] : [];
+});
+const CUSTOMIZABLE_PRODUCTS: MockupProduct[] = LIVE_MOCKUP_PRODUCTS.length ? LIVE_MOCKUP_PRODUCTS : BASE_MOCKUP_PRODUCTS;
+
 export const Customizer: React.FC = () => {
   const { isChristmas } = useSeasonalTheme();
   const { addItem } = useCart();
@@ -132,11 +140,15 @@ export const Customizer: React.FC = () => {
   const [uploadError, setUploadError] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(12);
 
-  const safeQuantity = Math.min(10000, Math.max(1, quantity));
-  const pricing = calculateDiscountedPrice(selectedProduct.basePrice, safeQuantity, selectedTechnique);
+  // Reglas de precio y límites de compra del producto elegido (vienen del catálogo)
+  const liveOf = (prod: MockupProduct) => PRODUCTS.find((p) => p.id === prod.id) ?? { price: prod.basePrice };
+  const liveProduct = liveOf(selectedProduct);
+  const safeQuantity = clampQuantity(liveProduct, quantity);
+  const pricing = calculateDiscountedPrice(liveProduct, safeQuantity, selectedTechnique);
 
   const handleProductChange = (prod: MockupProduct) => {
     setSelectedProduct(prod);
+    setQuantity(clampQuantity(liveOf(prod), 12));
     setSelectedColor(prod.colors[0]?.name || '');
     setSelectedSize(prod.sizes[0] || '');
     setSelectedTechnique(prod.techniques[0] || '');
@@ -172,7 +184,7 @@ export const Customizer: React.FC = () => {
     setUploadedImage(null);
     setUploadError('');
     setCustomText('');
-    setQuantity(12);
+    setQuantity(clampQuantity(liveProduct, 12));
   };
 
   const handleAddToCart = () => {
@@ -466,25 +478,28 @@ export const Customizer: React.FC = () => {
                   <button
                     type="button"
                     className="qty-btn"
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    onClick={() => setQuantity(stepQuantity(liveProduct, quantity, -1))}
                   >
                     <Minus size={16} />
                   </button>
                   <input
                     type="number"
-                    min={1}
-                    max={10000}
+                    min={getLimits(liveProduct).min}
+                    max={getLimits(liveProduct).max}
+                    step={getLimits(liveProduct).step}
                     value={quantity}
                     onChange={(e) => {
+                      // se deja escribir libremente; al salir del campo se ajusta a lo permitido
                       const val = parseInt(e.target.value, 10);
-                      setQuantity(Number.isNaN(val) ? 1 : Math.min(10000, Math.max(1, val)));
+                      setQuantity(Number.isNaN(val) ? 0 : Math.min(getLimits(liveProduct).max, Math.max(0, val)));
                     }}
+                    onBlur={() => setQuantity(safeQuantity)}
                     className="qty-input"
                   />
                   <button
                     type="button"
                     className="qty-btn"
-                    onClick={() => setQuantity(Math.min(10000, quantity + 1))}
+                    onClick={() => setQuantity(stepQuantity(liveProduct, quantity, 1))}
                   >
                     <Plus size={16} />
                   </button>

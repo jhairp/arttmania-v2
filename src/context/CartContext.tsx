@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Product } from '../data/products';
-import { calculateDiscountedPrice } from '../data/promotions';
+import { Product, findCatalogProduct, toProduct } from '../data/products';
+import { calculateDiscountedPrice, clampQuantity, getLimits } from '../data/promotions';
 
 export interface CartItem {
   id: string; // unique item uuid (product.id + variants hash)
@@ -31,7 +31,21 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = 'art_mania_cart_v1';
-const MAX_CART_QTY = 10000;
+
+// Al cargar el carrito guardado, se actualizan precios y límites con el catálogo vigente
+// (así un cliente que vuelve no ve precios viejos si cambiaste algo en el administrador).
+const refreshCartItem = (item: CartItem): CartItem => {
+  const fresh = findCatalogProduct(item.productId);
+  if (!fresh || !item.product) return item;
+  const product: Product =
+    fresh.collection === 'normal'
+      ? toProduct(fresh)
+      : // temporada: se conserva el precio con que se agregó (puede ser precio promocional)
+        { ...item.product, pricing: fresh.pricing, limits: fresh.limits, minQuantity: fresh.limits.min };
+  const quantity = clampQuantity(product, item.quantity);
+  const { unitPrice, total } = calculateDiscountedPrice(product, quantity, item.selectedTechnique);
+  return { ...item, product, quantity, unitPrice, totalPrice: total };
+};
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartItem[]>(() => {
@@ -39,7 +53,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const saved = localStorage.getItem(CART_STORAGE_KEY);
       if (!saved) return [];
       const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed : [];
+      return Array.isArray(parsed) ? parsed.map(refreshCartItem) : [];
     } catch {
       return [];
     }
@@ -62,17 +76,16 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [items]);
 
   const addItem = (item: Omit<CartItem, 'id' | 'totalPrice'>) => {
-    const minQty = item.product?.minQuantity || 1;
-    const safeInputQty = Math.min(MAX_CART_QTY, Math.max(minQty, Math.floor(Number(item.quantity) || minQty)));
+    const safeInputQty = clampQuantity(item.product, Math.floor(Number(item.quantity)));
     const variantId = `${item.productId}_${item.selectedColor || ''}_${item.selectedSize || ''}_${item.selectedTechnique || ''}_${item.customText || ''}`;
     
     setItems(prev => {
       const existingIndex = prev.findIndex(i => i.id === variantId);
       if (existingIndex > -1) {
         const updated = [...prev];
-        const newQty = Math.min(MAX_CART_QTY, updated[existingIndex].quantity + safeInputQty);
+        const newQty = clampQuantity(item.product, updated[existingIndex].quantity + safeInputQty);
         const { unitPrice, total } = calculateDiscountedPrice(
-          item.product.price,
+          item.product,
           newQty,
           updated[existingIndex].selectedTechnique
         );
@@ -85,7 +98,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return updated;
       } else {
         const { unitPrice, total } = calculateDiscountedPrice(
-          item.product.price,
+          item.product,
           safeInputQty,
           item.selectedTechnique
         );
@@ -113,10 +126,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setItems(prev => {
       return prev.map(item => {
         if (item.id === id) {
-          const minQty = item.product?.minQuantity || 1;
-          const newQty = Math.min(MAX_CART_QTY, Math.max(minQty, item.quantity + delta));
+          // cada clic suma o resta un "paso" (múltiplo) según las reglas del producto
+          const newQty = clampQuantity(item.product, item.quantity + delta * getLimits(item.product).step);
           const { unitPrice, total } = calculateDiscountedPrice(
-            item.product.price,
+            item.product,
             newQty,
             item.selectedTechnique
           );

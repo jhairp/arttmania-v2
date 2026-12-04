@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, ShoppingBag, MessageSquare, Plus, Minus, Sparkles } from 'lucide-react';
 import { Product } from '../../data/products';
 import { useCart } from '../../context/CartContext';
-import { calculateDiscountedPrice } from '../../data/promotions';
+import { calculateDiscountedPrice, clampQuantity, describeLimits, describePricingNote, getLimits, stepQuantity } from '../../data/promotions';
 import { buildDirectProductQuoteUrl } from '../../services/whatsapp';
 import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import { GiftBow } from '../seasonal/GiftBow';
@@ -47,7 +47,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
       setModalSlideStep(0);
       setIsDraggingModalImg(false);
       setModalDragOffset(0);
-      setQuantity(product.minQuantity || 1);
+      setQuantity(getLimits(product).min);
 
       // Bloquear scroll del fondo para que el modal quede estático y centrado
       const originalOverflow = document.body.style.overflow;
@@ -60,11 +60,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
   if (!product) return null;
 
-  const minQty = product.minQuantity || 1;
-  const safeQty = Math.min(10000, Math.max(minQty, quantity));
-  const pricing = calculateDiscountedPrice(product.price, safeQty, selectedTechnique);
+  const { min: minQty, max: maxQty } = getLimits(product);
+  const safeQty = clampQuantity(product, quantity);
+  const pricing = calculateDiscountedPrice(product, safeQty, selectedTechnique);
   const isSmlGarment = product.sizes.includes('S') && product.sizes.includes('M') && product.sizes.includes('L');
-  const isStandardShirtPricing = product.price === 65 || product.techniques.some((t) => t.toLowerCase().includes('38'));
+  const pricingNote = describePricingNote(product);
 
   const handleAddToCart = () => {
     addItem({
@@ -276,9 +276,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                       ¡Promo aplicada! (Ahorras {pricing.savings} Bs.)
                     </span>
                   )}
-                  {isStandardShirtPricing && (
+                  {pricingNote && (
                     <div style={{ fontSize: '0.76rem', color: '#D4AF37', fontWeight: 600, marginTop: '0.35rem' }}>
-                      Estándar: 65 Bs. uno • 120 Bs. el par • Logos medianos a 38 Bs.
+                      {pricingNote}
                     </div>
                   )}
                 </div>
@@ -368,13 +368,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               {/* Quantity Selector */}
               <div className="modal-config-group">
                 <div className="modal-section-label">
-                  Cantidad (Mínimo {product.minQuantity}):
+                  Cantidad ({describeLimits(product)}):
                 </div>
                 <div className="modal-qty-control">
                   <button
                     type="button"
                     className="qty-btn"
-                    onClick={() => setQuantity(Math.max(product.minQuantity || 1, quantity - 1))}
+                    onClick={() => setQuantity(stepQuantity(product, quantity, -1))}
                     aria-label="Disminuir cantidad"
                   >
                     <Minus size={16} />
@@ -382,19 +382,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   <input
                     type="number"
                     min={minQty}
-                    max={10000}
+                    max={maxQty}
+                    step={getLimits(product).step}
                     value={quantity}
                     onChange={(e) => {
+                      // se deja escribir libremente; al salir del campo se ajusta a lo permitido
                       const val = parseInt(e.target.value, 10);
-                      setQuantity(Number.isNaN(val) ? minQty : Math.min(10000, Math.max(minQty, val)));
+                      setQuantity(Number.isNaN(val) ? 0 : Math.min(maxQty, Math.max(0, val)));
                     }}
+                    onBlur={() => setQuantity(safeQty)}
                     className="qty-input"
                     aria-label="Cantidad de productos"
                   />
                   <button
                     type="button"
                     className="qty-btn"
-                    onClick={() => setQuantity(Math.min(10000, quantity + 1))}
+                    onClick={() => setQuantity(stepQuantity(product, quantity, 1))}
                     aria-label="Aumentar cantidad"
                   >
                     <Plus size={16} />
