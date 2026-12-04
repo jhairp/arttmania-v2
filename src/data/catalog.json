@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T03:14:08.219Z",
+  "updatedAt": "2026-12-04T02:02:24.512Z",
   "collections": [
     {
       "id": "normal",
@@ -155,7 +155,8 @@
       ],
       "image": "/images/products/polera-personalizada.webp",
       "gallery": [
-        "/images/products/polera-personalizada.webp"
+        "/images/products/polera-personalizada.webp",
+        "/images/products/polera-personalizada-mx8c966j0.webp"
       ],
       "limits": {
         "min": 1,
@@ -418,7 +419,8 @@
       ],
       "image": "/images/products/sudadera-hoodie.webp",
       "gallery": [
-        "/images/products/sudadera-hoodie.webp"
+        "/images/products/sudadera-hoodie.webp",
+        "/images/products/sudadera-hoodie-mx8c8xm80.webp"
       ],
       "limits": {
         "min": 1,
@@ -1215,7 +1217,7 @@
       "categoryName": "Sublimación",
       "shortDescription": "Funda desmontable con cremallera oculta en tela lino o satén con relleno de fibra siliconada.",
       "fullDescription": "Cojín cuadrado de 40x40 cm ideal para salas de espera, habitaciones temáticas o regalos corporativos. Su cremallera oculta facilita el lavado de la funda sin dañar el estampado.",
-      "price": 45,
+      "price": 44,
       "unit": "unidad",
       "available": true,
       "featured": false,
