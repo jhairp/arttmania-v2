@@ -19,9 +19,10 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
+  const pointerDown = useRef(false);
   const startX = useRef(0);
   const startScrollLeft = useRef(0);
-  const dragDistance = useRef(0);
+  const suppressClick = useRef(false);
   const lastTimeRef = useRef(performance.now());
 
   // Cuadruplicamos los ítems para garantizar un ciclo infinito continuo y fluido en ambas direcciones
@@ -49,7 +50,7 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
       const container = containerRef.current;
       const track = trackRef.current;
 
-      if (container && track && !isDragging.current) {
+      if (container && track && !pointerDown.current) {
         const safeDt = Math.min(dt, 0.1);
         container.scrollLeft += speed * safeDt;
 
@@ -74,19 +75,22 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    isDragging.current = true;
+    pointerDown.current = true;
+    isDragging.current = false;
     startX.current = e.clientX;
-    dragDistance.current = 0;
     if (containerRef.current) {
       startScrollLeft.current = containerRef.current.scrollLeft;
-      containerRef.current.classList.add('is-dragging');
     }
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging.current || !containerRef.current || !trackRef.current) return;
+    if (!pointerDown.current || !containerRef.current || !trackRef.current) return;
     const deltaX = e.clientX - startX.current;
-    dragDistance.current = Math.abs(deltaX);
+    if (!isDragging.current && Math.abs(deltaX) > 6) {
+      isDragging.current = true;
+      containerRef.current.classList.add('is-dragging');
+    }
+    if (!isDragging.current) return;
     containerRef.current.scrollLeft = startScrollLeft.current - deltaX;
 
     const singleSetWidth = trackRef.current.scrollWidth / 4;
@@ -102,6 +106,8 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
   };
 
   const handlePointerUp = () => {
+    suppressClick.current = isDragging.current;
+    pointerDown.current = false;
     isDragging.current = false;
     lastTimeRef.current = performance.now();
     if (containerRef.current) {
@@ -110,8 +116,11 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
   };
 
   const handleCardClick = (p: Product) => {
-    // Si fue arrastre (movimiento > 6px), ignorar el clic para no abrir el modal involuntariamente
-    if (dragDistance.current > 6) return;
+    // Ignorar solo el clic generado al finalizar un arrastre.
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
+    }
     onOpen(p);
   };
 
