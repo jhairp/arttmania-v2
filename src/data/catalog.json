@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T06:04:43.742Z",
+  "updatedAt": "2026-12-08T06:25:05.936Z",
   "collections": [
     {
       "id": "normal",
@@ -5477,115 +5477,9 @@
           "value": "Ilustración personalizada de muñecos de nieve con gorritos"
         }
       ],
-      "image": "/images/seasonal/navidad/mockup_familia_munecos_verde.webp",
+      "image": "/images/seasonal/navidad/navidad-mockup-familia-munecos-mxebe9pj0.webp",
       "gallery": [
-        "/images/seasonal/navidad/mockup_familia_munecos_verde.webp"
-      ],
-      "limits": {
-        "min": 1,
-        "max": null,
-        "step": 1
-      },
-      "pricing": {
-        "tiers": [
-          {
-            "minQty": 12,
-            "discountPercent": 10
-          },
-          {
-            "minQty": 50,
-            "discountPercent": 18
-          },
-          {
-            "minQty": 100,
-            "discountPercent": 25
-          },
-          {
-            "minQty": 500,
-            "discountPercent": 35
-          }
-        ],
-        "bundle": null,
-        "techniquePrices": {}
-      }
-    },
-    {
-      "id": "pack-navideno-familiar",
-      "name": "Pack Navidad en Casa",
-      "collection": "navidad",
-      "category": "regalos",
-      "categoryName": "Navidad & Fin de Año",
-      "shortDescription": "Ideal para sesiones de fotos familiares y nochebuena",
-      "fullDescription": "Set completo de 3 poleras de algodón peinado con estampado navideño en DTF textil + 2 adornos en madera cortados a láser para el árbol.\n\nDetalles y lo que incluye:\n• 3 Poleras algodón peinado (tallas S, M, L)\n• Estampado full color navideño personalizado con apellido familiar\n• 2 Adornos navideños de madera MDF grabados con nombres\n• Caja de regalo festiva incluida\n• Precios estándar en poleras: 65 Bs. unidad | 120 Bs. el par | Logos medianos a 38 Bs.\n• Tallas disponibles: S, M, L (Tallas superiores consultar para cotizar).",
-      "price": 195,
-      "originalPrice": 240,
-      "unit": "unidad",
-      "available": true,
-      "featured": true,
-      "badge": "Pack Estrella",
-      "popularity": 0,
-      "rating": 5,
-      "reviewsCount": 38,
-      "colors": [
-        {
-          "name": "Blanco Nieve",
-          "hex": "#F1F1F1"
-        },
-        {
-          "name": "Rojo Carmesí",
-          "hex": "#B3121F"
-        },
-        {
-          "name": "Verde Bosque",
-          "hex": "#0F6B3A"
-        },
-        {
-          "name": "Negro Grafito",
-          "hex": "#141517"
-        }
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "techniques": [
-        "DTF Textil",
-        "Grabado Láser"
-      ],
-      "specs": [
-        {
-          "label": "Colección",
-          "value": "Pack Estrella"
-        },
-        {
-          "label": "Estándar de Precios",
-          "value": "65 Bs. uno | 120 Bs. el par | Logos medianos a 38 Bs."
-        },
-        {
-          "label": "Tallas",
-          "value": "S, M, L (Arriba de L se debe consultar para cotizar)"
-        },
-        {
-          "label": "Detalle 1",
-          "value": "3 Poleras algodón peinado (tallas S, M, L)"
-        },
-        {
-          "label": "Detalle 2",
-          "value": "Estampado full color navideño personalizado con apellido familiar"
-        },
-        {
-          "label": "Detalle 3",
-          "value": "2 Adornos navideños de madera MDF grabados con nombres"
-        },
-        {
-          "label": "Detalle 4",
-          "value": "Caja de regalo festiva incluida"
-        }
-      ],
-      "image": "/images/seasonal/navidad/mockup_familia_munecos_verde.webp",
-      "gallery": [
-        "/images/seasonal/navidad/mockup_familia_munecos_verde.webp"
+        "/images/seasonal/navidad/navidad-mockup-familia-munecos-mxebe9pj0.webp"
       ],
       "limits": {
         "min": 1,
