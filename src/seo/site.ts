@@ -7,11 +7,29 @@ export const SITE_LOCALE = 'es-BO';
 export const OG_LOCALE = 'es_BO';
 
 /**
- * Imagen para compartir (Open Graph / Twitter), 1200x630.
- * TEMPORAL: generada con el logo y una polera del hero (scripts/optimize-images.mjs).
- * Reemplázala por una imagen de marca definitiva con el mismo nombre y tamaño.
+ * Imagen para compartir (Open Graph / Twitter), 1200x630: public/og/og-arttmania.jpg.
+ * Imagen de marca definitiva (logo ARTTMANIA + productos). La usan todas las rutas,
+ * incluido /catalogo, salvo las que definan su propia `image` en meta.ts.
  */
-export const OG_IMAGE = { path: '/og/og-arttmania.jpg', width: 1200, height: 630 };
+export interface OgImage { path: string; width: number; height: number; alt?: string }
+
+/** Imagen por defecto al compartir (la usan todas las rutas que no tengan una propia). */
+export const OG_IMAGE: OgImage = {
+  path: '/og/og-arttmania.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'ARTTMANIA: poleras, tazas, gorras y regalos personalizados en La Paz, Bolivia'
+};
+
+/** Imágenes propias por colección (id de temporada → imagen). Las demás usan OG_IMAGE. */
+export const SEASON_OG_IMAGES: Record<string, OgImage> = {
+  navidad: {
+    path: '/og/og-navidad.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'ARTTMANIA Navidad: poleras y hoodies navideños personalizados y regalos en La Paz, Bolivia'
+  }
+};
 
 export const absoluteUrl = (pathOrUrl: string): string =>
   /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${encodeURI(decodeURI(pathOrUrl))}`;

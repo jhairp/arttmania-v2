@@ -107,6 +107,27 @@ if (!fs.existsSync(ogFile) && !DRY) {
   console.log('  og/og-arttmania.jpg generado (1200x630, temporal)');
 }
 
+// Imagen para compartir el catálogo general (/catalogo), 1200x630. PROVISIONAL: logo + 4 productos.
+const ogCatalogFile = path.join(pub, 'og', 'og-catalogo.jpg');
+if (!fs.existsSync(ogCatalogFile) && !DRY) {
+  fs.mkdirSync(path.dirname(ogCatalogFile), { recursive: true });
+  const logo = await sharp(path.join(pub, 'logo', 'art_mania.webp')).resize({ width: 520, height: 420, fit: 'inside' }).png().toBuffer();
+  const layers = [{ input: logo, left: 60, top: Math.round((630 - (await sharp(logo).metadata()).height) / 2) }];
+  const picks = ['polera-oversize.webp', 'taza-colores.webp', 'gorra-trucker-argentina-10.webp', 'termos.webp']
+    .map((f) => path.join(pub, 'images', 'products', f)).filter((f) => fs.existsSync(f));
+  const T = 265, G = 10, x0 = 1200 - 2 * T - G - 50, y0 = Math.round((630 - 2 * T - G) / 2);
+  const mask = Buffer.from(`<svg width="${T}" height="${T}"><rect width="${T}" height="${T}" rx="18" fill="#fff"/></svg>`);
+  for (const [i, f] of picks.entries()) {
+    const tile = await sharp(f).resize(T, T, { fit: 'cover' }).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+    layers.push({ input: tile, left: x0 + (i % 2) * (T + G), top: y0 + Math.floor(i / 2) * (T + G) });
+  }
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#080909' } })
+    .composite(layers)
+    .jpeg({ quality: 85, mozjpeg: true })
+    .toFile(ogCatalogFile);
+  console.log('  og/og-catalogo.jpg generado (1200x630, provisional)');
+}
+
 // Tamaños intrínsecos para width/height en <img> (evita saltos de diseño / CLS)
 const sizes = {};
 for (const file of [...walk(path.join(pub, 'images')), ...walk(path.join(pub, 'logo'))]) {

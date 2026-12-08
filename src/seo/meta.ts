@@ -5,7 +5,7 @@
 import { BASE_SEASONS, SEASONAL_ITEMS, SeasonCategory } from '../data/seasonal';
 import { PRODUCTS } from '../data/products';
 import { PATHS, collectionPath } from '../routes/paths';
-import { SITE_NAME } from './site';
+import { OgImage, SEASON_OG_IMAGES, SITE_NAME } from './site';
 import {
   JsonLd,
   breadcrumbJsonLd,
@@ -26,6 +26,8 @@ export interface PageMeta {
   indexable: boolean;
   breadcrumbs: Crumb[];
   jsonLd: JsonLd[];
+  /** Imagen al compartir (Open Graph / Twitter). Si falta, se usa OG_IMAGE. */
+  image?: OgImage;
 }
 
 const HOME_CRUMB: Crumb = { name: 'Inicio', path: PATHS.home };
@@ -155,7 +157,8 @@ export function getPageMeta(pathname: string): PageMeta {
         // Una colección sin productos es contenido escaso: no se indexa hasta que tenga productos.
         robots: hasProducts ? INDEX : NOINDEX,
         indexable: hasProducts,
-        breadcrumbs: [HOME_CRUMB, CATALOG_CRUMB, { name: season.shortName, path: collectionPath(season.id) }]
+        breadcrumbs: [HOME_CRUMB, CATALOG_CRUMB, { name: season.shortName, path: collectionPath(season.id) }],
+        image: SEASON_OG_IMAGES[season.id]
       },
       hasProducts ? [catalogItemListJsonLd(collectionPath(season.id), entries)].filter((ld) => (ld.numberOfItems as number) > 0) : []
     );

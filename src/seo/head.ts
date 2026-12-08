@@ -16,7 +16,8 @@ export function canonicalFor(meta: PageMeta): string {
 /** Lista de etiquetas gestionadas (mismo formato para pre-render y cliente). */
 export function headTags(meta: PageMeta): { tag: 'meta' | 'link'; attrs: Record<string, string> }[] {
   const url = canonicalFor(meta);
-  const image = absoluteUrl(OG_IMAGE.path);
+  const og = meta.image ?? OG_IMAGE;
+  const image = absoluteUrl(og.path);
   const tags: { tag: 'meta' | 'link'; attrs: Record<string, string> }[] = [
     { tag: 'meta', attrs: { name: 'description', content: meta.description } },
     { tag: 'meta', attrs: { name: 'robots', content: meta.robots } },
@@ -26,9 +27,9 @@ export function headTags(meta: PageMeta): { tag: 'meta' | 'link'; attrs: Record<
     { tag: 'meta', attrs: { property: 'og:title', content: meta.title } },
     { tag: 'meta', attrs: { property: 'og:description', content: meta.description } },
     { tag: 'meta', attrs: { property: 'og:image', content: image } },
-    { tag: 'meta', attrs: { property: 'og:image:width', content: String(OG_IMAGE.width) } },
-    { tag: 'meta', attrs: { property: 'og:image:height', content: String(OG_IMAGE.height) } },
-    { tag: 'meta', attrs: { property: 'og:image:alt', content: `${SITE_NAME}: impresión y personalización en La Paz, Bolivia` } },
+    { tag: 'meta', attrs: { property: 'og:image:width', content: String(og.width) } },
+    { tag: 'meta', attrs: { property: 'og:image:height', content: String(og.height) } },
+    { tag: 'meta', attrs: { property: 'og:image:alt', content: og.alt ?? `${SITE_NAME}: impresión y personalización en La Paz, Bolivia` } },
     { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
     { tag: 'meta', attrs: { name: 'twitter:title', content: meta.title } },
     { tag: 'meta', attrs: { name: 'twitter:description', content: meta.description } },
