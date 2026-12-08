@@ -10,7 +10,10 @@ import {
   Shirt,
   Crown,
   Gift,
-  Flag
+  Flag,
+  Skull,
+  Sparkles,
+  PartyPopper
 } from 'lucide-react';
 import { SEASONS } from '../data/seasonal';
 import { Products } from '../sections/Products/Products';
@@ -27,7 +30,10 @@ const ICONS = {
   Shirt,
   Crown,
   Gift,
-  Flag
+  Flag,
+  Skull,
+  Sparkles,
+  PartyPopper
 } as const;
 
 interface Props { collection: string; onChange: (col: string) => void; }

@@ -19,6 +19,8 @@ import {
   Crown,
   Gift,
   Flag,
+  Skull,
+  PartyPopper,
   Sparkles,
   ArrowRight,
   Eye
@@ -61,7 +63,10 @@ const SEASON_ICONS: Record<SeasonCategory['iconName'], React.ComponentType<{ siz
   Shirt,
   Crown,
   Gift,
-  Flag
+  Flag,
+  Skull,
+  Sparkles,
+  PartyPopper
 };
 
 export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: boolean }> = ({ seasonId, hideTabs }) => {

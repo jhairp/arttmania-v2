@@ -14,7 +14,10 @@ import {
   Coffee,
   Shirt,
   Crown,
-  Gift
+  Gift,
+  Skull,
+  Sparkles,
+  PartyPopper
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { HummingbirdIcon } from '../common/HummingbirdIcon';
@@ -35,7 +38,10 @@ const SEASON_ICONS: Record<SeasonCategory['iconName'], React.ComponentType<{ siz
   Coffee,
   Shirt,
   Crown,
-  Gift
+  Gift,
+  Skull,
+  Sparkles,
+  PartyPopper
 };
 
 interface HeaderProps {

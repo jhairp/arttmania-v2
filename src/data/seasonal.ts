@@ -3,6 +3,10 @@ import { CATALOG, CatalogProduct } from './catalog';
 import { COMPANY_INFO } from './company';
 
 export type SeasonId =
+  | 'doomsday'
+  | 'ano-nuevo'
+  | 'alasitas'
+  | 'carnavales'
   | 'navidad'
   | 'halloween'
   | 'dia-del-amor'
@@ -41,7 +45,10 @@ export interface SeasonCategory {
     | 'Shirt'
     | 'Crown'
     | 'Gift'
-    | 'Flag';
+    | 'Flag'
+    | 'Skull'
+    | 'Sparkles'
+    | 'PartyPopper';
   hasCountdown?: boolean;
   deadlineLabel: string;
   targetDate: string; // ISO date for countdown
@@ -65,6 +72,30 @@ export const SEASON_EVENT_DATES: Record<
     deadlineLabel: string;
   }
 > = {
+  'doomsday': {
+    month: 12,
+    day: 21,
+    eventDateLabel: 'Colección especial',
+    deadlineLabel: 'Colección especial Doomsday:'
+  },
+  'ano-nuevo': {
+    month: 1,
+    day: 1,
+    eventDateLabel: '1 de Enero',
+    deadlineLabel: 'Especial de Año Nuevo:'
+  },
+  'alasitas': {
+    month: 1,
+    day: 24,
+    eventDateLabel: '24 de Enero',
+    deadlineLabel: 'Especial de Alasitas:'
+  },
+  'carnavales': {
+    month: 2,
+    day: 1,
+    eventDateLabel: 'Fecha variable',
+    deadlineLabel: 'Especial de Carnavales:'
+  },
   'navidad': {
     month: 12,
     day: 25,
@@ -104,6 +135,77 @@ export const SEASON_EVENT_DATES: Record<
 };
 
 export const BASE_SEASONS: SeasonCategory[] = [
+  {
+    id: 'doomsday',
+    name: 'Doomsday',
+    shortName: 'Doomsday',
+    iconName: 'Skull',
+    deadlineLabel: 'Colección especial Doomsday:',
+    targetDate: '2099-12-21T23:59:59',
+    eventDateLabel: 'Colección especial',
+    isUpcoming: false,
+    accentColor: '#00A878',
+    accent: '#00A878',
+    accentSoft: 'rgba(0, 168, 120, 0.16)',
+    surfaceTint: 'rgba(0, 168, 120, 0.10)',
+    gradient: 'linear-gradient(135deg, #073B2B 0%, #00A878 100%)',
+    badgeText: 'Edición Doomsday',
+    description: 'Polera negra y canguro de edición Doomsday.'
+  },
+  {
+    id: 'ano-nuevo',
+    name: 'Año Nuevo',
+    shortName: 'Año Nuevo',
+    iconName: 'Sparkles',
+    hasCountdown: true,
+    deadlineLabel: 'Especial de Año Nuevo:',
+    targetDate: '2027-01-01T23:59:59',
+    eventDateLabel: '1 de Enero',
+    isUpcoming: true,
+    accentColor: '#D4AF37',
+    accent: '#D4AF37',
+    accentSoft: 'rgba(212, 175, 55, 0.16)',
+    surfaceTint: 'rgba(212, 175, 55, 0.10)',
+    gradient: 'linear-gradient(135deg, #8A6D1D 0%, #D4AF37 100%)',
+    badgeText: 'Año Nuevo',
+    description: 'Estamos preparando la colección especial de Año Nuevo.'
+  },
+  {
+    id: 'alasitas',
+    name: 'Alasitas',
+    shortName: 'Alasitas',
+    iconName: 'Gift',
+    hasCountdown: true,
+    deadlineLabel: 'Especial de Alasitas:',
+    targetDate: '2027-01-24T23:59:59',
+    eventDateLabel: '24 de Enero',
+    isUpcoming: true,
+    accentColor: '#00A878',
+    accent: '#00A878',
+    accentSoft: 'rgba(0, 168, 120, 0.16)',
+    surfaceTint: 'rgba(0, 168, 120, 0.10)',
+    gradient: 'linear-gradient(135deg, #087F5B 0%, #F5B800 100%)',
+    badgeText: 'Feria de Alasitas',
+    description: 'Estamos preparando la colección especial de Alasitas.'
+  },
+  {
+    id: 'carnavales',
+    name: 'Carnavales',
+    shortName: 'Carnavales',
+    iconName: 'PartyPopper',
+    hasCountdown: true,
+    deadlineLabel: 'Especial de Carnavales:',
+    targetDate: '2027-02-09T23:59:59',
+    eventDateLabel: 'Fecha variable',
+    isUpcoming: true,
+    accentColor: '#E8590C',
+    accent: '#E8590C',
+    accentSoft: 'rgba(232, 89, 12, 0.16)',
+    surfaceTint: 'rgba(232, 89, 12, 0.10)',
+    gradient: 'linear-gradient(135deg, #E8590C 0%, #F5B800 100%)',
+    badgeText: 'Carnavales',
+    description: 'Estamos preparando la colección especial de Carnavales.'
+  },
   {
     id: 'navidad',
     name: 'Navidad & Fin de Año',
@@ -217,7 +319,32 @@ export const BASE_SEASONS: SeasonCategory[] = [
 export function getSeasonTargetDate(seasonId: SeasonId, now = new Date()): Date {
   const info = SEASON_EVENT_DATES[seasonId];
   if (!info) return new Date();
+  if (seasonId === 'doomsday') return new Date(2099, 11, 21, 23, 59, 59, 999);
   const year = now.getFullYear();
+  if (seasonId === 'carnavales') {
+    const findCarnivalTuesday = (eventYear: number) => {
+      const a = eventYear % 19;
+      const b = Math.floor(eventYear / 100);
+      const c = eventYear % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      const easter = new Date(eventYear, month - 1, day);
+      easter.setDate(easter.getDate() - 47);
+      return new Date(eventYear, easter.getMonth(), easter.getDate(), 23, 59, 59, 999);
+    };
+    let target = findCarnivalTuesday(year);
+    if (now.getTime() > target.getTime()) target = findCarnivalTuesday(year + 1);
+    return target;
+  }
   let target = new Date(year, info.month - 1, info.day, 23, 59, 59, 999);
   if (now.getTime() > target.getTime()) {
     target = new Date(year + 1, info.month - 1, info.day, 23, 59, 59, 999);
@@ -240,11 +367,15 @@ export function getSortedSeasons(now = new Date()): SeasonCategory[] {
       return {
         ...s,
         targetDate: target.toISOString(),
-        eventDateLabel: info?.eventDateLabel || '',
+        eventDateLabel: s.id === 'carnavales'
+          ? target.toLocaleDateString('es-BO', { day: 'numeric', month: 'long' })
+          : info?.eventDateLabel || '',
         deadlineLabel: info?.deadlineLabel || s.deadlineLabel
       };
     })
     .sort((a, b) => {
+      if (a.id === 'doomsday') return b.id === 'doomsday' ? 0 : -1;
+      if (b.id === 'doomsday') return 1;
       const diffA = new Date(a.targetDate).getTime() - now.getTime();
       const diffB = new Date(b.targetDate).getTime() - now.getTime();
       return diffA - diffB;
@@ -252,6 +383,35 @@ export function getSortedSeasons(now = new Date()): SeasonCategory[] {
 }
 
 export const SEASONS: SeasonCategory[] = getSortedSeasons();
+
+const doomsdayProductSources = [
+  { sourceId: 'polera-personalizada', id: 'doomsday-polera-negra', name: 'Polera Negra Doomsday', price: 100, image: '/images/products/polera-personalizada-mx8c966j0.webp' },
+  { sourceId: 'sudadera-hoodie', id: 'doomsday-canguro', name: 'Canguro Doomsday', price: 149, image: '/images/products/sudadera-hoodie-mx8c8xm80.webp' }
+] as const;
+
+const DOOMSDAY_PRODUCTS: CatalogProduct[] = doomsdayProductSources.flatMap((item) => {
+  const source = CATALOG.products.find((product) => product.id === item.sourceId);
+  if (!source) return [];
+  return [{
+    ...source,
+    id: item.id,
+    name: item.name,
+    collection: 'doomsday',
+    shortDescription: 'Edición especial Doomsday en color negro.',
+    fullDescription: 'Prenda negra de edición especial Doomsday.',
+    price: item.price,
+    originalPrice: item.price,
+    techniques: ['DTF Textil'],
+    pricing: { ...source.pricing, bundle: null, techniquePrices: {} },
+    image: item.image,
+    gallery: [item.image],
+    colors: source.colors.filter((color) => /negro/i.test(color.name)).slice(0, 1),
+    available: true,
+    featured: false,
+    badge: 'Doomsday',
+    specs: [{ label: 'Colección', value: 'Doomsday' }, { label: 'Color', value: 'Negro' }]
+  }];
+});
 
 const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   id: c.id,
@@ -273,11 +433,12 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
 /** Productos de temporada, administrados desde el Administrador (colecciones distintas de "normal"). */
 export const SEASONAL_ITEMS: SeasonalItem[] = CATALOG.products
   .filter((p) => p.collection !== 'normal' && p.available)
-  .map(toSeasonalItem);
+  .map(toSeasonalItem)
+  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem));
 
 // Convierte un producto de temporada al formato del carrito y del modal
 export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: boolean = true): Product => {
-  const catalogProduct = CATALOG.products.find((p) => p.id === item.id);
+  const catalogProduct = CATALOG.products.find((p) => p.id === item.id) || DOOMSDAY_PRODUCTS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
   return toProduct(catalogProduct, isDiscountActive ? item.promoPrice : item.originalPrice);
 };
