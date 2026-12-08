@@ -36,19 +36,19 @@ export interface SeasonCategory {
   name: string;
   shortName: string;
   iconName:
-    | 'TreePine'
-    | 'Ghost'
-    | 'Heart'
-    | 'Award'
-    | 'Flower2'
-    | 'Coffee'
-    | 'Shirt'
-    | 'Crown'
-    | 'Gift'
-    | 'Flag'
-    | 'Skull'
-    | 'Sparkles'
-    | 'PartyPopper';
+  | 'TreePine'
+  | 'Ghost'
+  | 'Heart'
+  | 'Award'
+  | 'Flower2'
+  | 'Coffee'
+  | 'Shirt'
+  | 'Crown'
+  | 'Gift'
+  | 'Flag'
+  | 'Skull'
+  | 'Sparkles'
+  | 'PartyPopper';
   hasCountdown?: boolean;
   deadlineLabel: string;
   targetDate: string; // ISO date for countdown
@@ -386,7 +386,7 @@ export const SEASONS: SeasonCategory[] = getSortedSeasons();
 
 const doomsdayProductSources = [
   { sourceId: 'polera-personalizada', id: 'doomsday-polera-negra', name: 'Polera Negra Doomsday', price: 100, image: '/images/products/polera-personalizada-mx8c966j0.webp' },
-  { sourceId: 'sudadera-hoodie', id: 'doomsday-canguro', name: 'Canguro Doomsday', price: 149, image: '/images/products/sudadera-hoodie-mx8c8xm80.webp' }
+  { sourceId: 'sudadera-hoodie', id: 'doomsday-canguro', name: 'Canguro Doomsday', price: 189, image: '/images/products/sudadera-hoodie-mx8c8xm80.webp' }
 ] as const;
 
 const DOOMSDAY_PRODUCTS: CatalogProduct[] = doomsdayProductSources.flatMap((item) => {
