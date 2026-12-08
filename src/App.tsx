@@ -1,130 +1,126 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Header } from './components/navigation/Header';
-import { Hero } from './sections/Hero/Hero';
-import { Showcase } from './sections/Showcase/Showcase';
-import { Location } from './sections/Location/Location';
-import { CatalogView } from './views/CatalogView';
-import { Customizer } from './sections/Customizer/Customizer';
-import { Services } from './sections/Services/Services';
-import { Business } from './sections/Business/Business';
-import { Portfolio } from './sections/Portfolio/Portfolio';
-import { About } from './sections/About/About';
-import { Contact } from './sections/Contact/Contact';
 import { Footer } from './components/layout/Footer';
 import { CartDrawer } from './components/cart/CartDrawer';
-import { LoadingScreen } from './components/ui/LoadingScreen';
 import { BackToTop } from './components/ui/BackToTop';
 import { CartProvider } from './context/CartContext';
 import { useSeasonalTheme } from './hooks/useSeasonalTheme';
 import { SnowEffect } from './components/seasonal';
+import { legacyHashToPath } from './routes/paths';
+import { Seo } from './seo/Seo';
+import NotFoundPage from './pages/NotFoundPage';
+
+// Code-splitting por ruta: cada vista se descarga solo cuando se visita.
+// El pre-render espera a que carguen, así que el HTML estático sale completo.
+const HomePage = lazy(() => import('./pages/HomePage'));
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const CustomizerPage = lazy(() => import('./pages/CustomizerPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 import './styles/global.css';
 import './components/seasonal/seasonal.css';
 import './views/views.css';
 
-type View = 'inicio' | 'catalogo' | 'personalizar' | 'servicios' | 'nosotros';
-const VIEWS: View[] = ['inicio', 'catalogo', 'personalizar', 'servicios', 'nosotros'];
+const HEADER_OFFSET = 90;
 
-interface Target { view: View; col?: string; anchor?: string }
-
-/** Cualquier id de sección o de vista se traduce a una vista (página) + opcional ancla. */
-const ROUTES: Record<string, Target> = {
-  inicio: { view: 'inicio' },
-  hero: { view: 'inicio' },
-  catalogo: { view: 'catalogo', col: 'normal' },
-  productos: { view: 'catalogo', col: 'normal' },
-  temporadas: { view: 'catalogo', col: 'navidad' },
-  personalizar: { view: 'personalizar' },
-  personalizador: { view: 'personalizar' },
-  servicios: { view: 'servicios', anchor: 'servicios' },
-  empresas: { view: 'servicios', anchor: 'empresas' },
-  portafolio: { view: 'servicios', anchor: 'portafolio' },
-  nosotros: { view: 'nosotros', anchor: 'nosotros' },
-  contacto: { view: 'nosotros', anchor: 'contacto' }
-};
-
-const hashFor = (t: Target) => `#/${t.view}${t.col ? `?col=${t.col}` : ''}`;
-
-const readRoute = (): { view: View; col: string } => {
-  const [v, q] = window.location.hash.replace(/^#\/?/, '').split('?');
-  const view = (VIEWS as string[]).includes(v) ? (v as View) : 'inicio';
-  return { view, col: new URLSearchParams(q || '').get('col') || 'normal' };
-};
-
-export const AppContent: React.FC = () => {
-  const [route, setRoute] = useState(readRoute);
-  const [loadingFinished, setLoadingFinished] = useState(false);
-  const { isChristmas } = useSeasonalTheme();
-  const pendingAnchor = useRef<string | null>(null);
-
-  const scrollToPending = useCallback(() => {
-    const el = pendingAnchor.current ? document.getElementById(pendingAnchor.current) : null;
-    pendingAnchor.current = null;
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
-    else window.scrollTo({ top: 0 });
-  }, []);
-
+/** Redirige URLs antiguas con hash (#/catalogo?col=navidad, #contacto) a las rutas nuevas. */
+const LegacyHashRedirect: React.FC = () => {
+  const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
   useEffect(() => {
-    const onHash = () => {
-      setRoute(readRoute());
-      setTimeout(scrollToPending, 80);
+    const target = legacyHashToPath(hash, pathname);
+    if (target) navigate(target, { replace: true });
+  }, [hash, pathname, navigate]);
+  return null;
+};
+
+/**
+ * Al cambiar de ruta: scroll al inicio. Si la URL trae ancla (/servicios#empresas),
+ * scroll suave a esa sección descontando el header fijo.
+ */
+const ScrollManager: React.FC = () => {
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => {
+    if (!hash || hash.startsWith('#/')) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    const id = decodeURIComponent(hash.slice(1));
+    let tries = 0;
+    let timer: number | undefined;
+    const tryScroll = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET, behavior: 'smooth' });
+      } else if (tries++ < 15) {
+        timer = window.setTimeout(tryScroll, 80);
+      }
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, [scrollToPending]);
+    timer = window.setTimeout(tryScroll, 80);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash, key]);
+  return null;
+};
 
-  const handleNavigate = (id: string) => {
-    const target = ROUTES[id] ?? ROUTES.inicio;
-    pendingAnchor.current = target.anchor ?? null;
-    const hash = hashFor(target);
-    if (window.location.hash === hash) scrollToPending();
-    else window.location.hash = hash;
-  };
+/** Primer segmento de la ruta: la animación de entrada se repite solo al cambiar de vista. */
+const viewKey = (pathname: string) => pathname.split('/')[1] || 'inicio';
 
-  const openCollection = (col: string) => {
-    pendingAnchor.current = null;
-    window.location.hash = `#/catalogo?col=${col}`;
-  };
+const Layout: React.FC = () => {
+  const { pathname } = useLocation();
+  const { isChristmas } = useSeasonalTheme();
+  // La nieve es decorativa: arranca después de la carga para no competir con el LCP.
+  const [snowReady, setSnowReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSnowReady(true), 1200);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <div className={`app-root ${isChristmas ? 'theme-christmas' : ''}`}>
-      <LoadingScreen minDuration={1600} onFinish={() => setLoadingFinished(true)} />
-      {isChristmas && loadingFinished && <SnowEffect active={loadingFinished} />}
+      <LegacyHashRedirect />
+      <Seo />
+      <ScrollManager />
+      {/*
+        LoadingScreen desactivado: tapaba la página ~2,3 s (1600 ms + fade) y retrasaba el LCP
+        aunque el HTML ya estaba pre-renderizado. Para reactivarlo, importa
+        ./components/ui/LoadingScreen y vuelve a renderizarlo aquí.
+      */}
+      {isChristmas && snowReady && <SnowEffect active={snowReady} />}
 
-      <Header activeSection={route.view} onNavigate={handleNavigate} />
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <Header />
 
-      <main key={route.view} className="view-enter">
-        {route.view === 'inicio' && (
-          <>
-            <Hero onOpenCollection={openCollection} />
-            <Showcase />
-          </>
-        )}
-        {route.view === 'catalogo' && (
-          <div className="view-top-pad">
-            <CatalogView collection={route.col} onChange={openCollection} />
-          </div>
-        )}
-        {route.view === 'personalizar' && (
-          <div className="view-top-pad"><Customizer /></div>
-        )}
-        {route.view === 'servicios' && (
-          <div className="view-top-pad"><Services /><Business /><Portfolio /></div>
-        )}
-        {route.view === 'nosotros' && (
-          <div className="view-top-pad"><About /><Location /><Contact /></div>
-        )}
+      <main id="contenido" tabIndex={-1} key={viewKey(pathname)} className="view-enter">
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer />
       <CartDrawer />
       <BackToTop />
     </div>
   );
 };
 
+export const AppRoutes: React.FC = () => (
+  <Routes>
+    <Route element={<Layout />}>
+      <Route index element={<HomePage />} />
+      <Route path="catalogo" element={<CatalogPage />} />
+      <Route path="catalogo/:coleccion" element={<CatalogPage />} />
+      <Route path="personalizador" element={<CustomizerPage />} />
+      <Route path="servicios" element={<ServicesPage />} />
+      <Route path="nosotros" element={<AboutPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Route>
+  </Routes>
+);
+
 export const App: React.FC = () => (
   <CartProvider>
-    <AppContent />
+    <AppRoutes />
   </CartProvider>
 );
 

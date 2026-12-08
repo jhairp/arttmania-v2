@@ -155,3 +155,14 @@ npm run preview
 6. ✅ **Personalizador Interactivo:** Selector de producto, color, talla, carga de archivos de diseño, texto personalizado en tiempo real y vista previa sobre mockup.
 7. ✅ **Integración con WhatsApp:** Generación de cotizaciones preformateadas para envío directo a la línea comercial de ART MANIA (+591 78564210).
 8. ✅ **Diseño Responsivo:** Metodología Mobile First, optimizado para smartphones (Android/iOS), tablets y monitores de alta resolución.
+
+---
+
+## 🔎 SEO técnico: rutas reales y HTML pre-renderizado (dic. 2026)
+
+- **Rutas (History API, sin `#`):** `/`, `/catalogo`, `/catalogo/:coleccion` (ids de `src/data/seasonal.ts`), `/personalizador`, `/servicios`, `/nosotros` y 404. Definidas en `src/App.tsx` y `src/routes/paths.ts`. Los enlaces antiguos (`#/catalogo?col=navidad`, `#contacto`) redirigen solos a la ruta nueva.
+- **Build:** `npm run build` = TypeScript + build del cliente + build SSR + `scripts/prerender.mjs`, que escribe `dist/<ruta>/index.html` con el contenido ya renderizado, `dist/404.html`, `dist/sitemap.xml` y `dist/robots.txt`.
+- **Meta por página y JSON-LD:** `src/seo/` (títulos, descripciones, canonical, Open Graph, LocalBusiness, WebSite, BreadcrumbList, ItemList/Product en BOB). El dominio está en `COMPANY_INFO.siteUrl` (`src/data/company.ts`).
+- **Imágenes:** después de agregar fotos nuevas ejecuta `npm run images` (convierte PNG/JPG a WebP, re-comprime las pesadas y actualiza `src/data/imageSizes.json`).
+- **Vercel:** `vercel.json` (URLs limpias, sin barra final). Las rutas desconocidas reciben `404.html` con estado 404 real.
+- **Search Console / Analytics:** hay espacios comentados en `index.html`.

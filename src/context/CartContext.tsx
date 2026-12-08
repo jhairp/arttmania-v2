@@ -48,20 +48,26 @@ const refreshCartItem = (item: CartItem): CartItem => {
 };
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [items, setItems] = useState<CartItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      if (!saved) return [];
-      const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed.map(refreshCartItem) : [];
-    } catch {
-      return [];
-    }
-  });
+  // El carrito se lee de localStorage después del montaje para que el HTML
+  // pre-renderizado (carrito vacío) coincida con el primer render del cliente.
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [storageLoaded, setStorageLoaded] = useState(false);
 
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
+      if (Array.isArray(parsed) && parsed.length) setItems(parsed.map(refreshCartItem));
+    } catch {
+      // Carrito corrupto o storage no disponible: se empieza vacío
+    }
+    setStorageLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!storageLoaded) return;
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
     } catch (e) {
@@ -73,7 +79,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.warn('LocalStorage error writing cart:', innerErr || e);
       }
     }
-  }, [items]);
+  }, [items, storageLoaded]);
 
   const addItem = (item: Omit<CartItem, 'id' | 'totalPrice'>) => {
     const safeInputQty = clampQuantity(item.product, Math.floor(Number(item.quantity)));

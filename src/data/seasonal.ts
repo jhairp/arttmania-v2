@@ -382,7 +382,14 @@ export function getSortedSeasons(now = new Date()): SeasonCategory[] {
     });
 }
 
-export const SEASONS: SeasonCategory[] = getSortedSeasons();
+/**
+ * Fecha del build. El HTML pre-renderizado y el primer render del cliente usan esta fecha
+ * para que la hidratación coincida; después del montaje se re-ordena con la fecha real
+ * (ver useSeasons / useClientNow).
+ */
+export const BUILD_DATE = new Date(typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : Date.now());
+
+export const SEASONS: SeasonCategory[] = getSortedSeasons(BUILD_DATE);
 
 const doomsdayProductSources = [
   { sourceId: 'polera-personalizada', id: 'doomsday-polera-negra', name: 'Polera Negra Doomsday', price: 100, image: '/images/products/polera-personalizada-mx8c966j0.webp' },

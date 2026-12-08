@@ -118,9 +118,9 @@ export function isDateWithinSeasonRange(date: Date, range = SEASONAL_CONFIG.date
  * 2. Modo manual ('on' o 'off')
  * 3. Modo 'auto' basado en la fecha del navegador
  */
-export function checkIsChristmasActive(currentDate = new Date()): boolean {
+export function checkIsChristmasActive(currentDate = new Date(), readUrl = true): boolean {
   // 1. Detección por URL si estamos en un entorno con window
-  if (typeof window !== 'undefined') {
+  if (readUrl && typeof window !== 'undefined') {
     try {
       const searchParams = new URLSearchParams(window.location.search);
       const themeParam = searchParams.get('theme');

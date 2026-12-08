@@ -1,4 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { imgSize } from '../../utils/imageSize';
+import { Link } from 'react-router-dom';
+import { PATHS } from '../../routes/paths';
 import {
   Clock,
   Calendar,
@@ -28,8 +32,9 @@ import {
 import { Product } from '../../data/products';
 import { COMPANY_INFO } from '../../data/company';
 import { ProductDetailModal } from '../../components/products/ProductDetailModal';
+import { useSeasons, useClientNow } from '../../hooks/useClientNow';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import {
-  SEASONS,
   SEASONAL_ITEMS,
   isSeasonCountdownActive,
   SeasonCategory,
@@ -69,7 +74,9 @@ const SEASON_ICONS: Record<SeasonCategory['iconName'], React.ComponentType<{ siz
   PartyPopper
 };
 
-export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: boolean }> = ({ seasonId, hideTabs }) => {
+export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: boolean; titleAs?: 'h1' | 'h2' }> = ({ seasonId, hideTabs, titleAs: TitleTag = 'h2' }) => {
+  const SEASONS = useSeasons();
+  const now = useClientNow();
   const { isChristmas, config } = useSeasonalTheme();
   const [activeSeasonId, setActiveSeasonId] = useState<SeasonCategory['id']>(seasonId ?? 'navidad');
   useEffect(() => { if (seasonId) setActiveSeasonId(seasonId); }, [seasonId]);
@@ -85,9 +92,10 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
   const { addItem, setIsCartOpen } = useCart();
 
   // Cambio automático continuo con efecto de arrastre hacia la izquierda para los canguros
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
     const dualViewItems = SEASONAL_ITEMS.filter((i) => i.seasonId === activeSeasonId && !!i.backImage);
-    if (dualViewItems.length === 0) return;
+    if (dualViewItems.length === 0 || reducedMotion) return;
 
     const timer = setInterval(() => {
       setSlideStepById((prev) => {
@@ -102,10 +110,10 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     }, 3000);
 
     return () => clearInterval(timer);
-  }, [activeSeasonId, draggingCardId]);
+  }, [activeSeasonId, draggingCardId, reducedMotion]);
 
   // Mismo formato de paginación progresiva que el Catálogo Oficial (8 móvil, 12 desktop)
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const isMobile = useIsMobile();
   const PAGE_SIZE = isMobile ? 8 : 12;
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
@@ -208,7 +216,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     return () => clearInterval(timer);
   }, [currentSeason]);
 
-  const isCountdownActive = isSeasonCountdownActive(activeSeasonId);
+  const isCountdownActive = isSeasonCountdownActive(activeSeasonId, now);
   const isDiscountActive = isCountdownActive;
 
   const handleAddToCart = (item: SeasonalItem) => {
@@ -263,9 +271,9 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
             <span className="dot" />
             <span>{currentSeason.badgeText}</span>
           </div>
-          <h2 className="section-title">
+          <TitleTag className="section-title">
             Catálogo <span className="seasonal-text-highlight">{currentSeason.shortName}</span>
-          </h2>
+          </TitleTag>
         </div>
 
         {/* Season Selector Tabs */}
@@ -457,13 +465,13 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                   <MessageCircle size={18} />
                   <span>Consultar Pedidos Anticipados</span>
                 </a>
-                <a
-                  href="#/catalogo?col=normal"
+                <Link
+                  to={PATHS.catalog}
                   className="btn btn-secondary"
                 >
                   <span>Ver Catálogo Oficial</span>
                   <ArrowRight size={16} />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -613,7 +621,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                         )}
                         <img
                           key={`in-${step}`}
-                          src={currentImg}
+                          src={currentImg} {...imgSize(currentImg)}
                           alt={isBack ? `${item.name} - Vista Trasera` : item.name}
                           className={`seasonal-card-img ${step > 0 ? 'dual-slide-in-left' : ''}`}
                           loading="lazy"
@@ -623,7 +631,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                     );
                   })() : (
                     <img
-                      src={item.image}
+                      src={item.image} {...imgSize(item.image)}
                       alt={item.name}
                       className="seasonal-card-img"
                       loading="lazy"

@@ -1,5 +1,7 @@
 export const COMPANY_INFO = {
   name: 'ARTTMANIA',
+  /** Dominio público (sin barra final). Usado para canonical, Open Graph, JSON-LD y sitemap. */
+  siteUrl: 'https://arttmania.com',
   tagline: 'Personalizamos tus ideas. Producimos calidad.',
   description: 'Soluciones profesionales de impresión, personalización de productos y merchandising para personas, empresas y eventos. Convertimos cada proyecto en un producto con identidad propia.',
   phone: '+591 62838829',

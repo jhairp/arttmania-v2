@@ -1,15 +1,14 @@
 import React from 'react';
+import { imgSize } from '../../utils/imageSize';
+import { Link } from 'react-router-dom';
+import { PATHS, SECTION_TARGETS, collectionPath } from '../../routes/paths';
 import { HummingbirdIcon } from '../common/HummingbirdIcon';
 import { COMPANY_INFO } from '../../data/company';
 import { Phone, Mail, MapPin, ArrowUp, Heart } from 'lucide-react';
 import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import { GingerbreadManIcon, ChristmasSparkleIcon } from '../seasonal/ChristmasSVGs';
 
-interface FooterProps {
-  onNavigate: (sectionId: string) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC = () => {
   const { isChristmas } = useSeasonalTheme();
 
   const scrollToTop = () => {
@@ -38,8 +37,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 1: Brand Info */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <img
-              src={COMPANY_INFO.logo}
+              src={COMPANY_INFO.logo} {...imgSize(COMPANY_INFO.logo)}
               alt="ARTTMANIA"
+              loading="lazy"
               style={{ height: '42px', maxWidth: '190px', objectFit: 'contain' }}
             />
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
@@ -55,53 +55,53 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Col 2: Navigation Links */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.25rem', color: '#F1F1F1' }}>
+            <h2 style={{ fontSize: '0.95rem', fontWeight: 600, lineHeight: 1.2, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.25rem', color: '#F1F1F1' }}>
               Navegación
-            </h4>
+            </h2>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
               <li>
-                <button type="button" onClick={() => onNavigate('hero')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={PATHS.home} style={{ color: 'var(--text-secondary)' }}>
                   Inicio
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('temporadas')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={collectionPath('navidad')} style={{ color: 'var(--text-secondary)' }}>
                   Catálogos por Temporada
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('productos')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={PATHS.catalog} style={{ color: 'var(--text-secondary)' }}>
                   Catálogo de Productos
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('personalizador')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={PATHS.customizer} style={{ color: 'var(--text-secondary)' }}>
                   Personalizador en Vivo
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('servicios')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={PATHS.services} style={{ color: 'var(--text-secondary)' }}>
                   Técnicas y Maquinaria
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('empresas')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={SECTION_TARGETS.empresas} style={{ color: 'var(--text-secondary)' }}>
                   Soluciones para Empresas
-                </button>
+                </Link>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('portafolio')} style={{ color: 'var(--text-secondary)' }}>
+                <Link to={SECTION_TARGETS.portafolio} style={{ color: 'var(--text-secondary)' }}>
                   Galería de Trabajos
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Col 3: Product Categories */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.25rem', color: '#F1F1F1' }}>
+            <h2 style={{ fontSize: '0.95rem', fontWeight: 600, lineHeight: 1.2, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.25rem', color: '#F1F1F1' }}>
               Líneas de Producción
-            </h4>
+            </h2>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
               <li>Poleras y Sudaderas DTF</li>
               <li>Gorras Estructuradas con Bordado 3D</li>
@@ -114,9 +114,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Col 4: Contact & Hours */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.25rem', color: '#F1F1F1' }}>
+            <h2 style={{ fontSize: '0.95rem', fontWeight: 600, lineHeight: 1.2, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.25rem', color: '#F1F1F1' }}>
               Taller & Despachos
-            </h4>
+            </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
               <div>{COMPANY_INFO.address}</div>
               <div>{COMPANY_INFO.city}</div>

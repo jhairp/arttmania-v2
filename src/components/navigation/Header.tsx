@@ -19,11 +19,14 @@ import {
   Sparkles,
   PartyPopper
 } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { HummingbirdIcon } from '../common/HummingbirdIcon';
 import { COMPANY_INFO } from '../../data/company';
 import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
-import { SEASONS, SeasonCategory } from '../../data/seasonal';
+import { SeasonCategory } from '../../data/seasonal';
+import { useSeasons } from '../../hooks/useClientNow';
+import { PATHS, collectionPath } from '../../routes/paths';
 import { GiftBow, ChristmasHeaderLights } from '../seasonal';
 import { LiveButton } from './LiveButton';
 import './Header.css';
@@ -44,12 +47,24 @@ const SEASON_ICONS: Record<SeasonCategory['iconName'], React.ComponentType<{ siz
   PartyPopper
 };
 
-interface HeaderProps {
-  activeSection: string;
-  onNavigate: (sectionId: string) => void;
-}
+const NAV_ITEMS = [
+  { id: 'inicio', label: 'Inicio', to: PATHS.home },
+  { id: 'catalogo', label: 'Catálogo', to: PATHS.catalog },
+  { id: 'personalizar', label: 'Personalizador', to: PATHS.customizer },
+  { id: 'servicios', label: 'Servicios', to: PATHS.services },
+  { id: 'nosotros', label: 'Nosotros', to: PATHS.about }
+] as const;
 
-export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => {
+/** Sección activa del menú según la URL actual. */
+const activeIdFor = (pathname: string): string => {
+  const match = NAV_ITEMS.find((item) => item.to !== '/' && (pathname === item.to || pathname.startsWith(`${item.to}/`)));
+  return match ? match.id : pathname === '/' ? 'inicio' : '';
+};
+
+export const Header: React.FC = () => {
+  const { pathname } = useLocation();
+  const activeSection = activeIdFor(pathname);
+  const SEASONS = useSeasons();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { cartCount, setIsCartOpen } = useCart();
@@ -63,29 +78,16 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (id: string) => {
-    onNavigate(id);
-    setMobileMenuOpen(false);
-  };
-
-  const navItems = [
-    { id: 'inicio', label: 'Inicio' },
-    { id: 'catalogo', label: 'Catálogo' },
-    { id: 'personalizar', label: 'Personalizador' },
-    { id: 'servicios', label: 'Servicios' },
-    { id: 'nosotros', label: 'Nosotros' }
-  ];
+  const closeMenu = () => setMobileMenuOpen(false);
+  const navItems = NAV_ITEMS;
 
   return (
     <header className={`header-wrapper ${scrolled ? 'header-scrolled' : ''}`}>
       <div className="container header-inner">
         {/* Brand Logo */}
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('hero');
-          }}
+        <Link
+          to={PATHS.home}
+          onClick={closeMenu}
           className="brand-link"
           aria-label="ARTTMANIA Inicio"
         >
@@ -100,20 +102,21 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
               }
             }}
           />
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav aria-label="Navegación principal">
           <ul className="nav-links-desktop">
             {navItems.map((item) => (
               <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
+                <Link
+                  to={item.to}
+                  onClick={closeMenu}
                   className={`nav-link-item ${activeSection === item.id ? 'active' : ''}`}
+                  aria-current={activeSection === item.id ? 'page' : undefined}
                 >
                   {item.label}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -163,14 +166,15 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
         <ul className="mobile-links-list">
           {navItems.map((item) => (
             <li key={item.id}>
-              <button
-                type="button"
+              <Link
+                to={item.to}
                 className="mobile-link-item"
-                onClick={() => handleNavClick(item.id)}
+                onClick={closeMenu}
+                aria-current={activeSection === item.id ? 'page' : undefined}
               >
                 <span>{item.label}</span>
                 <ArrowUpRight size={18} opacity={0.6} />
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
@@ -182,19 +186,16 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate }) => 
             {SEASONS.map((s) => {
               const Icon = SEASON_ICONS[s.iconName] || TreePine;
               return (
-                <button
+                <Link
                   key={s.id}
-                  type="button"
+                  to={collectionPath(s.id)}
                   className="mobile-seasonal-btn"
                   style={{ ['--season-btn-color' as string]: s.accent }}
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    window.location.hash = `#/catalogo?col=${s.id}`;
-                  }}
+                  onClick={closeMenu}
                 >
                   <Icon size={16} />
                   <span>{s.shortName}</span>
-                </button>
+                </Link>
               );
             })}
           </div>

@@ -104,11 +104,43 @@ function heroCarouselPlugin(): Plugin {
   };
 }
 
+/**
+ * `npm run preview` se comporta como Vercel: /catalogo sirve dist/catalogo/index.html
+ * (HTML pre-renderizado) y una ruta inexistente devuelve dist/404.html con estado 404.
+ */
+function prerenderedPreviewPlugin(): Plugin {
+  return {
+    name: 'prerendered-preview',
+    configurePreviewServer(server) {
+      const distDir = path.resolve(__dirname, server.config.build.outDir);
+      server.middlewares.use((req, res, next) => {
+        const url = decodeURIComponent((req.url || '/').split('?')[0]);
+        if (url.startsWith('/api/') || path.extname(url)) return next();
+        const clean = url.replace(/\/+$/, '');
+        const file = path.join(distDir, clean, 'index.html');
+        if (clean && fs.existsSync(file)) {
+          req.url = `${clean}/index.html`;
+          return next();
+        }
+        if (!clean) return next();
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(fs.readFileSync(path.join(distDir, '404.html')));
+      });
+    }
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: {
+    // Fecha del build: el pre-render y la hidratación usan la misma fecha (temporadas, tema navideño)
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString())
+  },
   plugins: [
     react(),
     heroCarouselPlugin(),
+    prerenderedPreviewPlugin(),
     {
       name: 'tiktok-live-status-middleware',
       configureServer(server) {
@@ -136,6 +168,10 @@ export default defineConfig({
       }
     }
   ],
+  build: {
+    // manifest.json: el pre-render lo usa para incluir el CSS/JS de cada ruta en su HTML
+    manifest: true
+  },
   server: {
     port: 3000,
     open: false,

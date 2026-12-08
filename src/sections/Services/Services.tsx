@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
+import { imgSize } from '../../utils/imageSize';
 import { SERVICES, Service } from '../../data/services';
 import { MessageSquare, Clock, ChevronDown, ChevronUp, Layers } from 'lucide-react';
 import { buildDirectProductQuoteUrl } from '../../services/whatsapp';
 import './Services.css';
 
 interface ServicesProps {
+  titleAs?: 'h1' | 'h2';
   onSelectServiceForQuote?: (service: Service) => void;
 }
 
-export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote }) => {
+export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote, titleAs: TitleTag = 'h2' }) => {
   const [expandedSpecs, setExpandedSpecs] = useState<{ [id: string]: boolean }>({});
 
   const toggleSpecs = (id: string) => {
@@ -36,9 +38,9 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote }) =
             <span className="dot" />
             <span>Capacidad Productiva</span>
           </div>
-          <h2 className="section-title">
+          <TitleTag className="section-title">
             Técnicas de Impresión y <span className="text-metallic">Personalización</span>
-          </h2>
+          </TitleTag>
           <p className="section-description">
             Equipamiento industrial propio y procesos estandarizados para garantizar durabilidad,
             definición fotográfica y fidelidad de color en cada material.
@@ -59,7 +61,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote }) =
                     style={{ backgroundColor: service.accentColor }}
                   />
                   <img
-                    src={service.image}
+                    src={service.image} {...imgSize(service.image)}
                     alt={`Técnica de ${service.name} en ARTTMANIA`}
                     className="service-card-img"
                     loading="lazy"

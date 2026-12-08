@@ -32,3 +32,9 @@ dist-ssr/
 /art-mania-admin/
 /art-mania-admin*.zip
 catalog-*.json
+
+# Build con pre-render (SEO)
+dist-server/
+
+# Respaldo de imagenes originales antes de la optimizacion SEO
+/_respaldo-imagenes-originales/

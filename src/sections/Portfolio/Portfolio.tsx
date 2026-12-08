@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { imgSize } from '../../utils/imageSize';
 import { PORTFOLIO_ITEMS, PortfolioItem } from '../../data/portfolio';
 import { X, MessageSquare } from 'lucide-react';
 import { buildDirectProductQuoteUrl } from '../../services/whatsapp';
@@ -98,7 +99,7 @@ export const Portfolio: React.FC = () => {
             >
               <div className="portfolio-img-box">
                 <img
-                  src={item.image}
+                  src={item.image} {...imgSize(item.image)}
                   alt={item.title}
                   className="portfolio-img"
                   loading="lazy"

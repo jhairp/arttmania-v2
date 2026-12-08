@@ -1,28 +1,16 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, ArrowRight } from 'lucide-react';
+import { SECTION_TARGETS } from '../../routes/paths';
 import { SEASONAL_CONFIG } from '../../config/seasonal';
 import { ChristmasSparkleIcon, ChristmasTreeIcon } from './ChristmasSVGs';
 
-interface ChristmasBannerProps {
-  onNavigate?: (sectionId: string) => void;
-}
-
-export const ChristmasBanner: React.FC<ChristmasBannerProps> = ({ onNavigate }) => {
+export const ChristmasBanner: React.FC = () => {
   const [dismissed, setDismissed] = useState(false);
 
   if (dismissed) return null;
 
-  const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (onNavigate) {
-      onNavigate(SEASONAL_CONFIG.texts.bannerTargetSection);
-    } else {
-      const el = document.getElementById(SEASONAL_CONFIG.texts.bannerTargetSection);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
+  const target = SECTION_TARGETS[SEASONAL_CONFIG.texts.bannerTargetSection] ?? '/';
 
   return (
     <div className="seasonal-top-banner" role="region" aria-label="Aviso de temporada navideña">
@@ -47,14 +35,10 @@ export const ChristmasBanner: React.FC<ChristmasBannerProps> = ({ onNavigate }) 
             </span>
           )}
 
-          <a
-            href={`#${SEASONAL_CONFIG.texts.bannerTargetSection}`}
-            onClick={handleClick}
-            className="seasonal-banner-link"
-          >
+          <Link to={target} className="seasonal-banner-link">
             <span>{SEASONAL_CONFIG.texts.bannerCta}</span>
             <ArrowRight size={13} />
-          </a>
+          </Link>
         </div>
 
         <button

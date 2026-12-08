@@ -1,13 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { imgSize } from '../../utils/imageSize';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react';
 import INITIAL_SLIDES, { HeroSlide } from 'virtual:hero-carousel';
 import { SantaHatIcon } from '../../components/seasonal/ChristmasSVGs';
+import { PATHS, collectionPath } from '../../routes/paths';
 import './Hero.css';
 import './HeroXmas.css';
 
-interface HeroProps { onOpenCollection: (col: string) => void; }
+const XMAS_CATALOG = collectionPath('navidad');
 
-export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
+export const Hero: React.FC = () => {
   const [slides, setSlides] = useState<HeroSlide[]>(INITIAL_SLIDES);
   const [index, setIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
@@ -32,19 +36,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
 
   // Movimiento automático continuo (no se detiene al pasar el mouse por encima ni en celulares)
   // Solo se suspende temporalmente en los milisegundos en que el usuario mantiene presionado y arrastra
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
-    if (isDragging || n <= 1) return;
+    if (isDragging || n <= 1 || reducedMotion) return;
     const t = setInterval(() => {
       setIndex((i) => (i + 1) % n);
     }, 3800);
     return () => clearInterval(t);
-  }, [isDragging, safeIndex, n]);
+  }, [isDragging, safeIndex, n, reducedMotion]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    // La captura del puntero se activa recién al arrastrar (ver handlePointerMove):
+    // si se captura aquí, el clic/tap no llega al enlace de la polera.
     setIsDragging(true);
     startX.current = e.clientX;
     dragDistance.current = 0;
@@ -55,13 +59,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
     if (!isDragging) return;
     const delta = e.clientX - startX.current;
     dragDistance.current = Math.abs(delta);
+    if (dragDistance.current > 8 && !e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {}
+    }
     setDragOffset(delta);
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDragging) return;
     try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {}
     setIsDragging(false);
 
@@ -91,9 +100,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
     if (dragDistance.current > 8) {
       e.preventDefault();
       e.stopPropagation();
-      return;
     }
-    onOpenCollection('navidad');
+    // Si fue un clic normal, el <Link> navega a /catalogo/navidad
   };
 
   const prevSlide = () => n > 0 && setIndex((i) => (i - 1 + n) % n);
@@ -119,16 +127,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
             con garantía de acabado profesional en Bolivia.
           </p>
           <div className="hero-actions">
-            <button type="button" className="btn btn-primary btn-hero-primary" onClick={() => onOpenCollection('navidad')}>
+            <Link to={XMAS_CATALOG} className="btn btn-primary btn-hero-primary">
               <span>Catálogo navideño</span><ArrowRight size={16} />
-            </button>
-            <button type="button" className="btn btn-secondary btn-hero-secondary" onClick={() => onOpenCollection('normal')}>
+            </Link>
+            <Link to={PATHS.catalog} className="btn btn-secondary btn-hero-secondary">
               <LayoutGrid size={16} /><span>Catálogo Oficial</span>
-            </button>
+            </Link>
           </div>
         </div>
 
-        <div className="xmas-carousel">
+        <div className="xmas-carousel" role="region" aria-roledescription="carrusel" aria-label="Poleras navideñas destacadas">
           <div className="xmas-halo" aria-hidden="true" />
           <div
             className={`xmas-stage ${isDragging ? 'is-dragging' : ''}`}
@@ -161,9 +169,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
               }
 
               return (
-                <button
+                <Link
                   key={s.src}
-                  type="button"
+                  to={XMAS_CATALOG}
+                  draggable={false}
                   className={`xmas-slide ${state}`}
                   style={style}
                   onClick={handleSlideClick}
@@ -172,12 +181,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
                   aria-label={`${s.name}: ver catálogo navideño`}
                 >
                   <img
-                    src={s.src}
+                    src={s.src} {...imgSize(s.src)}
                     alt={s.name}
-                    loading={i < 2 ? 'eager' : 'lazy'}
+                    // La primera polera es el LCP: carga inmediata y prioridad alta (precargada en el <head>)
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    decoding={i === 0 ? 'sync' : 'async'}
                     draggable={false}
                   />
-                </button>
+                </Link>
               );
             })}
 
@@ -202,9 +214,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCollection }) => {
             {slides[safeIndex] && <strong key={safeIndex}>{slides[safeIndex].name}</strong>}
             <span>Toca o arrastra la polera para ver la colección</span>
           </div>
-          <div className="xmas-dots" role="tablist" aria-label="Poleras">
+          <div className="xmas-dots" role="group" aria-label="Elegir polera">
             {slides.map((s, i) => (
-              <button key={s.src} type="button" role="tab" aria-selected={i === safeIndex}
+              <button key={s.src} type="button" aria-pressed={i === safeIndex}
                 className={i === safeIndex ? 'on' : ''} onClick={() => setIndex(i)} aria-label={s.name} />
             ))}
           </div>

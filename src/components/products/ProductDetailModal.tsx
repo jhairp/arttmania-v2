@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { createPortal } from 'react-dom';
 import { X, ShoppingBag, MessageSquare, Plus, Minus, Sparkles } from 'lucide-react';
 import { Product } from '../../data/products';
@@ -30,13 +31,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   const activeImageIndex = hasMultipleImages && product?.gallery ? modalSlideStep % product.gallery.length : 0;
 
   // Auto-rotación continua con efecto de arrastre hacia la izquierda en el modal
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
-    if (!hasMultipleImages || isDraggingModalImg || !product?.gallery) return;
+    if (!hasMultipleImages || isDraggingModalImg || !product?.gallery || reducedMotion) return;
     const timer = setInterval(() => {
       setModalSlideStep((prev) => prev + 1);
     }, 3000);
     return () => clearInterval(timer);
-  }, [hasMultipleImages, isDraggingModalImg, product]);
+  }, [hasMultipleImages, isDraggingModalImg, product, reducedMotion]);
 
   // Sincronizar estado cuando se abre un nuevo producto
   useEffect(() => {

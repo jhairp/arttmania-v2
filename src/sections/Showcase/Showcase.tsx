@@ -1,4 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { imgSize } from '../../utils/imageSize';
+import { Link } from 'react-router-dom';
+import { PATHS } from '../../routes/paths';
 import { ArrowRight } from 'lucide-react';
 import { PRODUCTS, Product } from '../../data/products';
 import { CATEGORIES } from '../../data/categories';
@@ -37,7 +41,10 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
     }
   }, [items, reverse]);
 
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
+    // Con prefers-reduced-motion la fila no se desplaza sola (se puede arrastrar/deslizar)
+    if (reducedMotion) return;
     let animId: number;
     // Velocidad constante en px/seg (positiva hacia la izquierda, negativa hacia la derecha)
     // No se detiene con mouse encima ni en celulares
@@ -71,7 +78,7 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
     animId = requestAnimationFrame(tick);
 
     return () => cancelAnimationFrame(animId);
-  }, [reverse]);
+  }, [reverse, reducedMotion]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -129,15 +136,17 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
       <div className="container showcase-row-head">
         <div>
           <span className="showcase-kicker">{kicker}</span>
-          <h3>{title}</h3>
+          <h2>{title}</h2>
         </div>
-        <a href="#/catalogo?col=normal" className="btn btn-secondary showcase-more">
+        <Link to={PATHS.catalog} className="btn btn-secondary showcase-more">
           <span>Ver catálogo</span><ArrowRight size={16} />
-        </a>
+        </Link>
       </div>
       <div
         ref={containerRef}
         className="marquee"
+        role="region"
+        aria-roledescription="carrusel"
         aria-label={title}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -157,7 +166,7 @@ const MarqueeRow: React.FC<RowProps> = ({ title, kicker, items, reverse, onOpen 
               tabIndex={i < items.length ? 0 : -1}
             >
               <span className="showcase-img">
-                <img src={p.image} alt={p.name} loading="lazy" draggable={false} />
+                <img src={p.image} {...imgSize(p.image)} alt={p.name} loading="lazy" draggable={false} />
                 {p.badge && <em className="showcase-badge">{p.badge}</em>}
               </span>
               <span className="showcase-info">

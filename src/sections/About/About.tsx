@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { imgSize } from '../../utils/imageSize';
 import { HummingbirdIcon } from '../../components/common/HummingbirdIcon';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import './About.css';
 
-export const About: React.FC = () => {
+export const About: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: TitleTag = 'h2' }) => {
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const steps = [
@@ -44,9 +45,9 @@ export const About: React.FC = () => {
               <span>Identidad ARTTMANIA</span>
             </div>
 
-            <h2 className="section-title">
+            <TitleTag className="section-title">
               Precisión Técnica y <span className="text-metallic">Pasión Creativa</span>
-            </h2>
+            </TitleTag>
 
             <p className="about-lead-text">
               En <strong>ARTTMANIA</strong> concebimos la personalización no como un simple estampado,
@@ -78,6 +79,7 @@ export const About: React.FC = () => {
           <div className="about-workshop-img-box">
             <img
               src="/images/about/production-workshop.webp"
+              {...imgSize('/images/about/production-workshop.webp')}
               alt="Taller de producción y maquinaria de impresión en ARTTMANIA"
               className="about-workshop-img"
               loading="lazy"

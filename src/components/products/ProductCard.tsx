@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { imgSize } from '../../utils/imageSize';
 import { ShoppingBag, Eye, Check } from 'lucide-react';
 import { Product } from '../../data/products';
 import { useCart } from '../../context/CartContext';
@@ -29,16 +31,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
   const dragStartXRef = useRef(0);
   const dragDistRef = useRef(0);
 
-  // Cambio automático continuo cada 3 segundos
+  const reducedMotion = useReducedMotion();
+  // Cambio automático continuo cada 3 segundos (se desactiva con prefers-reduced-motion)
   useEffect(() => {
-    if (!hasMultipleImages || isHovered || isDragging) return;
+    if (!hasMultipleImages || isHovered || isDragging || reducedMotion) return;
 
     const timer = setInterval(() => {
       setSlideStep((prev) => prev + 1);
     }, 3000);
 
     return () => clearInterval(timer);
-  }, [hasMultipleImages, isHovered, isDragging]);
+  }, [hasMultipleImages, isHovered, isDragging, reducedMotion]);
 
   const handleBuyClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -187,7 +190,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
               )}
               <img
                 key={`in-${step}`}
-                src={currentImg}
+                src={currentImg} {...imgSize(currentImg)}
                 alt={product.name}
                 className={`product-image loaded ${step > 0 ? 'dual-slide-in-left' : ''}`}
                 loading="lazy"
@@ -198,11 +201,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           );
         })() : (
           <img
-            src={product.image}
+            src={product.image} {...imgSize(product.image)}
             alt={product.name}
             className={`product-image ${imageLoaded ? 'loaded' : ''}`}
             loading="lazy"
             onLoad={() => setImageLoaded(true)}
+            // Con HTML pre-renderizado la imagen puede cargar antes de hidratar y perder onLoad
+            ref={(el) => { if (el?.complete && el.naturalWidth > 0) setImageLoaded(true); }}
             draggable={false}
           />
         )}

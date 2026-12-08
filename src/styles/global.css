@@ -50,6 +50,20 @@ a {
   transition: color var(--transition-fast);
 }
 
+/* Enlaces de navegación que antes eran <button>: mismo alto de línea que un botón
+   para no alterar el diseño tras migrar a <a href> reales (SEO). */
+a.nav-link-item,
+a.mobile-link-item,
+a.mobile-seasonal-btn,
+a.collection-chip,
+a.btn {
+  line-height: normal;
+}
+
+a.nav-link-item {
+  display: inline-block;
+}
+
 button {
   cursor: pointer;
   font-family: inherit;
@@ -119,6 +133,13 @@ img {
 
 .section-title {
   margin-bottom: 1.25rem;
+}
+
+/* El título principal de cada página es <h1> (SEO) pero conserva el aspecto de los <h2> de sección */
+h1.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  text-transform: none;
 }
 
 .section-description {
@@ -259,4 +280,35 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ===== Accesibilidad ===== */
+
+/* Foco visible para teclado (el reset de botones quita el outline por defecto) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-yellow, #F5B800);
+  outline-offset: 2px;
+}
+
+/* Enlace "Saltar al contenido": invisible hasta que recibe foco con Tab */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md, 10px);
+  background: #F1F1F1;
+  color: #080909;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }

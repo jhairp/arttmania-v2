@@ -331,8 +331,8 @@
       "gallery": [
         "/images/products/gorra-trucker.webp",
         "/images/products/gorra-trucker-argentina-10.webp",
-        "/images/products/gorra-trucker-fifa-multicolor.png",
-        "/images/products/gorra-trucker-inquisivi-bordada.png",
+        "/images/products/gorra-trucker-fifa-multicolor.webp",
+        "/images/products/gorra-trucker-inquisivi-bordada.webp",
         "/images/products/gorra-trucker-argentina-azul.webp"
       ],
       "limits": {
@@ -750,7 +750,7 @@
       "image": "/images/products/taza-asa-corazon.webp",
       "gallery": [
         "/images/products/taza-asa-corazon.webp",
-        "/images/products/taza-asa-corazon-pareja.png"
+        "/images/products/taza-asa-corazon-pareja.webp"
       ],
       "limits": {
         "min": 1,
@@ -827,11 +827,11 @@
           "value": "Curva rígida con costuras reforzadas"
         }
       ],
-      "image": "/images/products/gorra-clasica-negra.png",
+      "image": "/images/products/gorra-clasica-negra.webp",
       "gallery": [
-        "/images/products/gorra-clasica-negra.png",
+        "/images/products/gorra-clasica-negra.webp",
         "/images/products/gorra-clasica-morenada.webp",
-        "/images/products/gorra-clasica-nbm.png"
+        "/images/products/gorra-clasica-nbm.webp"
       ],
       "limits": {
         "min": 1,
@@ -1005,7 +1005,7 @@
       "gallery": [
         "/images/products/almohada-manta-blanca.webp",
         "/images/products/almohada-manta-osito.webp",
-        "/images/products/manta-texturizada-blanca.png",
+        "/images/products/manta-texturizada-blanca.webp",
         "/images/products/manta-texturizada-osito.webp"
       ],
       "limits": {
@@ -2315,9 +2315,9 @@
           "value": "Cerámica vitrificada de alta densidad"
         }
       ],
-      "image": "/images/products/taza-vintage-relieve.png",
+      "image": "/images/products/taza-vintage-relieve.webp",
       "gallery": [
-        "/images/products/taza-vintage-relieve.png",
+        "/images/products/taza-vintage-relieve.webp",
         "/images/products/taza-vintage-mensaje-cafetero.webp"
       ],
       "limits": {

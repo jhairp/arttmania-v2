@@ -124,7 +124,7 @@ const LIVE_MOCKUP_PRODUCTS: MockupProduct[] = BASE_MOCKUP_PRODUCTS.flatMap((m) =
 });
 const CUSTOMIZABLE_PRODUCTS: MockupProduct[] = LIVE_MOCKUP_PRODUCTS.length ? LIVE_MOCKUP_PRODUCTS : BASE_MOCKUP_PRODUCTS;
 
-export const Customizer: React.FC = () => {
+export const Customizer: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: TitleTag = 'h2' }) => {
   const { isChristmas } = useSeasonalTheme();
   const { addItem } = useCart();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -224,9 +224,9 @@ export const Customizer: React.FC = () => {
             <span className="dot" />
             <span>Estudio Interactivo</span>
           </div>
-          <h2 className="section-title">
+          <TitleTag className="section-title">
             Personalizador en <span className="text-metallic">Tiempo Real</span>
-          </h2>
+          </TitleTag>
           <p className="section-description">
             Configura tu producto, selecciona color, talla, sube tu logotipo y previsualiza
             la maqueta digital con cálculo instantáneo de precios y descuentos por volumen.

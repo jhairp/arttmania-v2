@@ -15,7 +15,10 @@ import {
   Sparkles,
   PartyPopper
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SEASONS } from '../data/seasonal';
+import { useSeasons } from '../hooks/useClientNow';
+import { collectionPath } from '../routes/paths';
 import { Products } from '../sections/Products/Products';
 import { Seasonal } from '../sections/Seasonal/Seasonal';
 import './views.css';
@@ -36,30 +39,34 @@ const ICONS = {
   PartyPopper
 } as const;
 
-interface Props { collection: string; onChange: (col: string) => void; }
+interface Props { collection: string; }
 
-export const CatalogView: React.FC<Props> = ({ collection, onChange }) => {
-  const season = SEASONS.find((s) => s.id === collection);
+/** ids de colección válidos para /catalogo/:coleccion */
+export const COLLECTION_IDS: string[] = SEASONS.map((s) => s.id);
+
+export const CatalogView: React.FC<Props> = ({ collection }) => {
+  const seasons = useSeasons();
+  const season = seasons.find((s) => s.id === collection);
   return (
     <div className="catalog-view">
-      <div className="container collections-bar" role="tablist" aria-label="Colecciones">
-        <button type="button" role="tab" aria-selected={!season}
+      <nav className="container collections-bar" aria-label="Colecciones">
+        <Link to={collectionPath('normal')} aria-current={!season ? 'page' : undefined}
           className={`collection-chip ${!season ? 'active' : ''}`}
-          style={{ ['--chip' as string]: '#0759E8' }} onClick={() => onChange('normal')}>
+          style={{ ['--chip' as string]: '#0759E8' }}>
           <LayoutGrid size={16} /><span>Oficial</span>
-        </button>
-        {SEASONS.map((s) => {
+        </Link>
+        {seasons.map((s) => {
           const Icon = ICONS[s.iconName];
           return (
-            <button key={s.id} type="button" role="tab" aria-selected={collection === s.id}
+            <Link key={s.id} to={collectionPath(s.id)} aria-current={collection === s.id ? 'page' : undefined}
               className={`collection-chip ${collection === s.id ? 'active' : ''}`}
-              style={{ ['--chip' as string]: s.accent }} onClick={() => onChange(s.id)}>
+              style={{ ['--chip' as string]: s.accent }}>
               <Icon size={16} /><span>{s.shortName}</span>
-            </button>
+            </Link>
           );
         })}
-      </div>
-      {season ? <Seasonal seasonId={season.id} hideTabs /> : <Products />}
+      </nav>
+      {season ? <Seasonal seasonId={season.id} hideTabs titleAs="h1" /> : <Products titleAs="h1" />}
     </div>
   );
 };

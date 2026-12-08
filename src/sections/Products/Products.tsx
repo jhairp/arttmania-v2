@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import { Search, SlidersHorizontal, PackageOpen, X, ChevronDown, Check } from 'lucide-react';
 import { PRODUCTS, Product } from '../../data/products';
 import { CATEGORIES } from '../../data/categories';
@@ -28,7 +29,7 @@ const matchesProductCategory = (product: Product, slug: string): boolean => {
   return product.category === slug;
 };
 
-export const Products: React.FC = () => {
+export const Products: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: TitleTag = 'h2' }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('featured');
@@ -36,14 +37,14 @@ export const Products: React.FC = () => {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Progressive pagination: 8 for mobile, 12 for desktop
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const isMobile = useIsMobile();
   const PAGE_SIZE = isMobile ? 8 : 12;
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   // Reset pagination when category, search, or sort changes
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [selectedCategory, searchQuery, sortBy]);
+  }, [selectedCategory, searchQuery, sortBy, PAGE_SIZE]);
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((product) => {
@@ -95,9 +96,9 @@ export const Products: React.FC = () => {
             <span className="dot" />
             <span>Tienda de Productos</span>
           </div>
-          <h2 className="section-title">
+          <TitleTag className="section-title">
             Catálogo Oficial de <span className="text-metallic">Personalización</span>
-          </h2>
+          </TitleTag>
         </div>
 
         {/* Sticky Toolbar: Search, Filters & Categories */}
