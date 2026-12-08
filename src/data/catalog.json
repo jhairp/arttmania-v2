@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T02:02:24.512Z",
+  "updatedAt": "2026-12-08T06:01:51.295Z",
   "collections": [
     {
       "id": "normal",
@@ -1182,7 +1182,7 @@
         "/images/products/poleron-crewneck.webp"
       ],
       "limits": {
-        "min": 6,
+        "min": 1,
         "max": null,
         "step": 1
       },
