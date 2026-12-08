@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T06:01:51.295Z",
+  "updatedAt": "2026-12-08T06:04:43.742Z",
   "collections": [
     {
       "id": "normal",
@@ -155,8 +155,7 @@
       ],
       "image": "/images/products/polera-personalizada.webp",
       "gallery": [
-        "/images/products/polera-personalizada.webp",
-        "/images/products/polera-personalizada-mx8c966j0.webp"
+        "/images/products/polera-personalizada.webp"
       ],
       "limits": {
         "min": 1,
@@ -419,8 +418,7 @@
       ],
       "image": "/images/products/sudadera-hoodie.webp",
       "gallery": [
-        "/images/products/sudadera-hoodie.webp",
-        "/images/products/sudadera-hoodie-mx8c8xm80.webp"
+        "/images/products/sudadera-hoodie.webp"
       ],
       "limits": {
         "min": 1,
@@ -1046,7 +1044,7 @@
       "categoryName": "Textiles",
       "shortDescription": "Tejido piqué 60% algodón 40% poliéster que no encoge ni desteñe con bordado en pecho.",
       "fullDescription": "Prenda institucional diseñada para uso intensivo en oficinas, sucursales bancarias y fuerzas de ventas. Cuello y puños tejidos que mantienen su forma tras cientos de ciclos de lavado.",
-      "price": 70,
+      "price": 75,
       "unit": "unidad",
       "available": true,
       "featured": false,
