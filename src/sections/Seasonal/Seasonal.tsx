@@ -115,7 +115,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
 
   const currentSeason = SEASONS.find((s) => s.id === activeSeasonId) || SEASONS[0];
 
-  const itemsInActiveSeason = SEASONAL_ITEMS.filter((item) => {
+  const filteredSeasonItems = SEASONAL_ITEMS.filter((item) => {
     if (item.seasonId !== activeSeasonId) return false;
     if (activeSeasonId === 'navidad') {
       const isCanguro = item.id.includes('canguro');
@@ -150,6 +150,23 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     }
     return true;
   });
+
+  const navidadNewProductOrder = [
+    'navidad-polera-ciervo-dorado',
+    'navidad-polera-roja-snoopy',
+    'navidad-polera-verde-reno',
+    'navidad-polera-blanca-santa'
+  ];
+  const itemsInActiveSeason = activeSeasonId === 'navidad'
+    ? [...filteredSeasonItems].sort((a, b) => {
+        const orderA = navidadNewProductOrder.indexOf(a.id);
+        const orderB = navidadNewProductOrder.indexOf(b.id);
+        if (orderA === -1 && orderB === -1) return 0;
+        if (orderA === -1) return 1;
+        if (orderB === -1) return -1;
+        return orderA - orderB;
+      })
+    : filteredSeasonItems;
 
   const visibleItems = itemsInActiveSeason.slice(0, visibleCount);
   const remainingCount = itemsInActiveSeason.length - visibleCount;
