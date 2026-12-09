@@ -4,6 +4,7 @@ import { Header } from './components/navigation/Header';
 import { Footer } from './components/layout/Footer';
 import { CartDrawer } from './components/cart/CartDrawer';
 import { BackToTop } from './components/ui/BackToTop';
+import { VisitCounter } from './components/ui/VisitCounter';
 import { CartProvider } from './context/CartContext';
 import { useSeasonalTheme } from './hooks/useSeasonalTheme';
 import { SnowEffect } from './components/seasonal';
@@ -100,6 +101,7 @@ const Layout: React.FC = () => {
       <Footer />
       <CartDrawer />
       <BackToTop />
+      <VisitCounter />
     </div>
   );
 };

@@ -1,0 +1,27 @@
+/* Contador de visitas: discreto, fijo en la esquina inferior izquierda */
+.visit-counter {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 80;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(25, 26, 28, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border-card);
+  color: var(--silver-metallic);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .visit-counter {
+    left: 12px;
+    bottom: 12px;
+    font-size: 11px;
+  }
+}
