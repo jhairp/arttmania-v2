@@ -163,7 +163,11 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     'navidad-polera-ciervo-dorado',
     'navidad-polera-roja-snoopy',
     'navidad-polera-verde-reno',
-    'navidad-polera-blanca-santa'
+    'navidad-polera-blanca-santa',
+    'navidad-polera-blanca-feliz-navidad',
+    'navidad-polera-verde-santa-chimenea',
+    'navidad-polera-negra-paz-esperanza',
+    'navidad-polera-roja-oso-polar'
   ];
   const itemsInActiveSeason = activeSeasonId === 'navidad'
     ? [...filteredSeasonItems].sort((a, b) => {

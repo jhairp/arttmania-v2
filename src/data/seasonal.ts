@@ -451,6 +451,37 @@ const NAVIDAD_PRODUCTS: CatalogProduct[] = navidadProductSources.flatMap((item) 
   }];
 });
 
+const navidad45ProductSources = [
+  { id: 'navidad-polera-blanca-feliz-navidad', name: 'Polera Blanca Feliz Navidad', image: '/images/seasonal/navidad/polera-blanca-feliz-navidad.webp', color: 'Blanco', hex: '#F1F1F1' },
+  { id: 'navidad-polera-verde-santa-chimenea', name: 'Polera Verde Santa en la Chimenea', image: '/images/seasonal/navidad/polera-verde-santa-chimenea.webp', color: 'Verde', hex: '#176B3A' },
+  { id: 'navidad-polera-negra-paz-esperanza', name: 'Polera Negra Paz, Amor y Esperanza', image: '/images/seasonal/navidad/polera-negra-paz-esperanza.webp', color: 'Negro', hex: '#111111' },
+  { id: 'navidad-polera-roja-oso-polar', name: 'Polera Roja Oso Polar Navideño', image: '/images/seasonal/navidad/polera-roja-oso-polar.webp', color: 'Rojo', hex: '#C62828' }
+] as const;
+
+const NAVIDAD_45_PRODUCTS: CatalogProduct[] = navidad45ProductSources.flatMap((item) => {
+  const source = CATALOG.products.find((product) => product.id === 'polera-personalizada');
+  if (!source) return [];
+  return [{
+    ...source,
+    id: item.id,
+    name: item.name,
+    collection: 'navidad',
+    shortDescription: 'Polera navideña con diseño estampado.',
+    fullDescription: `Polera ${item.color.toLowerCase()} con diseño navideño estampado. Precio unitario: Bs. 45.`,
+    price: 45,
+    originalPrice: 45,
+    techniques: ['DTF Textil'],
+    pricing: { ...source.pricing, bundle: null, techniquePrices: {} },
+    image: item.image,
+    gallery: [item.image],
+    colors: [{ name: item.color, hex: item.hex }],
+    available: true,
+    featured: true,
+    badge: 'Nuevo',
+    specs: [{ label: 'Diseño', value: 'Navideño estampado' }, { label: 'Color', value: item.color }]
+  }];
+});
+
 const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   id: c.id,
   seasonId: c.collection as SeasonId,
@@ -472,13 +503,14 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
 export const SEASONAL_ITEMS: SeasonalItem[] = CATALOG.products
   .filter((p) => p.collection !== 'normal' && p.available)
   .map(toSeasonalItem)
-  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem));
+  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem));
 
 // Convierte un producto de temporada al formato del carrito y del modal
 export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: boolean = true): Product => {
   const catalogProduct = CATALOG.products.find((p) => p.id === item.id)
     || DOOMSDAY_PRODUCTS.find((p) => p.id === item.id)
-    || NAVIDAD_PRODUCTS.find((p) => p.id === item.id);
+    || NAVIDAD_PRODUCTS.find((p) => p.id === item.id)
+    || NAVIDAD_45_PRODUCTS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
   return toProduct(catalogProduct, isDiscountActive ? item.promoPrice : item.originalPrice);
 };
