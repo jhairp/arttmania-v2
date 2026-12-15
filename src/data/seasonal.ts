@@ -420,6 +420,92 @@ const DOOMSDAY_PRODUCTS: CatalogProduct[] = doomsdayProductSources.flatMap((item
   }];
 });
 
+const doomsdayPoleraSources = [
+  { id: 'doomsday-polera-doom-trono', name: 'Polera Doom en el Trono', image: '/images/seasonal/doomsday/polera-doom-trono.webp' },
+  { id: 'doomsday-polera-avengers-x-men', name: 'Polera Avengers y X-Men', image: '/images/seasonal/doomsday/polera-avengers-x-men.webp' },
+  { id: 'doomsday-polera-ciclope-llamas', name: 'Polera Cíclope en Llamas', image: '/images/seasonal/doomsday/polera-ciclope-llamas.webp' },
+  { id: 'doomsday-polera-tony-vs-doom', name: 'Polera Tony Stark vs Doom', image: '/images/seasonal/doomsday/polera-tony-vs-doom.webp' },
+  { id: 'doomsday-polera-loki-verde', name: 'Polera Loki Verde', image: '/images/seasonal/doomsday/polera-loki-verde.webp' },
+  { id: 'doomsday-polera-elenco-verde', name: 'Polera Elenco Doomsday Verde', image: '/images/seasonal/doomsday/polera-elenco-verde.webp' },
+  { id: 'doomsday-polera-doom-sombras', name: 'Polera Doom en las Sombras', image: '/images/seasonal/doomsday/polera-doom-sombras.webp' },
+  { id: 'doomsday-polera-silueta-doom', name: 'Polera Silueta de Doom', image: '/images/seasonal/doomsday/polera-silueta-doom.webp' },
+  { id: 'doomsday-polera-elenco-completo', name: 'Polera Elenco Completo Doomsday', image: '/images/seasonal/doomsday/polera-elenco-completo.webp' },
+  { id: 'doomsday-polera-casco-iron-man', name: 'Polera Casco de Iron Man Caído', image: '/images/seasonal/doomsday/polera-casco-iron-man.webp' },
+  { id: 'doomsday-polera-doom-orbe', name: 'Polera Doom con Orbe', image: '/images/seasonal/doomsday/polera-doom-orbe.webp' },
+  { id: 'doomsday-polera-rostro-dividido', name: 'Polera Rostro Dividido Doom', image: '/images/seasonal/doomsday/polera-rostro-dividido.webp' },
+  { id: 'doomsday-polera-doom-tesoro', name: 'Polera Doom y su Tesoro', image: '/images/seasonal/doomsday/polera-doom-tesoro.webp' },
+  { id: 'doomsday-polera-doom-tony-verde', name: 'Polera Doom y Tony Verde', image: '/images/seasonal/doomsday/polera-doom-tony-verde.webp' },
+  { id: 'doomsday-polera-doom-planeta', name: 'Polera Doom en el Planeta', image: '/images/seasonal/doomsday/polera-doom-planeta.webp' },
+  { id: 'doomsday-polera-doom-logo-verde', name: 'Polera Doom Logo Avengers Verde', image: '/images/seasonal/doomsday/polera-doom-logo-verde.webp' },
+  { id: 'doomsday-polera-bruja-escarlata', name: 'Polera Bruja Escarlata', image: '/images/seasonal/doomsday/polera-bruja-escarlata.webp' },
+  { id: 'doomsday-polera-doom-armadura', name: 'Polera Doom Armadura Brillante', image: '/images/seasonal/doomsday/polera-doom-armadura.webp' },
+  { id: 'doomsday-polera-doom-logo-avengers', name: 'Polera Doom en el Logo Avengers', image: '/images/seasonal/doomsday/polera-doom-logo-avengers.webp' },
+  { id: 'doomsday-polera-doom-tony-rayo', name: 'Polera Doom y Tony Rayo Verde', image: '/images/seasonal/doomsday/polera-doom-tony-rayo.webp' },
+  { id: 'doomsday-polera-the-end-begins', name: 'Polera The End Begins', image: '/images/seasonal/doomsday/polera-the-end-begins.webp' },
+  { id: 'doomsday-polera-the-end-begins-logo', name: 'Polera The End Begins con Logo', image: '/images/seasonal/doomsday/polera-the-end-begins-logo.webp' },
+  { id: 'doomsday-polera-doom-poder-verde', name: 'Polera Doom Poder Verde', image: '/images/seasonal/doomsday/polera-doom-poder-verde.webp' },
+  { id: 'doomsday-polera-duality-of-tony', name: 'Polera The Duality of Tony', image: '/images/seasonal/doomsday/polera-duality-of-tony.webp' },
+  { id: 'doomsday-polera-doom-multiverso', name: 'Polera Doom Multiverso', image: '/images/seasonal/doomsday/polera-doom-multiverso.webp' },
+  { id: 'doomsday-polera-doom-casco', name: 'Polera Doom con Casco', image: '/images/seasonal/doomsday/polera-doom-casco.webp' },
+  { id: 'doomsday-polera-tony-mascara-doom', name: 'Polera Tony con Máscara de Doom', image: '/images/seasonal/doomsday/polera-tony-mascara-doom.webp' },
+  { id: 'doomsday-polera-doom-encapuchado', name: 'Polera Doom Encapuchado', image: '/images/seasonal/doomsday/polera-doom-encapuchado.webp' },
+  { id: 'doomsday-polera-capitan-carretera', name: 'Polera Capitán en Carretera', image: '/images/seasonal/doomsday/polera-capitan-carretera.webp' },
+  { id: 'doomsday-polera-ciclope-rayo', name: 'Polera Cíclope Rayo Óptico', image: '/images/seasonal/doomsday/polera-ciclope-rayo.webp' },
+  { id: 'doomsday-polera-doom-niebla', name: 'Polera Doom en la Niebla', image: '/images/seasonal/doomsday/polera-doom-niebla.webp' },
+  { id: 'doomsday-polera-doom-salon-dorado', name: 'Polera Doom en el Salón Dorado', image: '/images/seasonal/doomsday/polera-doom-salon-dorado.webp' },
+  { id: 'doomsday-polera-mascara-agrietada', name: 'Polera Máscara de Doom Agrietada', image: '/images/seasonal/doomsday/polera-mascara-agrietada.webp' },
+  { id: 'doomsday-polera-doom-tormenta', name: 'Polera Doom Tormenta Roja', image: '/images/seasonal/doomsday/polera-doom-tormenta.webp' },
+  { id: 'doomsday-polera-mascara-neon', name: 'Polera Máscara Doom Neón', image: '/images/seasonal/doomsday/polera-mascara-neon.webp' },
+  { id: 'doomsday-polera-mascara-neon-logo', name: 'Polera Máscara Doom Neón con Logo', image: '/images/seasonal/doomsday/polera-mascara-neon-logo.webp' },
+  { id: 'doomsday-polera-doom-heroes', name: 'Polera Doom y los Héroes', image: '/images/seasonal/doomsday/polera-doom-heroes.webp' },
+  { id: 'doomsday-polera-elenco-fuego', name: 'Polera Elenco Doomsday en Fuego', image: '/images/seasonal/doomsday/polera-elenco-fuego.webp' },
+  { id: 'doomsday-polera-doom-trono-verde', name: 'Polera Doom en el Trono Verde', image: '/images/seasonal/doomsday/polera-doom-trono-verde.webp' },
+  { id: 'doomsday-polera-doom-emblema', name: 'Polera Doom Emblema A', image: '/images/seasonal/doomsday/polera-doom-emblema.webp' },
+  { id: 'doomsday-polera-doom-emblema-logo', name: 'Polera Doom Emblema A con Logo', image: '/images/seasonal/doomsday/polera-doom-emblema-logo.webp' },
+  { id: 'doomsday-polera-thor-bosque', name: 'Polera Thor en el Bosque', image: '/images/seasonal/doomsday/polera-thor-bosque.webp' },
+  { id: 'doomsday-polera-doom-explosion', name: 'Polera Doom Explosión Cósmica', image: '/images/seasonal/doomsday/polera-doom-explosion.webp' },
+  { id: 'doomsday-polera-rostro-doom', name: 'Polera Rostro de Doom', image: '/images/seasonal/doomsday/polera-rostro-doom.webp' },
+  { id: 'doomsday-polera-doom-rebeldes', name: 'Polera Doom y los Rebeldes', image: '/images/seasonal/doomsday/polera-doom-rebeldes.webp' },
+  { id: 'doomsday-polera-doom-nino', name: 'Polera Doom y el Niño', image: '/images/seasonal/doomsday/polera-doom-nino.webp' },
+  { id: 'doomsday-polera-loki-trono', name: 'Polera Loki en el Trono', image: '/images/seasonal/doomsday/polera-loki-trono.webp' },
+  { id: 'doomsday-polera-logo-avengers-doomsday', name: 'Polera Logo Avengers Doomsday', image: '/images/seasonal/doomsday/polera-logo-avengers-doomsday.webp' },
+  { id: 'doomsday-polera-bruja-mascara', name: 'Polera Bruja con Máscara', image: '/images/seasonal/doomsday/polera-bruja-mascara.webp' },
+  { id: 'doomsday-polera-doom-metalico', name: 'Polera Doom Metálico', image: '/images/seasonal/doomsday/polera-doom-metalico.webp' },
+  { id: 'doomsday-polera-doom-hechicero', name: 'Polera Doom Hechicero', image: '/images/seasonal/doomsday/polera-doom-hechicero.webp' },
+  { id: 'doomsday-polera-mascara-semitono', name: 'Polera Máscara Doom Semitono', image: '/images/seasonal/doomsday/polera-mascara-semitono.webp' },
+  { id: 'doomsday-polera-doom-mitad-mascara', name: 'Polera Doom Mitad Máscara', image: '/images/seasonal/doomsday/polera-doom-mitad-mascara.webp' },
+  { id: 'doomsday-polera-all-leads-to-doom', name: 'Polera All Leads to Doom', image: '/images/seasonal/doomsday/polera-all-leads-to-doom.webp' },
+  { id: 'doomsday-polera-escudo-avengers-verde', name: 'Polera Escudo Avengers Verde', image: '/images/seasonal/doomsday/polera-escudo-avengers-verde.webp' },
+  { id: 'doomsday-polera-doom-llamas', name: 'Polera Doom en Llamas', image: '/images/seasonal/doomsday/polera-doom-llamas.webp' },
+  { id: 'doomsday-polera-hacha-thor-logo', name: 'Polera Hacha de Thor con Logo', image: '/images/seasonal/doomsday/polera-hacha-thor-logo.webp' },
+  { id: 'doomsday-polera-hacha-thor', name: 'Polera Hacha de Thor', image: '/images/seasonal/doomsday/polera-hacha-thor.webp' },
+  { id: 'doomsday-polera-thor-emblema', name: 'Polera Thor Emblema Avengers', image: '/images/seasonal/doomsday/polera-thor-emblema.webp' }
+] as const;
+
+const DOOMSDAY_POLERAS: CatalogProduct[] = doomsdayPoleraSources.flatMap((item) => {
+  const source = CATALOG.products.find((product) => product.id === 'polera-personalizada');
+  if (!source) return [];
+  return [{
+    ...source,
+    id: item.id,
+    name: item.name,
+    collection: 'doomsday',
+    shortDescription: 'Polera negra edición especial Doomsday.',
+    fullDescription: 'Polera negra con diseño Doomsday estampado en DTF. Precio unitario: Bs. 100.',
+    price: 100,
+    originalPrice: 100,
+    techniques: ['DTF Textil'],
+    pricing: { ...source.pricing, bundle: null, techniquePrices: {} },
+    image: item.image,
+    gallery: [item.image],
+    colors: [{ name: 'Negro', hex: '#111111' }],
+    available: true,
+    featured: false,
+    badge: 'Doomsday',
+    specs: [{ label: 'Colección', value: 'Doomsday' }, { label: 'Color', value: 'Negro' }]
+  }];
+});
+
 const navidadProductSources = [
   { id: 'navidad-polera-ciervo-dorado', name: 'Polera Negra con Ciervo Dorado', image: '/images/seasonal/navidad/polera-ciervo-dorado.webp', color: 'Negro', hex: '#111111' },
   { id: 'navidad-polera-roja-snoopy', name: 'Polera Roja Navideña de Snoopy', image: '/images/seasonal/navidad/polera-roja-snoopy.webp', color: 'Rojo', hex: '#C62828' },
@@ -503,12 +589,13 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
 export const SEASONAL_ITEMS: SeasonalItem[] = CATALOG.products
   .filter((p) => p.collection !== 'normal' && p.available)
   .map(toSeasonalItem)
-  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem));
+  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), DOOMSDAY_POLERAS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem));
 
 // Convierte un producto de temporada al formato del carrito y del modal
 export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: boolean = true): Product => {
   const catalogProduct = CATALOG.products.find((p) => p.id === item.id)
     || DOOMSDAY_PRODUCTS.find((p) => p.id === item.id)
+    || DOOMSDAY_POLERAS.find((p) => p.id === item.id)
     || NAVIDAD_PRODUCTS.find((p) => p.id === item.id)
     || NAVIDAD_45_PRODUCTS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
