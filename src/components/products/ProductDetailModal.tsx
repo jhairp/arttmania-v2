@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { createPortal } from 'react-dom';
+import { imgSize } from '../../utils/imageSize';
 import { X, ShoppingBag, MessageSquare, Plus, Minus, Sparkles } from 'lucide-react';
 import { Product } from '../../data/products';
 import { useCart } from '../../context/CartContext';
@@ -61,6 +62,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   }, [product]);
 
   if (!product) return null;
+
+  const wmSize = imgSize(hasMultipleImages ? product.gallery[activeImageIndex] : product.image);
 
   const { min: minQty, max: maxQty } = getLimits(product);
   const safeQty = clampQuantity(product, quantity);
@@ -217,6 +220,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   draggable={false}
                 />
               )}
+              <span
+                className="modal-watermark"
+                aria-hidden="true"
+                style={{ '--wm-ratio': wmSize.width && wmSize.height ? wmSize.width / wmSize.height : 1 } as React.CSSProperties}
+              />
               {hasMultipleImages ? (
                 <div
                   aria-hidden="true"

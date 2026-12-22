@@ -43,6 +43,15 @@ import {
   buildSeasonalWhatsAppUrl,
   buildSeasonalCatalogPdfUrl
 } from '../../data/seasonal';
+import {
+  NAVIDAD_TIPO_LABELS,
+  NAVIDAD_TEMA_LABELS,
+  NavidadTipo,
+  NavidadTema,
+  countFilters,
+  navidadTipo,
+  navidadTema
+} from '../../data/navidadMaterial';
 import { useCart } from '../../context/CartContext';
 import { useSeasonalTheme } from '../../hooks/useSeasonalTheme';
 import { ChristmasTreeIcon, ChristmasSparkleIcon } from '../../components/seasonal/ChristmasSVGs';
@@ -80,7 +89,8 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
   const { isChristmas, config } = useSeasonalTheme();
   const [activeSeasonId, setActiveSeasonId] = useState<SeasonCategory['id']>(seasonId ?? 'navidad');
   useEffect(() => { if (seasonId) setActiveSeasonId(seasonId); }, [seasonId]);
-  const [xmasCategoryFilter, setXmasCategoryFilter] = useState<'all' | 'poleras' | 'poleras-duo' | 'canguros'>('all');
+  const [xmasTipo, setXmasTipo] = useState<NavidadTipo | 'all'>('all');
+  const [xmasTema, setXmasTema] = useState<NavidadTema | 'all'>('all');
   const [halloweenCategoryFilter, setHalloweenCategoryFilter] = useState<'all' | 'destacados' | 'terror' | 'mistico' | 'gamer'>('all');
   const [detailProduct, setDetailProduct] = useState<Product | null>(null);
   const [addedItems, setAddedItems] = useState<{ [id: string]: boolean }>({});
@@ -119,28 +129,15 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [activeSeasonId, xmasCategoryFilter, halloweenCategoryFilter, PAGE_SIZE]);
+  }, [activeSeasonId, xmasTipo, xmasTema, halloweenCategoryFilter, PAGE_SIZE]);
 
   const currentSeason = SEASONS.find((s) => s.id === activeSeasonId) || SEASONS[0];
 
   const filteredSeasonItems = SEASONAL_ITEMS.filter((item) => {
     if (item.seasonId !== activeSeasonId) return false;
     if (activeSeasonId === 'navidad') {
-      const isCanguro = item.id.includes('canguro');
-      const isDuoOrPack =
-        item.id === 'navidad-mockup-mickey-minnie' ||
-        item.id === 'navidad-modelo-n18' ||
-        item.id.includes('familia') ||
-        item.id.includes('pack');
-      if (xmasCategoryFilter === 'poleras') {
-        return !isCanguro && !isDuoOrPack;
-      }
-      if (xmasCategoryFilter === 'poleras-duo') {
-        return isDuoOrPack;
-      }
-      if (xmasCategoryFilter === 'canguros') {
-        return isCanguro;
-      }
+      if (xmasTipo !== 'all' && navidadTipo(item.id) !== xmasTipo) return false;
+      if (xmasTema !== 'all' && navidadTema(item.id) !== xmasTema) return false;
     }
     if (activeSeasonId === 'halloween') {
       if (halloweenCategoryFilter === 'destacados') {
@@ -159,26 +156,17 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     return true;
   });
 
-  const navidadNewProductOrder = [
-    'navidad-polera-ciervo-dorado',
-    'navidad-polera-roja-snoopy',
-    'navidad-polera-verde-reno',
-    'navidad-polera-blanca-santa',
-    'navidad-polera-blanca-feliz-navidad',
-    'navidad-polera-verde-santa-chimenea',
-    'navidad-polera-negra-paz-esperanza',
-    'navidad-polera-roja-oso-polar'
-  ];
-  const itemsInActiveSeason = activeSeasonId === 'navidad'
-    ? [...filteredSeasonItems].sort((a, b) => {
-        const orderA = navidadNewProductOrder.indexOf(a.id);
-        const orderB = navidadNewProductOrder.indexOf(b.id);
-        if (orderA === -1 && orderB === -1) return 0;
-        if (orderA === -1) return 1;
-        if (orderB === -1) return -1;
-        return orderA - orderB;
-      })
-    : filteredSeasonItems;
+  // Siempre del más barato al más caro, según el precio que se muestra en la tarjeta
+  const isCountdownActive = isSeasonCountdownActive(activeSeasonId, now);
+  const isDiscountActive = isCountdownActive;
+  const shownPrice = (item: SeasonalItem) => (isDiscountActive ? item.promoPrice : item.originalPrice);
+  const itemsInActiveSeason = [...filteredSeasonItems].sort((a, b) => shownPrice(a) - shownPrice(b));
+
+  // Filtros de Navidad: primero los que tienen más productos
+  const xmasIds = SEASONAL_ITEMS.filter((i) => i.seasonId === 'navidad').map((i) => i.id);
+  const xmasTipoFilters = countFilters(xmasIds, navidadTipo);
+  const xmasIdsInTipo = xmasTipo === 'all' ? xmasIds : xmasIds.filter((id) => navidadTipo(id) === xmasTipo);
+  const xmasTemaFilters = countFilters(xmasIdsInTipo, navidadTema);
 
   const visibleItems = itemsInActiveSeason.slice(0, visibleCount);
   const remainingCount = itemsInActiveSeason.length - visibleCount;
@@ -219,9 +207,6 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     const timer = setInterval(updateCountdown, 1000);
     return () => clearInterval(timer);
   }, [currentSeason]);
-
-  const isCountdownActive = isSeasonCountdownActive(activeSeasonId, now);
-  const isDiscountActive = isCountdownActive;
 
   const handleAddToCart = (item: SeasonalItem) => {
     const product = seasonalItemToProduct(item, isDiscountActive);
@@ -352,36 +337,50 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
 
         {/* Sub-filtro de Colección Navideña 2026 */}
         {activeSeasonId === 'navidad' && (
-          <div className="xmas-filter-bar" role="tablist" aria-label="Filtrar colección navideña">
-            <button
-              type="button"
-              className={`xmas-pill-btn ${xmasCategoryFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setXmasCategoryFilter('all')}
-            >
-              Todos ({SEASONAL_ITEMS.filter((i) => i.seasonId === 'navidad').length})
-            </button>
-            <button
-              type="button"
-              className={`xmas-pill-btn ${xmasCategoryFilter === 'poleras' ? 'active' : ''}`}
-              onClick={() => setXmasCategoryFilter('poleras')}
-            >
-              Poleras
-            </button>
-            <button
-              type="button"
-              className={`xmas-pill-btn ${xmasCategoryFilter === 'poleras-duo' ? 'active' : ''}`}
-              onClick={() => setXmasCategoryFilter('poleras-duo')}
-            >
-              Poleras Dúo
-            </button>
-            <button
-              type="button"
-              className={`xmas-pill-btn ${xmasCategoryFilter === 'canguros' ? 'active' : ''}`}
-              onClick={() => setXmasCategoryFilter('canguros')}
-            >
-              Canguros
-            </button>
-          </div>
+          <>
+            <div className="xmas-filter-bar" role="group" aria-label="Filtrar por producto">
+              <button
+                type="button"
+                aria-pressed={xmasTipo === 'all'}
+                className={`xmas-pill-btn ${xmasTipo === 'all' ? 'active' : ''}`}
+                onClick={() => { setXmasTipo('all'); setXmasTema('all'); }}
+              >
+                Todos ({xmasIds.length})
+              </button>
+              {xmasTipoFilters.map(({ key, count }) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={xmasTipo === key}
+                  className={`xmas-pill-btn ${xmasTipo === key ? 'active' : ''}`}
+                  onClick={() => { setXmasTipo(key); setXmasTema('all'); }}
+                >
+                  {NAVIDAD_TIPO_LABELS[key]} ({count})
+                </button>
+              ))}
+            </div>
+            <div className="xmas-filter-bar xmas-filter-bar--tema" role="group" aria-label="Filtrar por diseño">
+              <button
+                type="button"
+                aria-pressed={xmasTema === 'all'}
+                className={`xmas-pill-btn ${xmasTema === 'all' ? 'active' : ''}`}
+                onClick={() => setXmasTema('all')}
+              >
+                Todos los diseños
+              </button>
+              {xmasTemaFilters.map(({ key, count }) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={xmasTema === key}
+                  className={`xmas-pill-btn ${xmasTema === key ? 'active' : ''}`}
+                  onClick={() => setXmasTema(key)}
+                >
+                  {NAVIDAD_TEMA_LABELS[key]} ({count})
+                </button>
+              ))}
+            </div>
+          </>
         )}
 
         {/* Sub-filtro de Colección Halloween · Umbría de Arttmania */}

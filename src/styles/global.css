@@ -312,3 +312,40 @@ summary:focus-visible,
 .skip-link:focus {
   top: 1rem;
 }
+
+/* =========================================================
+   Marca de agua ARTTMANIA sobre las fotos de los catálogos.
+   Es solo una capa encima: los archivos de imagen no se modifican.
+   ========================================================= */
+.seasonal-card-image-wrapper::after,
+.product-image-box::after,
+.modal-watermark {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('/logo/marca-agua.webp') center / 150px auto repeat;
+  opacity: 0.5; /* transparencia de la marca: menos = más suave */
+  pointer-events: none;
+}
+
+/* En el detalle la foto se muestra completa (contain): la capa toma su misma proporción. */
+.modal-watermark {
+  --wm-max-h: 360px;
+  z-index: 2;
+  margin: auto;
+  width: min(100%, calc(var(--wm-max-h) * var(--wm-ratio, 1)));
+  aspect-ratio: var(--wm-ratio, 1);
+  background-size: 190px auto;
+}
+
+@media (max-width: 768px) {
+  .seasonal-card-image-wrapper::after,
+  .product-image-box::after {
+    background-size: 110px auto;
+  }
+
+  .modal-watermark {
+    --wm-max-h: min(42vh, 380px);
+  }
+}

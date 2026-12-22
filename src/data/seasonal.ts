@@ -1,6 +1,7 @@
 import { Product, toProduct } from './products';
 import { CATALOG, CatalogProduct } from './catalog';
 import { COMPANY_INFO } from './company';
+import { NAVIDAD_MATERIAL_PRODUCTS } from './navidadMaterial';
 
 export type SeasonId =
   | 'doomsday'
@@ -161,14 +162,14 @@ export const BASE_SEASONS: SeasonCategory[] = [
     deadlineLabel: 'Especial de Año Nuevo:',
     targetDate: '2027-01-01T23:59:59',
     eventDateLabel: '1 de Enero',
-    isUpcoming: true,
+    isUpcoming: false,
     accentColor: '#D4AF37',
     accent: '#D4AF37',
     accentSoft: 'rgba(212, 175, 55, 0.16)',
     surfaceTint: 'rgba(212, 175, 55, 0.10)',
     gradient: 'linear-gradient(135deg, #8A6D1D 0%, #D4AF37 100%)',
     badgeText: 'Año Nuevo',
-    description: 'Estamos preparando la colección especial de Año Nuevo.'
+    description: 'Poleras de Año Nuevo 2027 con diseños dorados, divertidos y de fiesta, estampadas en DTF.'
   },
   {
     id: 'alasitas',
@@ -568,6 +569,135 @@ const NAVIDAD_45_PRODUCTS: CatalogProduct[] = navidad45ProductSources.flatMap((i
   }];
 });
 
+/** Poleras de Año Nuevo 2027. El precio depende del tamaño del diseño impreso. */
+const anoNuevoPoleraSources = [
+  { id: 'ano-nuevo-polera-feliz-dorado', name: 'Polera Feliz Año Nuevo Dorado', image: '/images/seasonal/ano-nuevo/polera-feliz-dorado.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-hello-2027-disco', name: 'Polera Hello 2027 Bola Disco', image: '/images/seasonal/ano-nuevo/polera-hello-2027-disco.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-dejemoslo-para-enero', name: 'Polera Eso Dejémoslo para Enero', image: '/images/seasonal/ano-nuevo/polera-dejemoslo-para-enero.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-happy-new-year-mono-dorado', name: 'Polera Happy New Year Moño Dorado', image: '/images/seasonal/ano-nuevo/polera-happy-new-year-mono-dorado.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-gato-fiestero', name: 'Polera Gato Fiestero 2027', image: '/images/seasonal/ano-nuevo/polera-gato-fiestero.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-copa-champan-2027', name: 'Polera Copa de Champán 2027', image: '/images/seasonal/ano-nuevo/polera-copa-champan-2027.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-feliz-ano-nuevo-clasica', name: 'Polera Feliz Año Nuevo Clásica', image: '/images/seasonal/ano-nuevo/polera-feliz-ano-nuevo-clasica.webp', color: 'Negro', price: 48 },
+  { id: 'ano-nuevo-polera-hello-2027-arbolito', name: 'Polera Hello 2027 Arbolito', image: '/images/seasonal/ano-nuevo/polera-hello-2027-arbolito.webp', color: 'Negro', price: 75 },
+  { id: 'ano-nuevo-polera-brindis-dorado', name: 'Polera Brindis Dorado Happy New Year', image: '/images/seasonal/ano-nuevo/polera-brindis-dorado.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-sello-happy-new-year', name: 'Polera Sello Happy New Year 2027', image: '/images/seasonal/ano-nuevo/polera-sello-happy-new-year.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-capibara', name: 'Polera Capibara Feliz Año Nuevo', image: '/images/seasonal/ano-nuevo/polera-capibara.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-fuegos-artificiales', name: 'Polera Fuegos Artificiales Feliz Año Nuevo', image: '/images/seasonal/ano-nuevo/polera-fuegos-artificiales.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-flork-champan', name: 'Polera Flork con Champán', image: '/images/seasonal/ano-nuevo/polera-flork-champan.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-familia-feliz-ano', name: 'Polera Familia Feliz Año', image: '/images/seasonal/ano-nuevo/polera-familia-feliz-ano.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-unicornio-dorado', name: 'Polera Unicornio Dorado', image: '/images/seasonal/ano-nuevo/polera-unicornio-dorado.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-globos-dorados-2027', name: 'Polera Globos Dorados 2027', image: '/images/seasonal/ano-nuevo/polera-globos-dorados-2027.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-mono-rosa-disco', name: 'Polera 2027 Moño Rosa y Bola Disco', image: '/images/seasonal/ano-nuevo/polera-2027-mono-rosa-disco.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-fiesta-dorada', name: 'Polera 2027 Fiesta Dorada', image: '/images/seasonal/ano-nuevo/polera-2027-fiesta-dorada.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-este-ano-si-entro-al-gym', name: 'Polera Este Año Sí Entro al Gym', image: '/images/seasonal/ano-nuevo/polera-este-ano-si-entro-al-gym.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-perrito-sombrero-amarillo', name: 'Polera Perrito con Sombrero Amarillo', image: '/images/seasonal/ano-nuevo/polera-perrito-sombrero-amarillo.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-orejas-minnie-dorado', name: 'Polera Orejas de Minnie Doradas', image: '/images/seasonal/ano-nuevo/polera-orejas-minnie-dorado.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-2027-mono-rosa-corazones', name: 'Polera 2027 Moño Rosa y Corazones', image: '/images/seasonal/ano-nuevo/polera-2027-mono-rosa-corazones.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-sombrero-disco', name: 'Polera 2027 Sombrero y Bola Disco', image: '/images/seasonal/ano-nuevo/polera-2027-sombrero-disco.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-perrito-lentes-2027', name: 'Polera Perrito con Lentes 2027', image: '/images/seasonal/ano-nuevo/polera-perrito-lentes-2027.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-hola-2027', name: 'Polera Hola 2027', image: '/images/seasonal/ano-nuevo/polera-hola-2027.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-perrito-elegante', name: 'Polera Perrito Elegante de Gala', image: '/images/seasonal/ano-nuevo/polera-perrito-elegante.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-hello-2027-azul-dorado', name: 'Polera Hello 2027 Azul y Dorado', image: '/images/seasonal/ano-nuevo/polera-hello-2027-azul-dorado.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-mickey-castillo-2027', name: 'Polera Mickey Castillo 2027', image: '/images/seasonal/ano-nuevo/polera-mickey-castillo-2027.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-new-year-dolares', name: 'Polera New Year Dólares', image: '/images/seasonal/ano-nuevo/polera-new-year-dolares.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-2027-brillo-plateado', name: 'Polera 2027 Brillo Dorado y Plateado', image: '/images/seasonal/ano-nuevo/polera-2027-brillo-plateado.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-hello-2027-rosa', name: 'Polera Hello 2027 Rosa', image: '/images/seasonal/ano-nuevo/polera-hello-2027-rosa.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-fiesta', name: 'Polera Snoopy y Amigos de Fiesta', image: '/images/seasonal/ano-nuevo/polera-snoopy-fiesta.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-rosa-flores', name: 'Polera 2027 Rosa con Flores', image: '/images/seasonal/ano-nuevo/polera-2027-rosa-flores.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-fiesta-2027', name: 'Polera Snoopy Fiesta 2027', image: '/images/seasonal/ano-nuevo/polera-snoopy-fiesta-2027.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-happy-new-year', name: 'Polera Snoopy Happy New Year', image: '/images/seasonal/ano-nuevo/polera-snoopy-happy-new-year.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-amigos-de-brindis', name: 'Polera Amigos de Brindis', image: '/images/seasonal/ano-nuevo/polera-amigos-de-brindis.webp', color: 'Negro', price: 48 },
+  { id: 'ano-nuevo-polera-snoopy-pandilla-2027', name: 'Polera Snoopy: la Pandilla 2027', image: '/images/seasonal/ano-nuevo/polera-snoopy-pandilla-2027.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-charlie-brown-nieve', name: 'Polera Snoopy y Charlie Brown en la Nieve', image: '/images/seasonal/ano-nuevo/polera-snoopy-charlie-brown-nieve.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-feliz-ano-nuevo-mono-rosa', name: 'Polera Feliz Año Nuevo Moño Rosa', image: '/images/seasonal/ano-nuevo/polera-feliz-ano-nuevo-mono-rosa.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-snoopy-2027-feliz-ano-nuevo', name: 'Polera Snoopy 2027 Feliz Año Nuevo', image: '/images/seasonal/ano-nuevo/polera-snoopy-2027-feliz-ano-nuevo.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-snoopy-muchos-2027', name: 'Polera Snoopy por Todas Partes 2027', image: '/images/seasonal/ano-nuevo/polera-snoopy-muchos-2027.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-ano-nuevo-nueva-yo', name: 'Polera Año Nuevo, Nueva Yo', image: '/images/seasonal/ano-nuevo/polera-ano-nuevo-nueva-yo.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-amigos-de-gala', name: 'Polera Snoopy y Amigos de Gala', image: '/images/seasonal/ano-nuevo/polera-snoopy-amigos-de-gala.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-2027-vaquero-rojo', name: 'Polera 2027 Vaquero Rojo', image: '/images/seasonal/ano-nuevo/polera-2027-vaquero-rojo.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-nuevas-metas-nuevos-logros', name: 'Polera Año Nuevo, Nuevas Metas, Nuevos Logros', image: '/images/seasonal/ano-nuevo/polera-nuevas-metas-nuevos-logros.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-peanuts-cuadros', name: 'Polera Snoopy Peanuts en Cuadros', image: '/images/seasonal/ano-nuevo/polera-snoopy-peanuts-cuadros.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-2027-vaquero-margaritas', name: 'Polera 2027 Vaquero con Margaritas', image: '/images/seasonal/ano-nuevo/polera-2027-vaquero-margaritas.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-reloj-y-monos', name: 'Polera Reloj y Moños Feliz Año Nuevo', image: '/images/seasonal/ano-nuevo/polera-reloj-y-monos.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-mono-celeste-disco', name: 'Polera 2027 Moño Celeste y Bola Disco', image: '/images/seasonal/ano-nuevo/polera-2027-mono-celeste-disco.webp', color: 'Negro', price: 48 },
+  { id: 'ano-nuevo-polera-bola-disco-dorada', name: 'Polera Bola Disco Dorada', image: '/images/seasonal/ano-nuevo/polera-bola-disco-dorada.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-celeste-disco', name: 'Polera 2027 Celeste con Bola Disco', image: '/images/seasonal/ano-nuevo/polera-2027-celeste-disco.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-snoopy-2027-happy-new-year', name: 'Polera Snoopy 2027 Happy New Year', image: '/images/seasonal/ano-nuevo/polera-snoopy-2027-happy-new-year.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-fiesta-de-media-noche', name: 'Polera Fiesta de Medianoche 2027', image: '/images/seasonal/ano-nuevo/polera-fiesta-de-media-noche.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-gato-luces', name: 'Polera Gato entre Luces', image: '/images/seasonal/ano-nuevo/polera-gato-luces.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-2027-rosa-disco', name: 'Polera 2027 Rosa con Bola Disco', image: '/images/seasonal/ano-nuevo/polera-2027-rosa-disco.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-2027-camuflado', name: 'Polera 2027 Camuflado y Leopardo', image: '/images/seasonal/ano-nuevo/polera-2027-camuflado.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-gato-una-nueva-tu', name: 'Polera Gato ¿Una Nueva Tú?', image: '/images/seasonal/ano-nuevo/polera-gato-una-nueva-tu.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-feliz-ano-nuevo-leopardo', name: 'Polera Feliz Año Nuevo Leopardo', image: '/images/seasonal/ano-nuevo/polera-feliz-ano-nuevo-leopardo.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-snoopy-hora-de-brindar', name: 'Polera Snoopy Hora de Brindar', image: '/images/seasonal/ano-nuevo/polera-snoopy-hora-de-brindar.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-una-nueva-tu', name: 'Polera Año Nuevo, ¿Una Nueva Tú?', image: '/images/seasonal/ano-nuevo/polera-una-nueva-tu.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-2027-rosa-leopardo', name: 'Polera 2027 Rosa y Leopardo', image: '/images/seasonal/ano-nuevo/polera-2027-rosa-leopardo.webp', color: 'Negro', price: 59 },
+  { id: 'ano-nuevo-polera-feliz-ano-nuevo-colores', name: 'Polera Feliz Año Nuevo de Colores', image: '/images/seasonal/ano-nuevo/polera-feliz-ano-nuevo-colores.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-globos-multicolor', name: 'Polera Globos Multicolor 2027', image: '/images/seasonal/ano-nuevo/polera-globos-multicolor.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-animalitos-fiesteros', name: 'Polera Animalitos Fiesteros 2027', image: '/images/seasonal/ano-nuevo/polera-animalitos-fiesteros.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-labios-leopardo', name: 'Polera Labios y Leopardo 2027', image: '/images/seasonal/ano-nuevo/polera-labios-leopardo.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-rosa-diamantes', name: 'Polera 2027 Rosa con Diamantes', image: '/images/seasonal/ano-nuevo/polera-2027-rosa-diamantes.webp', color: 'Negro', price: 78 },
+  { id: 'ano-nuevo-polera-corona-rosa', name: 'Polera Corona Rosa y Leopardo 2027', image: '/images/seasonal/ano-nuevo/polera-corona-rosa.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-2027-morado-plumas', name: 'Polera 2027 Morado con Plumas', image: '/images/seasonal/ano-nuevo/polera-2027-morado-plumas.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-corona-azul', name: 'Polera Corona Azul y Leopardo 2027', image: '/images/seasonal/ano-nuevo/polera-corona-azul.webp', color: 'Negro', price: 68 },
+  { id: 'ano-nuevo-polera-12-capitulos-365-oportunidades', name: 'Polera 12 New Chapters, 365 New Chances', image: '/images/seasonal/ano-nuevo/polera-12-capitulos-365-oportunidades.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-goodbye-2026-leopardo', name: 'Polera Goodbye 2026 Hello 2027 Leopardo', image: '/images/seasonal/ano-nuevo/polera-goodbye-2026-leopardo.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-goodbye-2026-navideno', name: 'Polera Goodbye 2026 Hello 2027 Navideña', image: '/images/seasonal/ano-nuevo/polera-goodbye-2026-navideno.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-happy-new-year-pastel', name: 'Polera Happy New Year Pastel', image: '/images/seasonal/ano-nuevo/polera-happy-new-year-pastel.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-hello-2027-reloj', name: 'Polera Hello 2027 Reloj', image: '/images/seasonal/ano-nuevo/polera-hello-2027-reloj.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-goodbye-2026-cargando', name: 'Polera Goodbye 2026 Cargando 2027', image: '/images/seasonal/ano-nuevo/polera-goodbye-2026-cargando.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-hello-2027-mapache', name: 'Polera Hello 2027 Mapache', image: '/images/seasonal/ano-nuevo/polera-hello-2027-mapache.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-2026-vs-2027', name: 'Polera 2026 vs 2027 Boxeo', image: '/images/seasonal/ano-nuevo/polera-2026-vs-2027.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-bola-disco-mono-dorado', name: 'Polera Bola Disco y Moño Dorado', image: '/images/seasonal/ano-nuevo/polera-bola-disco-mono-dorado.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-globos-2027', name: 'Polera Globos y Listón 2027', image: '/images/seasonal/ano-nuevo/polera-globos-2027.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-2027-monos-negros', name: 'Polera 2027 Moños Negros y Dorados', image: '/images/seasonal/ano-nuevo/polera-2027-monos-negros.webp', color: 'Blanco', price: 59 },
+  { id: 'ano-nuevo-polera-ninas-fiesteras', name: 'Polera Niñas Fiesteras 2027', image: '/images/seasonal/ano-nuevo/polera-ninas-fiesteras.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-meowy-new-year', name: 'Polera Meowy New Year', image: '/images/seasonal/ano-nuevo/polera-meowy-new-year.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-2027-leopardo-rosa', name: 'Polera 2027 Leopardo y Rosa', image: '/images/seasonal/ano-nuevo/polera-2027-leopardo-rosa.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-nina-y-perrito', name: 'Polera Niña y Perrito 2027', image: '/images/seasonal/ano-nuevo/polera-nina-y-perrito.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-2027-adornos-dorados', name: 'Polera 2027 Adornos Dorados', image: '/images/seasonal/ano-nuevo/polera-2027-adornos-dorados.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-sombrero-y-reloj-2027', name: 'Polera Sombrero y Reloj 2027', image: '/images/seasonal/ano-nuevo/polera-sombrero-y-reloj-2027.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-mono-negro-dorado', name: 'Polera Moño Negro y Dorado 2027', image: '/images/seasonal/ano-nuevo/polera-mono-negro-dorado.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-2027-joyas-doradas', name: 'Polera 2027 Joyas Doradas', image: '/images/seasonal/ano-nuevo/polera-2027-joyas-doradas.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-2027-joyas-rojas', name: 'Polera 2027 Joyas Rojas', image: '/images/seasonal/ano-nuevo/polera-2027-joyas-rojas.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-2027-loading', name: 'Polera 2027 Loading', image: '/images/seasonal/ano-nuevo/polera-2027-loading.webp', color: 'Blanco', price: 59 },
+  { id: 'ano-nuevo-polera-goodbye-2026-rosas', name: 'Polera Goodbye 2026 Hello 2027 Rosas', image: '/images/seasonal/ano-nuevo/polera-goodbye-2026-rosas.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-destapa-el-momento', name: 'Polera Destapa el Momento', image: '/images/seasonal/ano-nuevo/polera-destapa-el-momento.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-noche-de-celebracion', name: 'Polera Noche de Celebración', image: '/images/seasonal/ano-nuevo/polera-noche-de-celebracion.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-que-suba-la-alegria', name: 'Polera Que Suba la Alegría', image: '/images/seasonal/ano-nuevo/polera-que-suba-la-alegria.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-salud-a-lo-que-viene', name: 'Polera Salud a lo que Viene', image: '/images/seasonal/ano-nuevo/polera-salud-a-lo-que-viene.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-brindis-con-brillo', name: 'Polera Brindis con Brillo', image: '/images/seasonal/ano-nuevo/polera-brindis-con-brillo.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-hoy-brindamos-en-grande', name: 'Polera Hoy Brindamos en Grande', image: '/images/seasonal/ano-nuevo/polera-hoy-brindamos-en-grande.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-brilla-el-brindis', name: 'Polera Brilla el Brindis', image: '/images/seasonal/ano-nuevo/polera-brilla-el-brindis.webp', color: 'Blanco', price: 68 },
+  { id: 'ano-nuevo-polera-chispa-y-cheers', name: 'Polera Chispa y Cheers', image: '/images/seasonal/ano-nuevo/polera-chispa-y-cheers.webp', color: 'Blanco', price: 59 },
+  { id: 'ano-nuevo-polera-que-reviente-la-alegria', name: 'Polera Que Reviente la Alegría', image: '/images/seasonal/ano-nuevo/polera-que-reviente-la-alegria.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-corona-de-burbujas', name: 'Polera Corona de Burbujas', image: '/images/seasonal/ano-nuevo/polera-corona-de-burbujas.webp', color: 'Blanco', price: 78 }
+] as const;
+
+const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item) => {
+  const source = CATALOG.products.find((product) => product.id === 'polera-personalizada');
+  if (!source) return [];
+  return [{
+    ...source,
+    id: item.id,
+    name: item.name,
+    collection: 'ano-nuevo',
+    shortDescription: `Polera ${item.color === 'Negro' ? 'negra' : 'blanca'} con diseño de Año Nuevo 2027.`,
+    fullDescription: `Polera ${item.color === 'Negro' ? 'negra' : 'blanca'} con diseño de Año Nuevo estampado en DTF. Precio unitario: Bs. ${item.price}.`,
+    price: item.price,
+    originalPrice: item.price,
+    techniques: ['DTF Textil'],
+    pricing: { ...source.pricing, bundle: null, techniquePrices: {} },
+    image: item.image,
+    gallery: [item.image],
+    colors: [{ name: item.color, hex: item.color === 'Negro' ? '#111111' : '#F1F1F1' }],
+    available: true,
+    featured: false,
+    badge: 'Año Nuevo 2027',
+    specs: [{ label: 'Colección', value: 'Año Nuevo 2027' }, { label: 'Color', value: item.color }]
+  }];
+});
+
 const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   id: c.id,
   seasonId: c.collection as SeasonId,
@@ -589,7 +719,7 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
 export const SEASONAL_ITEMS: SeasonalItem[] = CATALOG.products
   .filter((p) => p.collection !== 'normal' && p.available)
   .map(toSeasonalItem)
-  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), DOOMSDAY_POLERAS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem));
+  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), DOOMSDAY_POLERAS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem), NAVIDAD_MATERIAL_PRODUCTS.map(toSeasonalItem), ANO_NUEVO_POLERAS.map(toSeasonalItem));
 
 // Convierte un producto de temporada al formato del carrito y del modal
 export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: boolean = true): Product => {
@@ -597,7 +727,9 @@ export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: bool
     || DOOMSDAY_PRODUCTS.find((p) => p.id === item.id)
     || DOOMSDAY_POLERAS.find((p) => p.id === item.id)
     || NAVIDAD_PRODUCTS.find((p) => p.id === item.id)
-    || NAVIDAD_45_PRODUCTS.find((p) => p.id === item.id);
+    || NAVIDAD_45_PRODUCTS.find((p) => p.id === item.id)
+    || NAVIDAD_MATERIAL_PRODUCTS.find((p) => p.id === item.id)
+    || ANO_NUEVO_POLERAS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
   return toProduct(catalogProduct, isDiscountActive ? item.promoPrice : item.originalPrice);
 };

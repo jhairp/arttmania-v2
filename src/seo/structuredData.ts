@@ -112,7 +112,7 @@ export interface CatalogEntry {
  * Productos con personajes o marcas de terceros (licencias). No se marcan como Product
  * en datos estructurados para no promocionarlos en resultados enriquecidos.
  */
-export const LICENSED_RE = /mickey|minnie|disney|snoopy|grinch|bob esponja|spongebob|avengers|marvel|doomsday|anime|fifa|pok[eé]mon|stitch|hello kitty/i;
+export const LICENSED_RE = /mickey|minnie|disney|snoopy|grinch|bob esponja|spongebob|avengers|marvel|doomsday|anime|fifa|pok[eé]mon|stitch|hello kitty|cars |paw patrol|winnie|dragon ball|garfield|chavo|mazinger|stranger things|ugly sweater|thug life|huntrix|lado oscuro|estrella grande|bien estrella|brainrot|cappuccin|tralalero|tung|tun tun|bombard|artistas|temerarios|chalino|elizalde|luis miguel|trakas|enemigos|sin ti|rebelde/i;
 
 export function catalogItemListJsonLd(pagePath: string, entries: CatalogEntry[]): JsonLd {
   const pageUrl = absoluteUrl(pagePath);

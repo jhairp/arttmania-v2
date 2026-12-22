@@ -281,6 +281,26 @@
   }
 }
 
+/* Segunda fila de filtros de Navidad (diseños), pegada a la primera */
+.xmas-filter-bar:has(+ .xmas-filter-bar--tema) {
+  margin-bottom: 0.25rem;
+}
+
+.xmas-filter-bar--tema {
+  margin-top: 0;
+}
+
+@media (min-width: 769px) {
+  .xmas-filter-bar--tema {
+    flex-wrap: wrap;
+  }
+}
+
+.xmas-filter-bar--tema .xmas-pill-btn {
+  font-size: 0.76rem;
+  padding: 0.35rem 0.8rem;
+}
+
 .xmas-filter-bar::-webkit-scrollbar {
   height: 3px;
 }
