@@ -375,8 +375,8 @@ export function getSortedSeasons(now = new Date()): SeasonCategory[] {
       };
     })
     .sort((a, b) => {
-      if (a.id === 'doomsday') return b.id === 'doomsday' ? 0 : -1;
-      if (b.id === 'doomsday') return 1;
+      if (a.id === 'doomsday') return b.id === 'doomsday' ? 0 : 1;
+      if (b.id === 'doomsday') return -1;
       const diffA = new Date(a.targetDate).getTime() - now.getTime();
       const diffB = new Date(b.targetDate).getTime() - now.getTime();
       return diffA - diffB;
