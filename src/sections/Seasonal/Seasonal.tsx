@@ -49,6 +49,7 @@ import {
   NavidadTipo,
   NavidadTema,
   countFilters,
+  ordenarPapelesNavidad,
   navidadTipo,
   navidadTema
 } from '../../data/navidadMaterial';
@@ -156,11 +157,12 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
     return true;
   });
 
-  // Siempre del más barato al más caro, según el precio que se muestra en la tarjeta
+  // Siempre del más barato al más caro, según el precio que se muestra en la tarjeta (con la excepción de los papeles en Navidad)
   const isCountdownActive = isSeasonCountdownActive(activeSeasonId, now);
   const isDiscountActive = isCountdownActive;
   const shownPrice = (item: SeasonalItem) => (isDiscountActive ? item.promoPrice : item.originalPrice);
-  const itemsInActiveSeason = [...filteredSeasonItems].sort((a, b) => shownPrice(a) - shownPrice(b));
+  const itemsByPrice = [...filteredSeasonItems].sort((a, b) => shownPrice(a) - shownPrice(b));
+  const itemsInActiveSeason = activeSeasonId === 'navidad' ? ordenarPapelesNavidad(itemsByPrice) : itemsByPrice;
 
   // Filtros de Navidad: primero los que tienen más productos
   const xmasIds = SEASONAL_ITEMS.filter((i) => i.seasonId === 'navidad').map((i) => i.id);

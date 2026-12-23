@@ -508,6 +508,13 @@ export const navidadTipo = (id: string): NavidadTipo => {
 
 export const navidadTema = (id: string): NavidadTema | undefined => SOURCE_BY_ID.get(id)?.tema ?? EXISTING_TEMA[id];
 
+/** Excepción de orden de Navidad: 4 papeles higiénicos primero, los demás productos después y el resto de los papeles al final. */
+export const ordenarPapelesNavidad = <T extends { id: string }>(items: T[]): T[] => {
+  const papeles = items.filter((item) => navidadTipo(item.id) === 'papel');
+  const otros = items.filter((item) => navidadTipo(item.id) !== 'papel');
+  return [...papeles.slice(0, 4), ...otros, ...papeles.slice(4)];
+};
+
 /** Cuenta los productos por filtro y los ordena: primero el que tiene más productos. */
 export const countFilters = <T extends string>(ids: string[], getKey: (id: string) => T | undefined): { key: T; count: number }[] => {
   const counts = new Map<T, number>();
