@@ -68,6 +68,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   const { min: minQty, max: maxQty } = getLimits(product);
   const safeQty = clampQuantity(product, quantity);
   const pricing = calculateDiscountedPrice(product, safeQty, selectedTechnique);
+  const beforeUnitPrice = product.before && calculateDiscountedPrice(product.before, safeQty, selectedTechnique).unitPrice;
   const isSmlGarment = product.sizes.includes('S') && product.sizes.includes('M') && product.sizes.includes('L');
   const pricingNote = describePricingNote(product);
 
@@ -280,6 +281,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <div className="modal-price-box">
                 <div>
                   <span className="modal-price-val">{pricing.unitPrice} Bs.</span>
+                  {beforeUnitPrice != null && beforeUnitPrice > pricing.unitPrice && (
+                    <span className="modal-price-before" aria-label={`Antes ${beforeUnitPrice} Bs.`}>{beforeUnitPrice} Bs.</span>
+                  )}
                   <span className="product-price-unit">/ {product.unit}</span>
                   {pricing.discountPercent > 0 && (
                     <span className="modal-discount-tag">

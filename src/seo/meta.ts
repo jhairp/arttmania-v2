@@ -2,7 +2,7 @@
  * Título, descripción, robots, migas de pan y JSON-LD por ruta.
  * Lo usan el pre-render (HTML estático) y el componente <Seo> (navegación en el cliente).
  */
-import { BASE_SEASONS, SEASONAL_ITEMS, SeasonCategory } from '../data/seasonal';
+import { BASE_SEASONS, SEASONAL_ITEMS, SeasonCategory, isSeasonCountdownActive, seasonalItemToProduct } from '../data/seasonal';
 import { PRODUCTS } from '../data/products';
 import { PATHS, collectionPath } from '../routes/paths';
 import { OgImage, SEASON_OG_IMAGES, SITE_NAME } from './site';
@@ -58,9 +58,11 @@ const officialCatalogEntries = (): CatalogEntry[] =>
   PRODUCTS.map((p) => ({ id: p.id, name: p.name, description: p.shortDescription, image: p.image, price: p.price, category: p.categoryName }));
 
 const seasonEntries = (seasonId: string): CatalogEntry[] =>
-  SEASONAL_ITEMS.filter((i) => i.seasonId === seasonId).map((i) => ({
-    id: i.id, name: i.name, description: i.tagline, image: i.image, price: i.promoPrice
-  }));
+  SEASONAL_ITEMS.filter((i) => i.seasonId === seasonId).map((i) => {
+    // mismo precio que se ve y se cobra en la página
+    const p = seasonalItemToProduct(i, isSeasonCountdownActive(i.seasonId));
+    return { id: i.id, name: i.name, description: p.shortDescription, image: i.image, price: p.price };
+  });
 
 const seasonTitle = (s: SeasonCategory): string => {
   const options = [

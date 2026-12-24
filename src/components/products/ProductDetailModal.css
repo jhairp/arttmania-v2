@@ -200,6 +200,13 @@
   color: #FFFFFF;
 }
 
+.modal-price-before {
+  margin: 0 0.4rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
 .modal-discount-tag {
   display: block;
   font-size: 0.76rem;

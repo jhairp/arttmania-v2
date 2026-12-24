@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, findCatalogProduct, toProduct } from '../data/products';
+import { SEASONAL_ITEMS, isSeasonCountdownActive, seasonalItemToProduct } from '../data/seasonal';
 import { calculateDiscountedPrice, clampQuantity, getLimits } from '../data/promotions';
 
 export interface CartItem {
@@ -35,16 +36,21 @@ const CART_STORAGE_KEY = 'art_mania_cart_v1';
 // Al cargar el carrito guardado, se actualizan precios y límites con el catálogo vigente
 // (así un cliente que vuelve no ve precios viejos si cambiaste algo en el administrador).
 const refreshCartItem = (item: CartItem): CartItem => {
+  if (!item.product) return item;
+  const seasonal = SEASONAL_ITEMS.find((i) => i.id === item.productId);
   const fresh = findCatalogProduct(item.productId);
-  if (!fresh || !item.product) return item;
-  const product: Product =
-    fresh.collection === 'normal'
-      ? toProduct(fresh)
-      : // temporada: se conserva el precio con que se agregó (puede ser precio promocional)
-        { ...item.product, pricing: fresh.pricing, limits: fresh.limits, minQuantity: fresh.limits.min };
+  let product: Product;
+  if (seasonal) product = seasonalItemToProduct(seasonal, isSeasonCountdownActive(seasonal.seasonId));
+  else if (fresh) product = toProduct(fresh);
+  else return item;
+  // La etiqueta puede llevar el precio, ej. "Logo Mediano (38 Bs.)": si cambió, se empareja por el nombre
+  const name = (t?: string) => t?.split(' (')[0];
+  const saved = item.selectedTechnique;
+  const selectedTechnique =
+    product.techniques.find((t) => t === saved) ?? product.techniques.find((t) => name(t) === name(saved)) ?? saved;
   const quantity = clampQuantity(product, item.quantity);
-  const { unitPrice, total } = calculateDiscountedPrice(product, quantity, item.selectedTechnique);
-  return { ...item, product, quantity, unitPrice, totalPrice: total };
+  const { unitPrice, total } = calculateDiscountedPrice(product, quantity, selectedTechnique);
+  return { ...item, product, quantity, selectedTechnique, unitPrice, totalPrice: total };
 };
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

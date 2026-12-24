@@ -27,6 +27,8 @@ export interface Product {
   originalPrice?: number;
   limits?: PurchaseLimits;
   pricing?: ProductPricing;
+  /** Precio y reglas antes de la rebaja de temporada (para mostrarlos tachados). */
+  before?: { price: number; pricing: ProductPricing };
 }
 
 /** Convierte un producto del catálogo al formato que usa la página. */

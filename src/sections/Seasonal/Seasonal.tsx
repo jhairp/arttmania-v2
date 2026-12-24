@@ -490,8 +490,8 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
               key={activeSeasonId}
             >
           {visibleItems.map((item, index) => {
-            const savings = isDiscountActive ? item.originalPrice - item.promoPrice : 0;
-            const discountPercent = savings > 0 ? Math.round((savings / item.originalPrice) * 100) : 0;
+            const savings = isDiscountActive ? item.struckPrice - item.promoPrice : 0;
+            const discountPercent = savings > 0 ? Math.round((savings / item.struckPrice) * 100) : 0;
             const currentPrice = isDiscountActive ? item.promoPrice : item.originalPrice;
             const isAdded = addedItems[item.id];
 
@@ -709,7 +709,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
                     <div className="seasonal-price-main">
                       <span className="seasonal-promo-price">Bs. {currentPrice}</span>
                       {savings > 0 && (
-                        <span className="seasonal-original-price">Bs. {item.originalPrice}</span>
+                        <span className="seasonal-original-price" aria-label={`Antes Bs. ${item.struckPrice}`}>Bs. {item.struckPrice}</span>
                       )}
                     </div>
                   </div>

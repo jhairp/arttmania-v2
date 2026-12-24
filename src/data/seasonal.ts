@@ -1,7 +1,7 @@
 import { Product, toProduct } from './products';
 import { CATALOG, CatalogProduct } from './catalog';
 import { COMPANY_INFO } from './company';
-import { NAVIDAD_MATERIAL_PRODUCTS } from './navidadMaterial';
+import { NAVIDAD_MATERIAL_PRODUCTS, navidadTipo } from './navidadMaterial';
 
 export type SeasonId =
   | 'doomsday'
@@ -25,6 +25,8 @@ export interface SeasonalItem {
   includes: string[];
   originalPrice: number;
   promoPrice: number;
+  /** Precio que se muestra tachado mientras la promoción está activa. */
+  struckPrice: number;
   image: string;
   backImage?: string;
   gallery?: string[];
@@ -698,6 +700,42 @@ const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item)
   }];
 });
 
+/**
+ * Rebaja de temporada en Bs. por cada polera de Navidad y Año Nuevo. Poner 0 para apagarla.
+ * También termina sola cuando pasa la fecha del evento (isSeasonCountdownActive).
+ */
+export const POLERA_DISCOUNT_BS: number = 5;
+
+const isDiscountedPolera = (c: CatalogProduct): boolean =>
+  POLERA_DISCOUNT_BS > 0 &&
+  (c.collection === 'ano-nuevo' || (c.collection === 'navidad' && ['polera', 'duo'].includes(navidadTipo(c.id))));
+
+// ponytail: en estos catálogos 120 es siempre el par y 180 el pack de 3; si aparece otro pack, agregarlo aquí
+const POLERAS_POR_PRECIO: Record<number, number> = { 120: 2, 180: 3 };
+const rebajar = (price: number): number => price - POLERA_DISCOUNT_BS * (POLERAS_POR_PRECIO[price] ?? 1);
+/** Rebaja también los precios escritos dentro de un texto ("65 Bs." o "Bs. 65"). */
+const rebajarTexto = (text: string): string =>
+  text.replace(/(\d+)( Bs)|(Bs\. )(\d+)/g, (_, a, bs, pre, b) => (a ? `${rebajar(Number(a))}${bs}` : `${pre}${rebajar(Number(b))}`));
+
+/** Producto con la rebaja aplicada a todos sus precios (unidad, par, técnicas y textos). */
+const withPoleraDiscount = (c: CatalogProduct): CatalogProduct => {
+  if (!isDiscountedPolera(c)) return c;
+  const { bundle, techniquePrices } = c.pricing;
+  return {
+    ...c,
+    price: rebajar(c.price),
+    shortDescription: rebajarTexto(c.shortDescription),
+    fullDescription: rebajarTexto(c.fullDescription),
+    techniques: c.techniques.map(rebajarTexto),
+    specs: c.specs.map((s) => ({ ...s, value: rebajarTexto(s.value) })),
+    pricing: {
+      ...c.pricing,
+      bundle: bundle && { ...bundle, price: bundle.price - POLERA_DISCOUNT_BS * bundle.size },
+      techniquePrices: Object.fromEntries(Object.entries(techniquePrices).map(([k, v]) => [rebajarTexto(k), rebajar(v)]))
+    }
+  };
+};
+
 const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   id: c.id,
   seasonId: c.collection as SeasonId,
@@ -707,7 +745,8 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   description: c.fullDescription,
   includes: c.specs.filter((s) => /^Detalle \d+/.test(s.label)).map((s) => s.value),
   originalPrice: c.originalPrice ?? c.price,
-  promoPrice: c.price,
+  promoPrice: withPoleraDiscount(c).price,
+  struckPrice: isDiscountedPolera(c) ? c.price : c.originalPrice ?? c.price,
   image: c.image,
   backImage: c.gallery[1],
   gallery: c.gallery,
@@ -731,7 +770,17 @@ export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: bool
     || NAVIDAD_MATERIAL_PRODUCTS.find((p) => p.id === item.id)
     || ANO_NUEVO_POLERAS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
-  return toProduct(catalogProduct, isDiscountActive ? item.promoPrice : item.originalPrice);
+  if (!isDiscountActive) return toProduct(catalogProduct, item.originalPrice);
+  if (!isDiscountedPolera(catalogProduct)) return toProduct(catalogProduct, item.promoPrice);
+  const { price, pricing } = catalogProduct;
+  return {
+    ...toProduct(withPoleraDiscount(catalogProduct)),
+    before: {
+      price,
+      // mismas etiquetas de técnica que el producto rebajado, con su precio anterior
+      pricing: { ...pricing, techniquePrices: Object.fromEntries(Object.entries(pricing.techniquePrices).map(([k, v]) => [rebajarTexto(k), v])) }
+    }
+  };
 };
 
 export const buildSeasonalWhatsAppUrl = (item: SeasonalItem, seasonName: string): string => {
@@ -741,7 +790,7 @@ export const buildSeasonalWhatsAppUrl = (item: SeasonalItem, seasonName: string)
     `Campaña: ${seasonName}\n` +
     `Pack / Artículo: ${item.name}\n` +
     `Colección: ${item.badge}\n` +
-    `Precio Promocional: Bs. ${item.promoPrice} (Precio Regular: Bs. ${item.originalPrice})\n` +
+    `Precio Promocional: Bs. ${item.promoPrice} (Precio Regular: Bs. ${item.struckPrice})\n` +
     `Técnicas: ${item.techniques.join(', ')}\n` +
     `Incluye:\n${item.includes.map(inc => `   • ${inc}`).join('\n')}\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
