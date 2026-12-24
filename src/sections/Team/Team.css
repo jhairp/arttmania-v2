@@ -1,0 +1,100 @@
+.team-section {
+  background: var(--bg-deep);
+}
+
+.team-title {
+  text-align: center;
+}
+
+.team-grid {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 auto;
+}
+
+.team-grid-owners {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 720px;
+}
+
+.team-grid-staff {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 860px;
+  margin-top: 2.5rem;
+}
+
+.team-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-photo-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  text-align: center;
+  border: 1px dashed var(--border-focus);
+  border-radius: inherit;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.team-info {
+  padding-top: 0.9rem;
+  text-align: center;
+}
+
+.team-role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.team-subrole {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.team-desc {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .team-grid {
+    gap: 1rem;
+  }
+
+  /* En celular el equipo va uno debajo del otro */
+  .team-grid-staff {
+    grid-template-columns: calc(50% - 0.5rem);
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .team-role {
+    font-size: 0.95rem;
+  }
+
+  .team-desc {
+    font-size: 0.82rem;
+  }
+}
