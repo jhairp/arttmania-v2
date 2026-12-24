@@ -171,14 +171,14 @@ export const Hero: React.FC = () => {
               return (
                 <Link
                   key={s.src}
-                  to={XMAS_CATALOG}
+                  to={s.name.startsWith('Año Nuevo') ? '/catalogo/ano-nuevo' : XMAS_CATALOG}
                   draggable={false}
                   className={`xmas-slide ${state}`}
                   style={style}
                   onClick={handleSlideClick}
                   aria-hidden={offset !== 0}
                   tabIndex={offset === 0 ? 0 : -1}
-                  aria-label={`${s.name}: ver catálogo navideño`}
+                  aria-label={`${s.name}: ver catálogo`}
                 >
                   <img
                     src={s.src} {...imgSize(s.src)}
