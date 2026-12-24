@@ -80,6 +80,7 @@ export const TEAM_STAFF: TeamMember[] = [
   },
   {
     id: 'jhair-pinto',
+    photo: '/images/team/jhair-pinto.webp',
     name: 'Jhair Pinto',
     role: 'Diseñador web y consultor informático',
     description: 'Crea y mantiene la página web, y da soporte informático a la empresa.'
