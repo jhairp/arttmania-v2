@@ -67,6 +67,12 @@ export const TEAM_STAFF: TeamMember[] = [
     description: 'Confecciona y arma las prendas, cuidando cada costura y acabado.'
   },
   {
+    id: 'jose-luis-barrios',
+    name: 'José Luis Barrios',
+    role: 'Ejecutivo comercial e internacional',
+    description: 'Atiende a clientes y empresas, dentro y fuera de Bolivia.'
+  },
+  {
     id: 'nicole-ortega',
     name: 'Nicole Ortega',
     role: 'Diseñadora gráfica',
