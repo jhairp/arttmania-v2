@@ -19,8 +19,8 @@
 }
 
 .team-grid-staff {
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 860px;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1080px;
   margin-top: 2.5rem;
 }
 
@@ -82,12 +82,33 @@
     gap: 1rem;
   }
 
-  /* En celular el equipo va uno debajo del otro */
+  /* En celular, foto y texto van lado a lado y se intercalan:
+     texto a la izquierda en la primera tarjeta, a la derecha en la siguiente */
   .team-grid-staff {
-    grid-template-columns: calc(50% - 0.5rem);
-    justify-content: center;
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
     margin-top: 1.75rem;
+  }
+
+  .team-grid-staff .team-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .team-grid-staff .team-card:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
+
+  .team-grid-staff .team-photo,
+  .team-grid-staff .team-info {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .team-grid-staff .team-info {
+    padding-top: 0;
+    text-align: left;
   }
 
   .team-role {

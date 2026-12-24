@@ -14,23 +14,46 @@ export interface TeamMember {
   photo?: string;
 }
 
-/** Los dos empresarios, dueños de la empresa. */
+/** Los fundadores y dueños de la empresa. */
 export const TEAM_OWNERS: TeamMember[] = [
   {
-    id: 'empresario-1',
-    role: 'Empresario y dueño',
+    id: 'jose-alave',
+    name: 'José Alave',
+    role: 'Fundador',
     description: 'Dirige ARTTMANIA y acompaña cada proyecto, desde la idea hasta la entrega.'
   },
   {
-    id: 'empresario-2',
-    role: 'Empresario y dueño',
+    id: 'lenith-averanga',
+    name: 'Lenith Averanga',
+    role: 'Fundadora',
     description: 'Coordina la producción y cuida la calidad de cada pedido.'
   }
 ];
 
 /** El resto del equipo, en el orden en que aparece en la página. */
 export const TEAM_STAFF: TeamMember[] = [
-  { id: 'disenador-grafico', role: 'Diseñador gráfico' },
-  { id: 'costurero', role: 'Costurero' },
-  { id: 'consultor-web', role: 'Consultor web e informático' }
+  {
+    id: 'nicole-ortega',
+    name: 'Nicole Ortega',
+    role: 'Diseñadora gráfica',
+    description: 'Convierte tus ideas en diseños listos para estampar.'
+  },
+  {
+    id: 'miguel-jauregui',
+    name: 'Miguel Jauregui',
+    role: 'Costurero y confeccionista',
+    description: 'Confecciona y arma las prendas, cuidando cada costura y acabado.'
+  },
+  {
+    id: 'dennis-camacho',
+    name: 'Dennis Camacho',
+    role: 'Tallerista y apoyo de producción',
+    description: 'Prepara, plancha y embolsa cada pedido, y apoya en todo el taller.'
+  },
+  {
+    id: 'jhair-pinto',
+    name: 'Jhair Pinto',
+    role: 'Diseñador web y consultor informático',
+    description: 'Crea y mantiene la página web, y da soporte informático a la empresa.'
+  }
 ];
