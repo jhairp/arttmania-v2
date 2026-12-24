@@ -87,7 +87,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
   const handleWhatsAppQuote = () => {
     const quoteNote = `Talla/Medida: ${selectedSize}, Técnica: ${selectedTechnique}${selectedColor ? `, Color: ${selectedColor}` : ''}`;
-    const url = buildDirectProductQuoteUrl(product.name, safeQty, `${selectedTechnique} (${quoteNote})`);
+    const url = buildDirectProductQuoteUrl(product.name, safeQty, `${selectedTechnique} (${quoteNote})`, product.id);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

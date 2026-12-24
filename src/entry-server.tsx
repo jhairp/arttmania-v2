@@ -20,6 +20,7 @@ export async function render(url: string): Promise<string> {
 }
 
 export { getPrerenderRoutes } from './seo/meta';
+export { getShareProducts, renderSharePage } from './seo/productShare';
 export { renderHead, renderSitemap, renderRobots } from './seo/head';
 
 import heroSlides from 'virtual:hero-carousel';

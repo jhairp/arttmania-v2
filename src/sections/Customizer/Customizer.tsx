@@ -210,7 +210,8 @@ export const Customizer: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: Title
     const url = buildDirectProductQuoteUrl(
       selectedProduct.name,
       safeQuantity,
-      `${selectedTechnique} - ${details}`
+      `${selectedTechnique} - ${details}`,
+      selectedProduct.id
     );
     window.open(url, '_blank', 'noopener,noreferrer');
   };

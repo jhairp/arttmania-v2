@@ -14,6 +14,9 @@ export const PATHS = {
 export const collectionPath = (id?: string | null): string =>
   id && id !== 'normal' ? `${PATHS.catalog}/${id}` : PATHS.catalog;
 
+/** Página para compartir un producto: muestra su foto en la vista previa de WhatsApp. */
+export const productSharePath = (id: string): string => `/p/${encodeURIComponent(id)}`;
+
 /**
  * Ids de sección/vista usados por la versión anterior (#/vista o #seccion)
  * traducidos a la URL nueva (ruta + ancla opcional).

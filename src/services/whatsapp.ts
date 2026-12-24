@@ -1,8 +1,14 @@
 import { COMPANY_INFO } from '../data/company';
 import { checkIsChristmasActive, SEASONAL_CONFIG } from '../config/seasonal';
+import { productSharePath } from '../routes/paths';
+import { absoluteUrl } from '../seo/site';
+
+/** Enlace con la foto del producto. WhatsApp muestra la vista previa del primer enlace del mensaje. */
+const productPhotoUrl = (productId: string): string => absoluteUrl(productSharePath(productId));
 
 export interface CartOrderSummary {
   items: {
+    productId?: string;
     name: string;
     quantity: number;
     price: number;
@@ -38,6 +44,7 @@ export function buildWhatsAppQuoteUrl(order: CartOrderSummary): string {
 
   order.items.forEach((item, index) => {
     message += `\n*${index + 1}. ${item.name}*\n`;
+    if (item.productId) message += `   • Foto: ${productPhotoUrl(item.productId)}\n`;
     message += `   • Cantidad: ${item.quantity} unidades\n`;
     message += `   • P. Unit: ${item.price} Bs.\n`;
     message += `   • Subtotal: ${item.quantity * item.price} Bs.\n`;
@@ -61,13 +68,14 @@ export function buildWhatsAppQuoteUrl(order: CartOrderSummary): string {
   return `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encoded}`;
 }
 
-export function buildDirectProductQuoteUrl(productName: string, quantity = 1, technique = ''): string {
+export function buildDirectProductQuoteUrl(productName: string, quantity = 1, technique = '', productId?: string): string {
   const isChristmas = checkIsChristmasActive();
   const greeting = isChristmas ? `${SEASONAL_CONFIG.texts.whatsappGreeting}\n` : '';
   let text = `${greeting}*CONSULTA DE PRODUCTO - ARTTMANIA*\n`;
   text += `━━━━━━━━━━━━━━━━━━━━━━\n`;
   text += `Hola. Quisiera cotizar el siguiente producto:\n\n`;
   text += `Producto: ${productName}\n`;
+  if (productId) text += `Foto: ${productPhotoUrl(productId)}\n`;
   text += `Cantidad aproximada: ${quantity} unidades\n`;
   if (technique) {
     text += `Técnica sugerida: ${technique}\n`;

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -72,6 +73,27 @@ for (const route of routes) {
     console.error(`  ✗ ${route.url}:`, err);
   }
 }
+
+// Páginas para compartir cada producto (/p/<id>): WhatsApp muestra su foto en el mensaje.
+// La foto va en JPG de 600 px porque la vista previa exige menos de 600 KB.
+const shareProducts = server.getShareProducts();
+fs.mkdirSync(path.join(dist, 'p', 'img'), { recursive: true });
+const shareResults = await Promise.allSettled(shareProducts.map(async (product) => {
+  const photoPath = `/p/img/${product.id}.jpg`;
+  const { width, height } = await sharp(path.join(dist, decodeURI(product.image)))
+    .resize({ width: 600, height: 600, fit: 'inside' })
+    .flatten({ background: '#ffffff' })
+    .jpeg({ quality: 80, mozjpeg: true })
+    .toFile(path.join(dist, photoPath));
+  fs.mkdirSync(path.join(dist, 'p', product.id), { recursive: true });
+  fs.writeFileSync(path.join(dist, 'p', product.id, 'index.html'), server.renderSharePage(product, { path: photoPath, width, height }));
+}));
+shareResults.forEach((result, i) => {
+  if (result.status === 'fulfilled') return;
+  failures++;
+  console.error(`  ✗ /p/${shareProducts[i].id}:`, result.reason);
+});
+console.log(`  ✓ ${shareProducts.length} páginas de producto para WhatsApp (/p/...)`);
 
 // sitemap.xml y robots.txt
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), server.renderSitemap());

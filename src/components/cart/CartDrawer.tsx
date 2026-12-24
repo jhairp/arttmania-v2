@@ -50,6 +50,7 @@ export const CartDrawer: React.FC = () => {
 
     const url = buildWhatsAppQuoteUrl({
       items: items.map((i) => ({
+        productId: i.productId,
         name: i.product.name,
         quantity: i.quantity,
         price: i.unitPrice,

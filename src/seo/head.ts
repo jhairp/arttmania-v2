@@ -3,8 +3,10 @@ import { PageMeta, getPrerenderRoutes } from './meta';
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL, absoluteUrl } from './site';
 import { BUILD_DATE } from '../data/seasonal';
 
-const esc = (s: string) =>
+export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const esc = escapeHtml;
 
 /** JSON seguro dentro de <script>: evita cerrar la etiqueta con "</script>". */
 export const jsonForScript = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
