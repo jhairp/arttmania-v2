@@ -52,30 +52,11 @@ export const SERVICES: Service[] = [
     accentColor: '#0759E8'
   },
   {
-    id: 'dtf-uv',
-    name: 'DTF UV (Stickers 3D & Relieve)',
-    shortDescription: 'Transferencias autoadhesivas curadas por luz UV con barniz brillante y relieve táctil 3D para superficies rígidas.',
-    description: 'El DTF UV genera calcomanías industriales curadas mediante luz ultravioleta que incorporan tinta blanca, cuatricromía y barniz de relieve brillante. Permite personalizar objetos cilíndricos, curvos o irregulares sin necesidad de someterlos a calor o presión de máquinas grandes.',
-    image: '/images/services/dtf-uv.webp',
-    applications: [
-      'Termos metálicos, tomatodos y botellas de vidrio',
-      'Fundas de teléfono, laptops y carcasas rígidas',
-      'Cajas de empaque premium y maderas lacadas',
-      'Trofeos, placas acrílicas e instrumentos',
-      'Cascos de seguridad y señalética técnica'
-    ],
-    materials: ['Vidrio', 'Metal esmaltado', 'Acrílico', 'Madera pulida', 'Policarbonato y cerámica'],
-    features: ['Barniz protector UV de alto brillo', 'Relieve volumétrico palpable', 'Adherencia ultra fuerte resistente al agua'],
-    minOrder: 'Desde 1 unidad (o pliegos)',
-    turnaround: '24 a 72 horas',
-    accentColor: '#E600A9'
-  },
-  {
     id: 'vinil-textil',
     name: 'Vinil Textil Termotransferible',
     shortDescription: 'Corte computarizado de alta precisión en vinilos poliuretánicos térmicos con acabados metalizados, mate y reflectivos.',
     description: 'Técnica ideal para números deportivos, logotipos monocromáticos de alto impacto y aplicaciones especiales como vinilos reflectivos de seguridad industrial, flock aterciopelado o láminas metálicas de alto brillo.',
-    image: '/images/services/vinil-textil.webp',
+    image: '/images/services/vinil-textil-taller.webp',
     applications: [
       'Numeración y nombres de poleras deportivas',
       'Ropa de trabajo con bandas reflectivas 3M',
