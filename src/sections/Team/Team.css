@@ -15,7 +15,69 @@
 
 .team-grid-owners {
   grid-template-columns: repeat(2, 1fr);
-  max-width: 720px;
+  max-width: 1080px;
+}
+
+/* Fundadores: foto y cargo lado a lado, responsabilidades debajo */
+.team-grid-owners .team-card {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-content: start;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.team-grid-owners .team-photo {
+  border-radius: var(--radius-md);
+}
+
+.team-grid-owners .team-info {
+  padding-top: 0;
+  text-align: left;
+}
+
+.team-grid-owners .team-subrole {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.team-tag {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+
+.team-resp {
+  grid-column: 1 / -1;
+}
+
+.team-resp h4 {
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.team-resp ul {
+  padding-left: 1.1rem;
+}
+
+.team-resp li {
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.team-resp li::marker {
+  color: var(--accent-green);
 }
 
 .team-grid-staff {
@@ -80,6 +142,15 @@
 @media (max-width: 768px) {
   .team-grid {
     gap: 1rem;
+  }
+
+  .team-grid-owners {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid-owners .team-card {
+    gap: 1rem;
+    padding: 1rem;
   }
 
   /* En celular, foto y texto van lado a lado y se intercalan:

@@ -24,8 +24,17 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => (
     <div className="team-info">
       <h3 className="team-role">{member.name ?? member.role}</h3>
       {member.name && <p className="team-subrole">{member.role}</p>}
+      {member.tag && <span className="team-tag">{member.tag}</span>}
       {member.description && <p className="team-desc">{member.description}</p>}
     </div>
+    {member.responsibilities && (
+      <div className="team-resp">
+        <h4>Responsabilidades principales</h4>
+        <ul>
+          {member.responsibilities.map((r) => <li key={r}>{r}</li>)}
+        </ul>
+      </div>
+    )}
   </li>
 );
 
