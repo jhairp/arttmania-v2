@@ -18,7 +18,7 @@ export const SERVICES: Service[] = [
     name: 'Sublimación Digital',
     shortDescription: 'Transferencia térmica de alta resolución para artículos de cerámica, polímeros y textiles con base de poliéster.',
     description: 'La sublimación es un proceso térmico donde los pigmentos pasan de estado sólido a gaseoso penetrando directamente en la estructura molecular del polímero o fibra sintética. Proporciona una resistencia inigualable a lavados y uso diario, sin generar relieve táctil ni riesgo de descascarado.',
-    image: '/images/services/sublimacion.webp',
+    image: '/images/services/sublimacion-taller.webp',
     applications: [
       'Tazas de cerámica y tazas mágicas',
       'Termos metálicos y tomatodos de aluminio',
@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     name: 'DTF Textil (Direct to Film)',
     shortDescription: 'Impresión digital directa a película PET de última generación con tinta pigmentada y base blanca para prendas de cualquier color.',
     description: 'La tecnología DTF revolucionó la personalización textil al permitir estampar sobre algodón 100%, mezclas poliéster y tejidos sintéticos de cualquier tono con una elasticidad y suavidad insuperable, superando las limitaciones tradicionales de la serigrafía o el transfer.',
-    image: '/images/services/dtf-textil.webp',
+    image: '/images/services/dtf-textil-taller.webp',
     applications: [
       'Poleras de algodón peinado y oversize',
       'Polerones, sudaderas y hoodies de felpa',
@@ -94,7 +94,7 @@ export const SERVICES: Service[] = [
     name: 'Bordado Computarizado Industrial',
     shortDescription: 'Puntadas de alta densidad con hilos de poliéster reforzado y relieve 3D para una apariencia corporativa de máxima jerarquía.',
     description: 'El bordado computarizado aporta elegancia, durabilidad y valor percibido insuperable. Nuestras bordadoras multi-cabezal reproducen matrices vectoriales con precisión milimétrica sobre gorras armadas, polos ejecutivos y camperas de trabajo.',
-    image: '/images/services/bordado.webp',
+    image: '/images/services/bordado-taller.webp',
     applications: [
       'Gorras estructuradas y snapbacks (plano y 3D puff)',
       'Polos piqué empresariales y camisas corporativas',
