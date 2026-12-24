@@ -78,8 +78,8 @@ export const About: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: TitleTag =
           {/* Right: Studio Production Workshop Photo */}
           <div className="about-workshop-img-box">
             <img
-              src="/images/about/taller-arttmania.webp"
-              {...imgSize('/images/about/taller-arttmania.webp')}
+              src="/images/about/taller-poleras-gatitos.webp"
+              {...imgSize('/images/about/taller-poleras-gatitos.webp')}
               alt="Taller de ARTTMANIA con poleras personalizadas sobre la mesa de trabajo"
               className="about-workshop-img"
               loading="lazy"
