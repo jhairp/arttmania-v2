@@ -172,11 +172,6 @@
   color: var(--text-muted);
 }
 
-.btn-quote-service {
-  min-height: 44px;
-  touch-action: manipulation;
-}
-
 /* =========================================================
    Responsive Breakpoints (< 1080px and < 768px)
    ========================================================= */

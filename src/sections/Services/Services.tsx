@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { imgSize } from '../../utils/imageSize';
-import { SERVICES, Service } from '../../data/services';
-import { MessageSquare, Clock, ChevronDown, ChevronUp, Layers } from 'lucide-react';
-import { buildDirectProductQuoteUrl } from '../../services/whatsapp';
+import { SERVICES } from '../../data/services';
+import { Clock, ChevronDown, ChevronUp, Layers } from 'lucide-react';
 import './Services.css';
 
 interface ServicesProps {
   titleAs?: 'h1' | 'h2';
-  onSelectServiceForQuote?: (service: Service) => void;
 }
 
-export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote, titleAs: TitleTag = 'h2' }) => {
+export const Services: React.FC<ServicesProps> = ({ titleAs: TitleTag = 'h2' }) => {
   const [expandedSpecs, setExpandedSpecs] = useState<{ [id: string]: boolean }>({});
 
   const toggleSpecs = (id: string) => {
@@ -18,15 +16,6 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote, tit
       ...prev,
       [id]: !prev[id]
     }));
-  };
-
-  const handleQuoteClick = (service: Service) => {
-    if (onSelectServiceForQuote) {
-      onSelectServiceForQuote(service);
-    } else {
-      const url = buildDirectProductQuoteUrl(service.name, 12, service.name);
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
   };
 
   return (
@@ -117,18 +106,9 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForQuote, tit
                     </div>
                   </div>
 
-                  {/* Footer with Quote Button */}
+                  {/* Footer */}
                   <div className="service-card-footer">
                     <span className="service-min-order">{service.minOrder}</span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm btn-quote-service"
-                      onClick={() => handleQuoteClick(service)}
-                      aria-label={`Cotizar ${service.name}`}
-                    >
-                      <MessageSquare size={14} />
-                      <span>Cotizar</span>
-                    </button>
                   </div>
                 </div>
               </article>
