@@ -171,7 +171,7 @@ export const Hero: React.FC = () => {
               return (
                 <Link
                   key={s.src}
-                  to={s.name.startsWith('Año Nuevo') ? '/catalogo/ano-nuevo' : XMAS_CATALOG}
+                  to={s.name.startsWith('Año Nuevo') ? collectionPath('ano-nuevo') : XMAS_CATALOG}
                   draggable={false}
                   className={`xmas-slide ${state}`}
                   style={style}

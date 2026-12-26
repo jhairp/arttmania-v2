@@ -10,9 +10,12 @@ export const PATHS = {
   about: '/nosotros'
 } as const;
 
+/** Colecciones cuya URL pública difiere de su id interno (la URL antigua redirige en vercel.json). */
+const COLLECTION_SLUGS: Record<string, string> = { 'ano-nuevo': 'new-year' };
+
 /** Colección 'normal' = catálogo oficial (/catalogo). Cualquier otra = /catalogo/:coleccion */
 export const collectionPath = (id?: string | null): string =>
-  id && id !== 'normal' ? `${PATHS.catalog}/${id}` : PATHS.catalog;
+  id && id !== 'normal' ? `${PATHS.catalog}/${COLLECTION_SLUGS[id] ?? id}` : PATHS.catalog;
 
 /** Página para compartir un producto: muestra su foto en la vista previa de WhatsApp. */
 export const productSharePath = (id: string): string => `/p/${encodeURIComponent(id)}`;

@@ -141,8 +141,7 @@ export function getPageMeta(pathname: string): PageMeta {
   const staticMeta = STATIC_PAGES[path];
   if (staticMeta) return withJsonLd(staticMeta);
 
-  const m = path.match(/^\/catalogo\/([^/]+)$/);
-  const season = m ? BASE_SEASONS.find((s) => s.id === m[1]) : undefined;
+  const season = BASE_SEASONS.find((s) => collectionPath(s.id) === path);
   if (season) {
     const entries = seasonEntries(season.id);
     const hasProducts = entries.length > 0;

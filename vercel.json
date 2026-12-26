@@ -4,5 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/catalogo/ano-nuevo", "destination": "/catalogo/new-year", "permanent": true }
+  ]
 }
