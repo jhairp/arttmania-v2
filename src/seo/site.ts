@@ -28,6 +28,12 @@ export const SEASON_OG_IMAGES: Record<string, OgImage> = {
     width: 1200,
     height: 630,
     alt: 'ARTTMANIA Navidad: poleras y hoodies navideños personalizados y regalos en La Paz, Bolivia'
+  },
+  'ano-nuevo': {
+    path: '/og/og-ano-nuevo.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'ARTTMANIA Año Nuevo 2027: poleras de fiesta personalizadas en La Paz, Bolivia'
   }
 };
 
