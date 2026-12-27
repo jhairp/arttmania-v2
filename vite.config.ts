@@ -24,6 +24,24 @@ const KNOWN_HERO_SLIDES: Record<string, { name: string; order: number }> = {
   'reno-verde': { name: 'Reno Navideño', order: 8 }
 };
 
+// Poleras que rotan en el inicio esta temporada, en este orden. Las demás imágenes de la carpeta
+// no se muestran. Con la lista vacía ([]) vuelven a salir todas, incluidas las navideñas.
+const SEASON_HERO_SLIDES: string[] = [
+  'Año Nuevo 2027 Hola',
+  'Año Nuevo 2027 Gato Fiestero',
+  'Año Nuevo 2027 Gatitos',
+  'Año Nuevo 2027 Moño Rosa',
+  'Año Nuevo 2027 Fuegos Artificiales',
+  'Año Nuevo 2027 Dorada',
+  'Año Nuevo 2027 Reloj',
+  'Año Nuevo 2027 Capibara',
+  'Año Nuevo 2027 Perrito Elegante',
+  'Año Nuevo 2027 Brindis',
+  'Año Nuevo 2027 Dólares',
+  'Año Nuevo 2027 Rosa',
+  'Año Nuevo 2027 Gym'
+];
+
 function formatHeroSlideName(baseName: string): string {
   const known = KNOWN_HERO_SLIDES[baseName];
   if (known) return known.name;
@@ -63,7 +81,11 @@ function getHeroCarouselSlides() {
     return a.knownOrder - b.knownOrder;
   });
 
-  return entries.map(({ img, src, name }) => ({ img, src, name }));
+  // normalize: el nombre con tildes puede venir descompuesto según el sistema de archivos
+  const season = SEASON_HERO_SLIDES.flatMap((name) => entries.find((e) => e.img.normalize('NFC') === name) ?? []);
+  const visible = season.length > 0 ? season : entries;
+
+  return visible.map(({ img, src, name }) => ({ img, src, name }));
 }
 
 function heroCarouselPlugin(): Plugin {
