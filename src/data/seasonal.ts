@@ -673,8 +673,31 @@ const anoNuevoPoleraSources = [
   { id: 'ano-nuevo-polera-brilla-el-brindis', name: 'Polera Brilla el Brindis', image: '/images/seasonal/ano-nuevo/polera-brilla-el-brindis.webp', color: 'Blanco', price: 68 },
   { id: 'ano-nuevo-polera-chispa-y-cheers', name: 'Polera Chispa y Cheers', image: '/images/seasonal/ano-nuevo/polera-chispa-y-cheers.webp', color: 'Blanco', price: 59 },
   { id: 'ano-nuevo-polera-que-reviente-la-alegria', name: 'Polera Que Reviente la Alegría', image: '/images/seasonal/ano-nuevo/polera-que-reviente-la-alegria.webp', color: 'Blanco', price: 78 },
-  { id: 'ano-nuevo-polera-corona-de-burbujas', name: 'Polera Corona de Burbujas', image: '/images/seasonal/ano-nuevo/polera-corona-de-burbujas.webp', color: 'Blanco', price: 78 }
+  { id: 'ano-nuevo-polera-corona-de-burbujas', name: 'Polera Corona de Burbujas', image: '/images/seasonal/ano-nuevo/polera-corona-de-burbujas.webp', color: 'Blanco', price: 78 },
+  { id: 'ano-nuevo-polera-azul-ciudad-2027', name: 'Polera Azul Ciudad y Fuegos 2027', image: '/images/seasonal/ano-nuevo/polera-azul-ciudad-2027.webp', color: 'Azul', price: 35 },
+  { id: 'ano-nuevo-polera-amarilla-brindis-2027', name: 'Polera Amarilla Brindis 2027', image: '/images/seasonal/ano-nuevo/polera-amarilla-brindis-2027.webp', color: 'Amarillo', price: 35 },
+  { id: 'ano-nuevo-polera-negra-reloj-medianoche-2027', name: 'Polera Negra Reloj de Medianoche 2027', image: '/images/seasonal/ano-nuevo/polera-negra-reloj-medianoche-2027.webp', color: 'Negro', price: 35 },
+  { id: 'ano-nuevo-polera-verde-brindis-2027', name: 'Polera Verde Brindis 2027', image: '/images/seasonal/ano-nuevo/polera-verde-brindis-2027.webp', color: 'Verde', price: 35 },
+  { id: 'ano-nuevo-polera-roja-brindis-2027', name: 'Polera Roja Brindis 2027', image: '/images/seasonal/ano-nuevo/polera-roja-brindis-2027.webp', color: 'Rojo', price: 35 },
+  { id: 'ano-nuevo-polera-blanca-brindis-2027', name: 'Polera Blanca Brindis 2027', image: '/images/seasonal/ano-nuevo/polera-blanca-brindis-2027.webp', color: 'Blanco', price: 35 },
+  { id: 'ano-nuevo-polera-roja-copas-y-mono-dorado', name: 'Polera Roja Copas y Moño Dorado', image: '/images/seasonal/ano-nuevo/polera-roja-copas-y-mono-dorado.webp', color: 'Rojo', price: 54 },
+  { id: 'ano-nuevo-polera-roja-regalos-y-vela', name: 'Polera Roja Regalos y Vela', image: '/images/seasonal/ano-nuevo/polera-roja-regalos-y-vela.webp', color: 'Rojo', price: 54 },
+  { id: 'ano-nuevo-polera-verde-copas-y-mono-dorado', name: 'Polera Verde Copas y Moño Dorado', image: '/images/seasonal/ano-nuevo/polera-verde-copas-y-mono-dorado.webp', color: 'Verde', price: 54 },
+  { id: 'ano-nuevo-polera-verde-reloj-y-fuegos', name: 'Polera Verde Reloj y Fuegos Artificiales', image: '/images/seasonal/ano-nuevo/polera-verde-reloj-y-fuegos.webp', color: 'Verde', price: 54 },
+  { id: 'ano-nuevo-polera-verde-sombrero-y-corneta', name: 'Polera Verde Sombrero y Corneta', image: '/images/seasonal/ano-nuevo/polera-verde-sombrero-y-corneta.webp', color: 'Verde', price: 54 },
+  { id: 'ano-nuevo-polera-amarilla-copas-y-mono-dorado', name: 'Polera Amarilla Copas y Moño Dorado', image: '/images/seasonal/ano-nuevo/polera-amarilla-copas-y-mono-dorado.webp', color: 'Amarillo', price: 54 },
+  { id: 'ano-nuevo-polera-amarilla-ciudad-y-fuegos', name: 'Polera Amarilla Ciudad y Fuegos', image: '/images/seasonal/ano-nuevo/polera-amarilla-ciudad-y-fuegos.webp', color: 'Amarillo', price: 54 },
+  { id: 'ano-nuevo-polera-amarilla-reloj-y-regalos', name: 'Polera Amarilla Reloj y Regalos', image: '/images/seasonal/ano-nuevo/polera-amarilla-reloj-y-regalos.webp', color: 'Amarillo', price: 54 }
 ] as const;
+
+const ANO_NUEVO_COLORES = {
+  Negro: { adjetivo: 'negra', hex: '#111111' },
+  Blanco: { adjetivo: 'blanca', hex: '#F1F1F1' },
+  Azul: { adjetivo: 'azul', hex: '#14234F' },
+  Amarillo: { adjetivo: 'amarilla', hex: '#F7D308' },
+  Verde: { adjetivo: 'verde', hex: '#007A3D' },
+  Rojo: { adjetivo: 'roja', hex: '#C8050F' }
+} as const;
 
 const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item) => {
   const source = CATALOG.products.find((product) => product.id === 'polera-personalizada');
@@ -684,15 +707,15 @@ const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item)
     id: item.id,
     name: item.name,
     collection: 'ano-nuevo',
-    shortDescription: `Polera ${item.color === 'Negro' ? 'negra' : 'blanca'} con diseño de Año Nuevo 2027.`,
-    fullDescription: `Polera ${item.color === 'Negro' ? 'negra' : 'blanca'} con diseño de Año Nuevo estampado en DTF. Precio unitario: Bs. ${item.price}.`,
+    shortDescription: `Polera ${ANO_NUEVO_COLORES[item.color].adjetivo} con diseño de Año Nuevo 2027.`,
+    fullDescription: `Polera ${ANO_NUEVO_COLORES[item.color].adjetivo} con diseño de Año Nuevo estampado en DTF. Precio unitario: Bs. ${item.price}.`,
     price: item.price,
     originalPrice: item.price,
     techniques: ['DTF Textil'],
     pricing: { ...source.pricing, bundle: null, techniquePrices: {} },
     image: item.image,
     gallery: [item.image],
-    colors: [{ name: item.color, hex: item.color === 'Negro' ? '#111111' : '#F1F1F1' }],
+    colors: [{ name: item.color, hex: ANO_NUEVO_COLORES[item.color].hex }],
     available: true,
     featured: false,
     badge: 'Año Nuevo 2027',
