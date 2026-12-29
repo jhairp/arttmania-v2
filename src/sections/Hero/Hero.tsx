@@ -10,6 +10,7 @@ import './Hero.css';
 import './HeroXmas.css';
 
 const XMAS_CATALOG = collectionPath('navidad');
+const NEW_YEAR_CATALOG = collectionPath('ano-nuevo');
 
 export const Hero: React.FC = () => {
   const [slides, setSlides] = useState<HeroSlide[]>(INITIAL_SLIDES);
@@ -127,8 +128,8 @@ export const Hero: React.FC = () => {
             con garantía de acabado profesional en Bolivia.
           </p>
           <div className="hero-actions">
-            <Link to={XMAS_CATALOG} className="btn btn-primary btn-hero-primary">
-              <span>Catálogo navideño</span><ArrowRight size={16} />
+            <Link to={NEW_YEAR_CATALOG} className="btn btn-primary btn-hero-primary">
+              <span>Catálogo Año Nuevo</span><ArrowRight size={16} />
             </Link>
             <Link to={PATHS.catalog} className="btn btn-secondary btn-hero-secondary">
               <LayoutGrid size={16} /><span>Catálogo Oficial</span>
