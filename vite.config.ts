@@ -27,13 +27,19 @@ const KNOWN_HERO_SLIDES: Record<string, { name: string; order: number }> = {
 // Poleras que rotan en el inicio esta temporada, en este orden. Las demás imágenes de la carpeta
 // no se muestran. Con la lista vacía ([]) vuelven a salir todas, incluidas las navideñas.
 const SEASON_HERO_SLIDES: string[] = [
+  'Año Nuevo 2027 Roja Brindis',
+  'Año Nuevo 2027 Amarilla Ciudad',
+  'Año Nuevo 2027 Verde Reloj',
   'Año Nuevo 2027 Hola',
-  'Año Nuevo 2027 Gato Fiestero',
   'Año Nuevo 2027 Gatitos',
+  'Año Nuevo 2027 Roja Regalos',
+  'Año Nuevo 2027 Amarilla Brindis',
+  'Año Nuevo 2027 Verde Sombrero',
+  'Año Nuevo 2027 Reloj',
+  'Año Nuevo 2027 Gato Fiestero',
   'Año Nuevo 2027 Moño Rosa',
   'Año Nuevo 2027 Fuegos Artificiales',
   'Año Nuevo 2027 Dorada',
-  'Año Nuevo 2027 Reloj',
   'Año Nuevo 2027 Capibara',
   'Año Nuevo 2027 Perrito Elegante',
   'Año Nuevo 2027 Brindis',
