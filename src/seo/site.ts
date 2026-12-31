@@ -34,6 +34,12 @@ export const SEASON_OG_IMAGES: Record<string, OgImage> = {
     width: 1200,
     height: 630,
     alt: 'ARTTMANIA Año Nuevo 2027: poleras de fiesta personalizadas en La Paz, Bolivia'
+  },
+  alasitas: {
+    path: '/og/og-alasitas.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'ARTTMANIA Alasitas: poleras de La Paz, Ekeko y alpacas personalizadas en La Paz, Bolivia'
   }
 };
 
