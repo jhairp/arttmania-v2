@@ -62,7 +62,6 @@ export interface SeasonCategory {
   accentSoft: string;
   surfaceTint: string;
   gradient: string;
-  badgeText: string;
   description: string;
 }
 
@@ -152,7 +151,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(0, 168, 120, 0.16)',
     surfaceTint: 'rgba(0, 168, 120, 0.10)',
     gradient: 'linear-gradient(135deg, #073B2B 0%, #00A878 100%)',
-    badgeText: 'Edición Doomsday',
     description: 'Polera negra y canguro de edición Doomsday.'
   },
   {
@@ -170,7 +168,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(212, 175, 55, 0.16)',
     surfaceTint: 'rgba(212, 175, 55, 0.10)',
     gradient: 'linear-gradient(135deg, #8A6D1D 0%, #D4AF37 100%)',
-    badgeText: 'Año Nuevo',
     description: 'Poleras de Año Nuevo 2027 con diseños dorados, divertidos y de fiesta, estampadas en DTF.'
   },
   {
@@ -188,7 +185,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(0, 168, 120, 0.16)',
     surfaceTint: 'rgba(0, 168, 120, 0.10)',
     gradient: 'linear-gradient(135deg, #087F5B 0%, #F5B800 100%)',
-    badgeText: 'Feria de Alasitas',
     description: 'Poleras de Alasitas con Ekeko, alpacas, miniaturas y diseños de La Paz: chakana, Illimani, teleférico y cholita paceña.'
   },
   {
@@ -206,7 +202,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(232, 89, 12, 0.16)',
     surfaceTint: 'rgba(232, 89, 12, 0.10)',
     gradient: 'linear-gradient(135deg, #E8590C 0%, #F5B800 100%)',
-    badgeText: 'Carnavales',
     description: 'Estamos preparando la colección especial de Carnavales.'
   },
   {
@@ -224,7 +219,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(211, 47, 47, 0.15)',
     surfaceTint: 'rgba(179, 38, 46, 0.10)',
     gradient: 'linear-gradient(135deg, #B3262E 0%, #D4AF37 100%)',
-    badgeText: 'Campaña Navideña Activa',
     description: 'Regalos corporativos, adornos grabados a láser, poleras familiares navideñas y canastas personalizadas con identidad propia.'
   },
   {
@@ -242,7 +236,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(232, 89, 12, 0.16)',
     surfaceTint: 'rgba(75, 29, 107, 0.12)',
     gradient: 'linear-gradient(135deg, #E8590C 0%, #7B2CBF 100%)',
-    badgeText: 'Colección Umbría Activa',
     description: 'Colección exclusiva "Umbría de Arttmania": poleras negras de algodón peinado premium con estampados DTF de alta definición de íconos del terror, cultura dark y edición Halloween.'
   },
   {
@@ -260,7 +253,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(233, 30, 99, 0.16)',
     surfaceTint: 'rgba(233, 30, 99, 0.10)',
     gradient: 'linear-gradient(135deg, #C2185B 0%, #FF6090 100%)',
-    badgeText: 'Especial Parejas & Amistad',
     description: 'Packs dobles de poleras y canguros para parejas, tazas mágicas termosensibles, cojines con código Spotify y regalos románticos personalizados.'
   },
   {
@@ -278,7 +270,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(11, 99, 229, 0.16)',
     surfaceTint: 'rgba(11, 99, 229, 0.10)',
     gradient: 'linear-gradient(135deg, #0B63E5 0%, #D4AF37 100%)',
-    badgeText: 'Homenaje a Papá',
     description: 'Kits ejecutivos grabados a láser, combos parrilleros con mandil bordado, poleras edición papá, gorras 3D y vasos térmicos personalizados.'
   },
   {
@@ -296,7 +287,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(216, 27, 96, 0.16)',
     surfaceTint: 'rgba(216, 27, 96, 0.10)',
     gradient: 'linear-gradient(135deg, #D81B60 0%, #D4AF37 100%)',
-    badgeText: 'Homenaje a Mamá',
     description: 'Detalles únicos para mamá: termos digitales grabados, sets de cojín y taza floral, cuadros conmemorativos, mandiles bordados y cajas de regalo.'
   },
   {
@@ -314,7 +304,6 @@ export const BASE_SEASONS: SeasonCategory[] = [
     accentSoft: 'rgba(211, 47, 47, 0.16)',
     surfaceTint: 'rgba(0, 168, 120, 0.10)',
     gradient: 'linear-gradient(135deg, #D32F2F 0%, #F5B800 50%, #00A878 100%)',
-    badgeText: 'Orgullo & Cultura de Bolivia',
     description: 'Diseños exclusivos inspirados en la cultura, fauna andina, símbolos patrios y tradiciones de Bolivia en poleras, gorras, termos y souvenirs.'
   }
 ];

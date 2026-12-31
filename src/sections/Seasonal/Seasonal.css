@@ -48,21 +48,6 @@
   z-index: 1;
 }
 
-/* Header Adjustments */
-.seasonal-tag .dot {
-  background: var(--season-accent, #D32F2F);
-  box-shadow: 0 0 8px var(--season-accent, #D32F2F);
-  transition: background-color 400ms ease, box-shadow 400ms ease;
-}
-
-.seasonal-text-highlight {
-  background: var(--season-gradient, linear-gradient(135deg, #E2E4E7 0%, #9DA1A6 100%));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-  transition: all 400ms ease;
-}
-
 .seasonal-header-desc {
   max-width: 600px;
   margin-left: auto;
@@ -198,23 +183,6 @@
   flex-direction: column;
   gap: 0.35rem;
   flex: 1 1 300px;
-}
-
-.countdown-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.22rem 0.65rem;
-  border-radius: var(--radius-full);
-  background: var(--season-accent-soft, rgba(211, 47, 47, 0.15));
-  color: var(--season-accent, #D32F2F);
-  border: 1px solid var(--season-accent, #D32F2F);
-  width: fit-content;
-  transition: all 400ms ease;
 }
 
 .countdown-deadline-text {

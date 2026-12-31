@@ -90,16 +90,8 @@ export const Products: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: TitleTa
   return (
     <section id="productos" className="section-padding catalog-section">
       <div className="container">
-        {/* Header */}
-        <div className="section-header">
-          <div className="section-tag">
-            <span className="dot" />
-            <span>Tienda de Productos</span>
-          </div>
-          <TitleTag className="section-title">
-            Catálogo Oficial de <span className="text-metallic">Personalización</span>
-          </TitleTag>
-        </div>
+        {/* Título solo para buscadores y lectores de pantalla */}
+        <TitleTag className="sr-only">Catálogo Oficial de Personalización</TitleTag>
 
         {/* Sticky Toolbar: Search, Filters & Categories */}
         <div className="catalog-toolbar-sticky">

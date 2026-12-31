@@ -106,6 +106,17 @@ img {
   margin: 0 auto 3.5rem auto;
 }
 
+/* Oculto a la vista, disponible para buscadores y lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .section-tag {
   display: inline-flex;
   align-items: center;

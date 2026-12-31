@@ -245,16 +245,6 @@
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(212, 175, 55, 0.3);
 }
 
-.theme-christmas .seasonal-tag {
-  border-color: rgba(212, 175, 55, 0.4);
-  color: #F3E5AB;
-}
-
-.theme-christmas .seasonal-tag .dot {
-  background: #D4AF37;
-  box-shadow: 0 0 8px #D4AF37;
-}
-
 /* ==========================================================================
    6. RESPONSIVIDAD & SUBFILTRO NAVIDEÑO Y HALLOWEEN (SCROLL LATERAL 1 FILA)
    ========================================================================== */

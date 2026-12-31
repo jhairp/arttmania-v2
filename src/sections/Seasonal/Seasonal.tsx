@@ -250,23 +250,17 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
       <div className="seasonal-pattern-bg" aria-hidden="true" />
 
       <div className="container seasonal-container">
-        {/* Section Header */}
-        <div className="section-header">
-          {isChristmas && activeSeasonId === 'navidad' && (
+        {/* Título solo para buscadores y lectores de pantalla: la pestaña activa ya muestra la colección */}
+        <TitleTag className="sr-only">Catálogo {currentSeason.shortName}</TitleTag>
+        {isChristmas && activeSeasonId === 'navidad' && (
+          <div className="section-header">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#D4AF37', fontSize: '0.9rem', fontWeight: 600, marginBottom: '0.5rem' }}>
               <ChristmasSparkleIcon size={14} color="#D4AF37" />
               <span>{config.texts.greeting}</span>
               <ChristmasSparkleIcon size={14} color="#D4AF37" />
             </div>
-          )}
-          <div className="section-tag seasonal-tag">
-            <span className="dot" />
-            <span>{currentSeason.badgeText}</span>
           </div>
-          <TitleTag className="section-title">
-            Catálogo <span className="seasonal-text-highlight">{currentSeason.shortName}</span>
-          </TitleTag>
-        </div>
+        )}
 
         {/* Season Selector Tabs */}
         <div className="season-tabs-wrapper" style={hideTabs ? { display: 'none' } : undefined}>
@@ -297,10 +291,6 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
         {currentSeason.hasCountdown !== false && isCountdownActive && !countdown.isExpired && (
           <div className="seasonal-countdown-banner" role="region" aria-label="Cuenta regresiva de la campaña">
             <div className="countdown-info">
-              <div className="countdown-badge">
-                <Clock size={14} strokeWidth={2} />
-                <span>{currentSeason.badgeText}</span>
-              </div>
               <p className="countdown-deadline-text">
                 <strong>Cierre de pedidos:</strong> {currentSeason.deadlineLabel.replace('Cierre de pedidos ', '')}
               </p>
