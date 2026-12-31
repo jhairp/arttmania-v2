@@ -23,10 +23,10 @@ export interface SeasonalItem {
   tagline: string;
   description: string;
   includes: string[];
+  /** Precio sin descuento: tachado durante la temporada y el que se cobra cuando termina. */
   originalPrice: number;
+  /** Precio con el descuento de temporada. */
   promoPrice: number;
-  /** Precio que se muestra tachado mientras la promoción está activa. */
-  struckPrice: number;
   image: string;
   backImage?: string;
   gallery?: string[];
@@ -727,7 +727,7 @@ const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item)
 const alasitasPoleraSources = [
   { id: 'alasitas-polera-azul-chakana-la-paz', name: 'Polera Azul Chakana La Paz', image: '/images/seasonal/alasitas/polera-azul-chakana-la-paz.webp', color: 'Azul', hex: '#0B3FA8', price: 59, tipo: 'Polera azul', diseno: 'chakana, cóndor e Illimani' },
   { id: 'alasitas-polera-gris-la-paz-en-las-nubes', name: 'Polera Gris La Paz en las Nubes', image: '/images/seasonal/alasitas/polera-gris-la-paz-en-las-nubes.webp', color: 'Gris', hex: '#5B5C60', price: 59, tipo: 'Polera gris', diseno: 'La Paz, Illimani y teleférico' },
-  { id: 'alasitas-polera-larga-rosada-cholita', name: 'Polera Larga Rosada Cholita y Teleférico', image: '/images/seasonal/alasitas/polera-larga-rosada-cholita-y-teleferico.webp', color: 'Rosado', hex: '#EDB4B5', price: 63, tipo: 'Polera larga rosada', diseno: 'cholita paceña y teleférico' },
+  { id: 'alasitas-polera-larga-rosada-cholita', name: 'Cholita Power', image: '/images/seasonal/alasitas/polera-larga-rosada-cholita-y-teleferico.webp', color: 'Rosado', hex: '#EDB4B5', price: 63, tipo: 'Polera larga rosada', diseno: 'cholita paceña y teleférico' },
   { id: 'alasitas-polera-amarilla-ekeko-abundancia', name: 'Polera Amarilla Ekeko de la Abundancia', image: '/images/seasonal/alasitas/polera-amarilla-ekeko-de-la-abundancia.webp', color: 'Amarillo', hex: '#F0B323', price: 59, tipo: 'Polera amarilla', diseno: 'Ekeko con casita, vagoneta y bolsa de dinero' },
   { id: 'alasitas-polera-crema-ekeko-salud', name: 'Polera Crema Ekeko de la Salud', image: '/images/seasonal/alasitas/polera-crema-ekeko-de-la-salud.webp', color: 'Crema', hex: '#F4EFE4', price: 59, tipo: 'Polera crema', diseno: 'Ekeko cargado de salud, con botiquín y ambulancia' },
   { id: 'alasitas-polera-turquesa-alpacas', name: 'Polera Turquesa Alpacas con Aguayo', image: '/images/seasonal/alasitas/polera-turquesa-alpacas-con-aguayo.webp', color: 'Turquesa', hex: '#1F9C93', price: 59, tipo: 'Polera turquesa', diseno: 'dos alpacas con aguayo' },
@@ -794,6 +794,27 @@ const withPoleraDiscount = (c: CatalogProduct): CatalogProduct => {
   };
 };
 
+// Precio de oferta -> precio normal en los productos con originalPrice del administrador (unidad, par y canguro)
+const PRECIO_NORMAL: Record<number, number> = { 65: 85, 120: 160, 168: 200 };
+const sinOferta = (text: string): string =>
+  text
+    .replace('Precio Promocional', 'Precio')
+    .replace(/(\d+)(?= Bs)|(?<=Bs\. )(\d+)/g, (n) => String(PRECIO_NORMAL[Number(n)] ?? n));
+
+/** Producto fuera de temporada: sin descuento en el precio, el par ni los textos. */
+const withoutSeasonOffer = (c: CatalogProduct): CatalogProduct => {
+  if (isDiscountedPolera(c) || c.originalPrice == null || c.originalPrice <= c.price) return c;
+  const { bundle } = c.pricing;
+  return {
+    ...c,
+    price: c.originalPrice,
+    shortDescription: sinOferta(c.shortDescription),
+    fullDescription: sinOferta(c.fullDescription),
+    specs: c.specs.map((s) => ({ ...s, value: sinOferta(s.value) })),
+    pricing: { ...c.pricing, bundle: bundle && { ...bundle, price: PRECIO_NORMAL[bundle.price] ?? bundle.price } }
+  };
+};
+
 const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   id: c.id,
   seasonId: c.collection as SeasonId,
@@ -802,9 +823,8 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
   tagline: c.shortDescription,
   description: c.fullDescription,
   includes: c.specs.filter((s) => /^Detalle \d+/.test(s.label)).map((s) => s.value),
-  originalPrice: c.originalPrice ?? c.price,
+  originalPrice: isDiscountedPolera(c) ? c.price : c.originalPrice ?? c.price,
   promoPrice: withPoleraDiscount(c).price,
-  struckPrice: isDiscountedPolera(c) ? c.price : c.originalPrice ?? c.price,
   image: c.image,
   backImage: c.gallery[1],
   gallery: c.gallery,
@@ -829,7 +849,7 @@ export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: bool
     || ANO_NUEVO_POLERAS.find((p) => p.id === item.id)
     || ALASITAS_POLERAS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
-  if (!isDiscountActive) return toProduct(catalogProduct, item.originalPrice);
+  if (!isDiscountActive) return toProduct(withoutSeasonOffer(catalogProduct));
   if (!isDiscountedPolera(catalogProduct)) return toProduct(catalogProduct, item.promoPrice);
   const { price, pricing } = catalogProduct;
   return {
@@ -849,7 +869,7 @@ export const buildSeasonalWhatsAppUrl = (item: SeasonalItem, seasonName: string)
     `Campaña: ${seasonName}\n` +
     `Pack / Artículo: ${item.name}\n` +
     `Colección: ${item.badge}\n` +
-    `Precio Promocional: Bs. ${item.promoPrice} (Precio Regular: Bs. ${item.struckPrice})\n` +
+    `Precio Promocional: Bs. ${item.promoPrice} (Precio Regular: Bs. ${item.originalPrice})\n` +
     `Técnicas: ${item.techniques.join(', ')}\n` +
     `Incluye:\n${item.includes.map(inc => `   • ${inc}`).join('\n')}\n` +
     `━━━━━━━━━━━━━━━━━━━━━━━━\n` +

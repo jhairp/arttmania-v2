@@ -16,3 +16,17 @@
 
 .view-top-pad > section.section-padding:first-child { padding-top: 1.5rem; }
 .catalog-view section.section-padding { padding-top: 1.5rem; }
+
+/* Categorías en computadora: flechas y arrastre con el mouse (en celular se desliza con el dedo) */
+.collections-wrap { position: relative; max-width: var(--container-max-width); margin: 0 auto; }
+.collections-arrow { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .collections-bar { cursor: grab; user-select: none; }
+  .collections-bar:active { cursor: grabbing; }
+  .collections-arrow { position: absolute; top: calc(50% + .25rem); transform: translateY(-50%); z-index: 2; display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-card); background: var(--bg-surface-elevated); color: var(--text-primary);
+    cursor: pointer; box-shadow: 0 0 18px 10px rgba(8, 9, 9, .85); }
+  .collections-arrow:hover { border-color: var(--silver-metallic); }
+  .collections-arrow--left { left: .5rem; }
+  .collections-arrow--right { right: .5rem; }
+}

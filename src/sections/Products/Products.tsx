@@ -72,7 +72,8 @@ export const Products: React.FC<{ titleAs?: 'h1' | 'h2' }> = ({ titleAs: TitleTa
   const remainingCount = filteredProducts.length - visibleCount;
 
   const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + PAGE_SIZE);
+    // La primera vez muestra una página más; la segunda, todo el catálogo
+    setVisibleCount((prev) => (prev === PAGE_SIZE ? prev + PAGE_SIZE : Infinity));
   };
 
   const handleResetFilters = () => {
