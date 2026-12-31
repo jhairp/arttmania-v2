@@ -182,14 +182,14 @@ export const BASE_SEASONS: SeasonCategory[] = [
     deadlineLabel: 'Especial de Alasitas:',
     targetDate: '2027-01-24T23:59:59',
     eventDateLabel: '24 de Enero',
-    isUpcoming: true,
+    isUpcoming: false,
     accentColor: '#00A878',
     accent: '#00A878',
     accentSoft: 'rgba(0, 168, 120, 0.16)',
     surfaceTint: 'rgba(0, 168, 120, 0.10)',
     gradient: 'linear-gradient(135deg, #087F5B 0%, #F5B800 100%)',
     badgeText: 'Feria de Alasitas',
-    description: 'Estamos preparando la colección especial de Alasitas.'
+    description: 'Poleras de Alasitas con diseños de La Paz: chakana andina, Illimani, teleférico y cholita paceña.'
   },
   {
     id: 'carnavales',
@@ -723,6 +723,36 @@ const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item)
   }];
 });
 
+const alasitasPoleraSources = [
+  { id: 'alasitas-polera-azul-chakana-la-paz', name: 'Polera Azul Chakana La Paz', image: '/images/seasonal/alasitas/polera-azul-chakana-la-paz.webp', color: 'Azul', hex: '#0B3FA8', price: 59, tipo: 'Polera azul', diseno: 'chakana, cóndor e Illimani' },
+  { id: 'alasitas-polera-gris-la-paz-en-las-nubes', name: 'Polera Gris La Paz en las Nubes', image: '/images/seasonal/alasitas/polera-gris-la-paz-en-las-nubes.webp', color: 'Gris', hex: '#5B5C60', price: 59, tipo: 'Polera gris', diseno: 'La Paz, Illimani y teleférico' },
+  { id: 'alasitas-polera-larga-rosada-cholita', name: 'Polera Larga Rosada Cholita y Teleférico', image: '/images/seasonal/alasitas/polera-larga-rosada-cholita-y-teleferico.webp', color: 'Rosado', hex: '#EDB4B5', price: 63, tipo: 'Polera larga rosada', diseno: 'cholita paceña y teleférico' }
+] as const;
+
+const ALASITAS_POLERAS: CatalogProduct[] = alasitasPoleraSources.flatMap((item) => {
+  const source = CATALOG.products.find((product) => product.id === 'polera-personalizada');
+  if (!source) return [];
+  return [{
+    ...source,
+    id: item.id,
+    name: item.name,
+    collection: 'alasitas',
+    shortDescription: `${item.tipo} con diseño de ${item.diseno}.`,
+    fullDescription: `${item.tipo} con diseño de ${item.diseno} estampado en DTF. Precio unitario: Bs. ${item.price}.`,
+    price: item.price,
+    originalPrice: item.price,
+    techniques: ['DTF Textil'],
+    pricing: { ...source.pricing, bundle: null, techniquePrices: {} },
+    image: item.image,
+    gallery: [item.image],
+    colors: [{ name: item.color, hex: item.hex }],
+    available: true,
+    featured: false,
+    badge: 'Alasitas',
+    specs: [{ label: 'Colección', value: 'Alasitas' }, { label: 'Color', value: item.color }]
+  }];
+});
+
 /**
  * Rebaja de temporada en Bs. por cada polera de Navidad y Año Nuevo. Poner 0 para apagarla.
  * También termina sola cuando pasa la fecha del evento (isSeasonCountdownActive).
@@ -781,7 +811,7 @@ const toSeasonalItem = (c: CatalogProduct): SeasonalItem => ({
 export const SEASONAL_ITEMS: SeasonalItem[] = CATALOG.products
   .filter((p) => p.collection !== 'normal' && p.available)
   .map(toSeasonalItem)
-  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), DOOMSDAY_POLERAS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem), NAVIDAD_MATERIAL_PRODUCTS.map(toSeasonalItem), ANO_NUEVO_POLERAS.map(toSeasonalItem));
+  .concat(DOOMSDAY_PRODUCTS.map(toSeasonalItem), DOOMSDAY_POLERAS.map(toSeasonalItem), NAVIDAD_PRODUCTS.map(toSeasonalItem), NAVIDAD_45_PRODUCTS.map(toSeasonalItem), NAVIDAD_MATERIAL_PRODUCTS.map(toSeasonalItem), ANO_NUEVO_POLERAS.map(toSeasonalItem), ALASITAS_POLERAS.map(toSeasonalItem));
 
 // Convierte un producto de temporada al formato del carrito y del modal
 export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: boolean = true): Product => {
@@ -791,7 +821,8 @@ export const seasonalItemToProduct = (item: SeasonalItem, isDiscountActive: bool
     || NAVIDAD_PRODUCTS.find((p) => p.id === item.id)
     || NAVIDAD_45_PRODUCTS.find((p) => p.id === item.id)
     || NAVIDAD_MATERIAL_PRODUCTS.find((p) => p.id === item.id)
-    || ANO_NUEVO_POLERAS.find((p) => p.id === item.id);
+    || ANO_NUEVO_POLERAS.find((p) => p.id === item.id)
+    || ALASITAS_POLERAS.find((p) => p.id === item.id);
   if (!catalogProduct) throw new Error(`Producto de temporada no encontrado: ${item.id}`);
   if (!isDiscountActive) return toProduct(catalogProduct, item.originalPrice);
   if (!isDiscountedPolera(catalogProduct)) return toProduct(catalogProduct, item.promoPrice);
