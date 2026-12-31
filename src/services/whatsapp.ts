@@ -108,3 +108,20 @@ export function buildCorporateQuoteUrl(data: {
 
   return `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(text)}`;
 }
+
+/** Cotización desde el personalizador: lleva el enlace único al diseño terminado del cliente. */
+export function buildDesignQuoteUrl(data: { product: string; color: string; size?: string; quantity: number; link?: string }): string {
+  const lines = [
+    'Hola, ARTTMANIA. Acabo de personalizar un producto en su página web y quisiera solicitar una cotización.',
+    '',
+    `Producto: ${data.product}`,
+    `Color: ${data.color}`,
+    ...(data.size ? [`Talla: ${data.size}`] : []),
+    `Cantidad: ${data.quantity}`,
+    '',
+    ...(data.link
+      ? ['Vista previa de mi producto personalizado:', data.link]
+      : ['Adjunto la imagen de mi producto personalizado en este chat.'])
+  ];
+  return `https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+}

@@ -6,6 +6,24 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/catalogo/ano-nuevo", "destination": "/catalogo/new-year", "permanent": true }
+    {
+      "source": "/catalogo/ano-nuevo",
+      "destination": "/catalogo/new-year",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/d/:id/vista.jpg",
+      "destination": "/api/disenos?id=:id&archivo=vista"
+    },
+    {
+      "source": "/d/:id/original/:archivo",
+      "destination": "/api/disenos?id=:id&archivo=:archivo"
+    },
+    {
+      "source": "/d/:id",
+      "destination": "/api/disenos?id=:id"
+    }
   ]
 }
