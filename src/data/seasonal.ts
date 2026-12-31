@@ -189,7 +189,7 @@ export const BASE_SEASONS: SeasonCategory[] = [
     surfaceTint: 'rgba(0, 168, 120, 0.10)',
     gradient: 'linear-gradient(135deg, #087F5B 0%, #F5B800 100%)',
     badgeText: 'Feria de Alasitas',
-    description: 'Poleras de Alasitas con diseños de La Paz: chakana andina, Illimani, teleférico y cholita paceña.'
+    description: 'Poleras de Alasitas con Ekeko, alpacas, miniaturas y diseños de La Paz: chakana, Illimani, teleférico y cholita paceña.'
   },
   {
     id: 'carnavales',
@@ -738,7 +738,11 @@ const ANO_NUEVO_POLERAS: CatalogProduct[] = anoNuevoPoleraSources.flatMap((item)
 const alasitasPoleraSources = [
   { id: 'alasitas-polera-azul-chakana-la-paz', name: 'Polera Azul Chakana La Paz', image: '/images/seasonal/alasitas/polera-azul-chakana-la-paz.webp', color: 'Azul', hex: '#0B3FA8', price: 59, tipo: 'Polera azul', diseno: 'chakana, cóndor e Illimani' },
   { id: 'alasitas-polera-gris-la-paz-en-las-nubes', name: 'Polera Gris La Paz en las Nubes', image: '/images/seasonal/alasitas/polera-gris-la-paz-en-las-nubes.webp', color: 'Gris', hex: '#5B5C60', price: 59, tipo: 'Polera gris', diseno: 'La Paz, Illimani y teleférico' },
-  { id: 'alasitas-polera-larga-rosada-cholita', name: 'Polera Larga Rosada Cholita y Teleférico', image: '/images/seasonal/alasitas/polera-larga-rosada-cholita-y-teleferico.webp', color: 'Rosado', hex: '#EDB4B5', price: 63, tipo: 'Polera larga rosada', diseno: 'cholita paceña y teleférico' }
+  { id: 'alasitas-polera-larga-rosada-cholita', name: 'Polera Larga Rosada Cholita y Teleférico', image: '/images/seasonal/alasitas/polera-larga-rosada-cholita-y-teleferico.webp', color: 'Rosado', hex: '#EDB4B5', price: 63, tipo: 'Polera larga rosada', diseno: 'cholita paceña y teleférico' },
+  { id: 'alasitas-polera-amarilla-ekeko-abundancia', name: 'Polera Amarilla Ekeko de la Abundancia', image: '/images/seasonal/alasitas/polera-amarilla-ekeko-de-la-abundancia.webp', color: 'Amarillo', hex: '#F0B323', price: 59, tipo: 'Polera amarilla', diseno: 'Ekeko con casita, vagoneta y bolsa de dinero' },
+  { id: 'alasitas-polera-crema-ekeko-salud', name: 'Polera Crema Ekeko de la Salud', image: '/images/seasonal/alasitas/polera-crema-ekeko-de-la-salud.webp', color: 'Crema', hex: '#F4EFE4', price: 59, tipo: 'Polera crema', diseno: 'Ekeko cargado de salud, con botiquín y ambulancia' },
+  { id: 'alasitas-polera-turquesa-alpacas', name: 'Polera Turquesa Alpacas con Aguayo', image: '/images/seasonal/alasitas/polera-turquesa-alpacas-con-aguayo.webp', color: 'Turquesa', hex: '#1F9C93', price: 59, tipo: 'Polera turquesa', diseno: 'dos alpacas con aguayo' },
+  { id: 'alasitas-polera-azul-marino-miniaturas', name: 'Polera Azul Marino Miniaturas de Alasitas', image: '/images/seasonal/alasitas/polera-azul-marino-mano-con-miniaturas.webp', color: 'Azul marino', hex: '#1D2A55', price: 59, tipo: 'Polera azul marino', diseno: 'mano con miniaturas de Alasitas y alpaca' }
 ] as const;
 
 const ALASITAS_POLERAS: CatalogProduct[] = alasitasPoleraSources.flatMap((item) => {
