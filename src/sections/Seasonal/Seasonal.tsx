@@ -36,6 +36,7 @@ import { useSeasons, useClientNow } from '../../hooks/useClientNow';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import {
   SEASONAL_ITEMS,
+  getCountdownEnd,
   isSeasonCountdownActive,
   SeasonCategory,
   SeasonalItem,
@@ -188,7 +189,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
 
   useEffect(() => {
     const updateCountdown = () => {
-      const target = new Date(currentSeason.targetDate).getTime();
+      const target = getCountdownEnd(currentSeason);
       const now = new Date().getTime();
       const difference = target - now;
 
@@ -293,7 +294,7 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
         </div>
 
         {/* Countdown Banner: Se activa exactamente 1 mes antes de la fecha del evento */}
-        {currentSeason.hasCountdown !== false && isCountdownActive && (
+        {currentSeason.hasCountdown !== false && isCountdownActive && !countdown.isExpired && (
           <div className="seasonal-countdown-banner" role="region" aria-label="Cuenta regresiva de la campaña">
             <div className="countdown-info">
               <div className="countdown-badge">
@@ -305,35 +306,29 @@ export const Seasonal: React.FC<{ seasonId?: SeasonCategory['id']; hideTabs?: bo
               </p>
             </div>
 
-            {countdown.isExpired ? (
-              <div className="countdown-expired-state">
-                <span className="countdown-expired-tag">Campaña finalizada</span>
-              </div>
-            ) : (
-              <div className="countdown-right-group">
-                <div className="countdown-timer-group" aria-label="Tiempo restante">
-                  <div className="countdown-box">
-                    <span className="countdown-num">{String(countdown.days).padStart(2, '0')}</span>
-                    <span className="countdown-unit">Días</span>
-                  </div>
-                  <span className="countdown-colon">:</span>
-                  <div className="countdown-box">
-                    <span className="countdown-num">{String(countdown.hours).padStart(2, '0')}</span>
-                    <span className="countdown-unit">Hrs</span>
-                  </div>
-                  <span className="countdown-colon">:</span>
-                  <div className="countdown-box">
-                    <span className="countdown-num">{String(countdown.minutes).padStart(2, '0')}</span>
-                    <span className="countdown-unit">Min</span>
-                  </div>
-                  <span className="countdown-colon">:</span>
-                  <div className="countdown-box">
-                    <span className="countdown-num">{String(countdown.seconds).padStart(2, '0')}</span>
-                    <span className="countdown-unit">Seg</span>
-                  </div>
+            <div className="countdown-right-group">
+              <div className="countdown-timer-group" aria-label="Tiempo restante">
+                <div className="countdown-box">
+                  <span className="countdown-num">{String(countdown.days).padStart(2, '0')}</span>
+                  <span className="countdown-unit">Días</span>
+                </div>
+                <span className="countdown-colon">:</span>
+                <div className="countdown-box">
+                  <span className="countdown-num">{String(countdown.hours).padStart(2, '0')}</span>
+                  <span className="countdown-unit">Hrs</span>
+                </div>
+                <span className="countdown-colon">:</span>
+                <div className="countdown-box">
+                  <span className="countdown-num">{String(countdown.minutes).padStart(2, '0')}</span>
+                  <span className="countdown-unit">Min</span>
+                </div>
+                <span className="countdown-colon">:</span>
+                <div className="countdown-box">
+                  <span className="countdown-num">{String(countdown.seconds).padStart(2, '0')}</span>
+                  <span className="countdown-unit">Seg</span>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         )}
 

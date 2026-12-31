@@ -319,11 +319,19 @@ export const BASE_SEASONS: SeasonCategory[] = [
   }
 ];
 
+// Bolivia es UTC-4 todo el año (sin horario de verano)
+const BOLIVIA_OFFSET_MS = 4 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Último instante del día en hora de Bolivia, sin depender de la zona del navegador ni del servidor. */
+const endOfDayBolivia = (year: number, monthIndex: number, day: number): Date =>
+  new Date(Date.UTC(year, monthIndex, day) + DAY_MS + BOLIVIA_OFFSET_MS - 1);
+
+/** Fin del día del evento: hasta aquí duran la rebaja y el orden de las temporadas. */
 export function getSeasonTargetDate(seasonId: SeasonId, now = new Date()): Date {
   const info = SEASON_EVENT_DATES[seasonId];
   if (!info) return new Date();
-  if (seasonId === 'doomsday') return new Date(2099, 11, 21, 23, 59, 59, 999);
-  const year = now.getFullYear();
+  if (seasonId === 'doomsday') return endOfDayBolivia(2099, 11, 21);
+  const year = new Date(now.getTime() - BOLIVIA_OFFSET_MS).getUTCFullYear();
   if (seasonId === 'carnavales') {
     const findCarnivalTuesday = (eventYear: number) => {
       const a = eventYear % 19;
@@ -340,17 +348,15 @@ export function getSeasonTargetDate(seasonId: SeasonId, now = new Date()): Date 
       const m = Math.floor((a + 11 * h + 22 * l) / 451);
       const month = Math.floor((h + l - 7 * m + 114) / 31);
       const day = ((h + l - 7 * m + 114) % 31) + 1;
-      const easter = new Date(eventYear, month - 1, day);
-      easter.setDate(easter.getDate() - 47);
-      return new Date(eventYear, easter.getMonth(), easter.getDate(), 23, 59, 59, 999);
+      return endOfDayBolivia(eventYear, month - 1, day - 47);
     };
     let target = findCarnivalTuesday(year);
     if (now.getTime() > target.getTime()) target = findCarnivalTuesday(year + 1);
     return target;
   }
-  let target = new Date(year, info.month - 1, info.day, 23, 59, 59, 999);
+  let target = endOfDayBolivia(year, info.month - 1, info.day);
   if (now.getTime() > target.getTime()) {
-    target = new Date(year + 1, info.month - 1, info.day, 23, 59, 59, 999);
+    target = endOfDayBolivia(year + 1, info.month - 1, info.day);
   }
   return target;
 }
@@ -358,8 +364,14 @@ export function getSeasonTargetDate(seasonId: SeasonId, now = new Date()): Date 
 export function isSeasonCountdownActive(seasonId: SeasonId, now = new Date()): boolean {
   const target = getSeasonTargetDate(seasonId, now);
   const startWindow = new Date(target);
-  startWindow.setMonth(startWindow.getMonth() - 1);
+  startWindow.setUTCMonth(startWindow.getUTCMonth() - 1);
   return now >= startWindow && now <= target;
+}
+
+/** Momento en que el contador llega a cero: Año Nuevo a las 00:00 del 1 de enero; el resto, al terminar el día. */
+export function getCountdownEnd(season: SeasonCategory): number {
+  const target = new Date(season.targetDate).getTime();
+  return season.id === 'ano-nuevo' ? target + 1 - DAY_MS : target;
 }
 
 export function getSortedSeasons(now = new Date()): SeasonCategory[] {
@@ -371,7 +383,7 @@ export function getSortedSeasons(now = new Date()): SeasonCategory[] {
         ...s,
         targetDate: target.toISOString(),
         eventDateLabel: s.id === 'carnavales'
-          ? target.toLocaleDateString('es-BO', { day: 'numeric', month: 'long' })
+          ? target.toLocaleDateString('es-BO', { day: 'numeric', month: 'long', timeZone: 'America/La_Paz' })
           : info?.eventDateLabel || '',
         deadlineLabel: info?.deadlineLabel || s.deadlineLabel
       };
