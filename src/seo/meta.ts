@@ -5,7 +5,7 @@
 import { BASE_SEASONS, SEASONAL_ITEMS, SeasonCategory, isSeasonCountdownActive, seasonalItemToProduct } from '../data/seasonal';
 import { PRODUCTS } from '../data/products';
 import { PATHS, collectionPath } from '../routes/paths';
-import { OgImage, SEASON_OG_IMAGES, SITE_NAME } from './site';
+import { CUSTOMIZER_OG_IMAGE, OgImage, SEASON_OG_IMAGES, SITE_NAME } from './site';
 import {
   JsonLd,
   breadcrumbJsonLd,
@@ -92,8 +92,9 @@ const STATIC_PAGES: Record<string, Omit<PageMeta, 'jsonLd'>> = {
   },
   [PATHS.customizer]: {
     path: PATHS.customizer,
-    title: `Personaliza tu polera o taza en línea | ${SITE_NAME}`,
-    description: 'Diseña tu polera, taza o gorra: sube tu logo o texto, mira la vista previa y cotiza por WhatsApp. Producción en La Paz, Bolivia.',
+    title: `Crea tu propio diseño en línea | ${SITE_NAME}`,
+    description: 'Sube tu logo, foto o texto y míralo al instante en poleras, canguros, tazas, gorras y termos. Cotiza por WhatsApp. Hecho en La Paz, Bolivia.',
+    image: CUSTOMIZER_OG_IMAGE,
     robots: INDEX,
     indexable: true,
     breadcrumbs: [HOME_CRUMB, { name: 'Personalizador', path: PATHS.customizer }]

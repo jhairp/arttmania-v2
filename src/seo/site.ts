@@ -43,5 +43,13 @@ export const SEASON_OG_IMAGES: Record<string, OgImage> = {
   }
 };
 
+/** Imagen propia del personalizador (/personalizador). */
+export const CUSTOMIZER_OG_IMAGE: OgImage = {
+  path: '/og/og-personalizador.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Personalizador de ARTTMANIA: crea tu propio diseño en poleras, canguros, tazas, gorras, termos y bolsas'
+};
+
 export const absoluteUrl = (pathOrUrl: string): string =>
   /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${encodeURI(decodeURI(pathOrUrl))}`;
