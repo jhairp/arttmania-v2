@@ -134,7 +134,12 @@ export async function renderFinal(
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(photo, 0, 0, px, px);
   paintDesign(ctx, m, layers, assets, maps, { px });
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('No se pudo crear la imagen'))), 'image/jpeg', 0.9)
-  );
+  // WhatsApp no muestra la foto del enlace si pesa más de 600 KB: se baja la calidad solo si hace falta
+  let blob: Blob | null = null;
+  for (const quality of [0.9, 0.8, 0.7, 0.55]) {
+    blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+    if (!blob) throw new Error('No se pudo crear la imagen');
+    if (blob.size <= 560 * 1024) break;
+  }
+  return blob!;
 }

@@ -72,6 +72,9 @@ function page(req, res, id, config, { wrongKey = false, status = 200 } = {}) {
   const files = list(config.archivos).filter((f) => /^original-\d{1,2}\.(png|jpg|webp|svg)$/.test(f?.archivo));
   const texts = list(config.capas).filter((c) => c?.tipo === 'texto');
   const title = `Diseño personalizado: ${config.producto}`;
+  // Texto corto que WhatsApp muestra junto a la foto del enlace
+  const summary = [config.color && `Color: ${config.color}`, config.talla && `Talla: ${config.talla}`, config.cantidad && `Cantidad: ${config.cantidad}`]
+    .filter(Boolean).join(' · ');
   const row = (k, v) => (v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '');
   const created = new Date(config.creado);
   const date = Number.isNaN(+created) ? '' : created.toLocaleString('es-BO', { timeZone: 'America/La_Paz', dateStyle: 'long', timeStyle: 'short' });
@@ -90,7 +93,7 @@ ${process.env.DISENOS_CLAVE ? `<form method="post" action="/d/${id}">${wrongKey 
 
   html(res, status, `<title>${esc(title)} | ARTTMANIA</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="ARTTMANIA"><meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="Diseño creado en el personalizador de ARTTMANIA"><meta property="og:url" content="${esc(origin)}/d/${id}">
+<meta property="og:description" content="${esc(summary)}. Creado en el personalizador de ARTTMANIA."><meta property="og:url" content="${esc(origin)}/d/${id}">
 <meta property="og:image" content="${esc(origin)}/d/${id}/vista.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1400"><meta property="og:image:height" content="1400">
 <meta name="twitter:card" content="summary_large_image"></head><body><main>
 <a href="/"><img class="logo" src="/logo/art_mania.webp" alt="ARTTMANIA"></a>
